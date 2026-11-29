@@ -1,0 +1,10 @@
+{
+  "bulletin_aqi_v1": {
+    "identical_files": 1,
+    "manifest_sha256": "31baf0dde58620ac641d8e3598021a232c109f9d5e7320dd23b7fbb85793c6c2"
+  },
+  "observations_v2": {
+    "identical_files": 510,
+    "manifest_sha256": "37862957425b3cb7344737b1cb81184e0732785588296261a3f58141b0efed4a"
+  }
+}
