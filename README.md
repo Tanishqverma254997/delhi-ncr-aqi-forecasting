@@ -2,6 +2,19 @@
 
 The system forecasts the hourly mean PM2.5 concentration at 40 Delhi monitoring stations, 24 hours after the latest completed observation hour. Three classifiers estimate the probability that the target hour exceeds 90, 120 and 250 µg/m³. These are single-hour warning indicators. Regulatory AQI uses a different averaging period.
 
+## Phase 2B historical data verification
+
+Phase 2B completed two independent Delhi data releases for future preprocessing. The benchmark below describes the existing 24-hour-ahead PM2.5 model. The historical releases support the planned 10 PM IST issuance for the following day's CPCB bulletin and 24 hourly PM2.5 forecasts.
+
+| Release | Verified coverage |
+| --- | --- |
+| `observations_v2` | 170 of 362 candidate station-years across 40 stations in 2016–2018 and 2023–2025. Contains 1,246,107 hourly PM2.5 values with at least three valid 15-minute readings per hour, plus six other pollutants. |
+| `bulletin_aqi_v1` | 3,637 verified Delhi national CPCB AQI labels across 3,653 dates in 2016–2025. The published value covers the 24 hours ending at 4 PM IST. Sixteen national values remain missing, including 1 January 2025, whose regional value is recorded separately. |
+
+The hourly release uses Delhi clock-hour boundaries and preserves the source timestamp and per-pollutant counts. The 192 unverified station-years remain quarantined, including all 39 from 2022. The longest continuous verified span is three years. Historical arrival times remain unknown, so a measurement timestamp alone cannot establish whether the reading was available by 10 PM.
+
+The datasets and downloaded evidence live locally under the Git-ignored `data/experimental/` directory. Given the hash-matched input cache, `python historical/replay.py` reconstructs and verifies both releases offline. [Phase 2B report](historical/PHASE_2B_FINAL.md) · [Progress and recovery](historical/PROGRESS.md) · [Release manifests](historical/manifests)
+
 ## Benchmark on matched station-hours
 
 Both project versions were scored on the same 161,238 station-hours from 30 May 2025 at 23:00 through 31 December 2025 at 05:00 IST. All 40 stations are represented. Both versions used identical target values on these rows. The previous models were retrained before the changes and matched the original local model files byte for byte. Persistence predicts that each station will have its current PM2.5 reading again tomorrow.
