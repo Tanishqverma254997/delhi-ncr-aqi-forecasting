@@ -2,6 +2,10 @@
 
 The system forecasts the hourly mean PM2.5 concentration at 40 Delhi monitoring stations, 24 hours after the latest completed observation hour. Three classifiers estimate the probability that the target hour exceeds 90, 120 and 250 µg/m³. These are single-hour warning indicators. Regulatory AQI uses a different averaging period.
 
+## Phase 4 chronological baselines
+
+The next-day Delhi bulletin AQI and hourly station PM2.5 baselines were evaluated on 2024 target dates with expanding training windows. At a three-hour observation delay, ridge MAE was 31.98 AQI points and 41.02 µg/m³. Severe station-hour recall was 42.0%. The 2025 Phase 3A holdout scores remain unopened. [Phase 4 report](phase4/REPORT.md) · [Metrics and coverage](phase4/results/development_metrics.csv) · [Phase 3A datasets and reproduction](phase3a/PROGRESS.md)
+
 ## Phase 2B historical data verification
 
 Phase 2B completed two independent Delhi data releases for future preprocessing. The benchmark below describes the existing 24-hour-ahead PM2.5 model. The historical releases support the planned 10 PM IST issuance for the following day's CPCB bulletin and 24 hourly PM2.5 forecasts.
