@@ -1,0 +1,4 @@
+-r ../phase3a/requirements.txt
+scikit-learn==1.9.0
+scipy==1.18.0
+threadpoolctl==3.6.0

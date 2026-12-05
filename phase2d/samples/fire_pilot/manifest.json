@@ -1,0 +1,562 @@
+[
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2023/modis_2023_India.csv",
+    "utc_date": "2023-11-01",
+    "requests": [
+      {
+        "range": "bytes 0-8191/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 3083307-3091498/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4624962-4633153/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5395802-5403993/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5010401-5018592/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4817712-4825903/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4914096-4922287/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4865961-4874152/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4841888-4850079/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4853966-4862157/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4847961-4856152/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 3083307-3091498/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4624962-4633153/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5395802-5403993/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5010401-5018592/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4817712-4825903/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4914096-4922287/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4962299-4970490/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4938233-4946424/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4926220-4934411/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4932273-4940464/6174807",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 4839833-4946468/6174807",
+        "body_bytes": 106636
+      }
+    ],
+    "historical_release_verified": false,
+    "etag": "\"cead1d38f4be143dc718f83c3dc175a9\"",
+    "last_modified": "Mon, 03 Jun 2024 18:11:53 GMT",
+    "file_bytes": 6174807,
+    "archive_versions": {
+      "61.03": 1022
+    },
+    "india_rows": 1022,
+    "retrospective_regions_observed_by_1330_utc": {
+      "punjab_corridor": {
+        "detections": 629,
+        "valid_frp_rows": 629,
+        "sampled_frp_sum_mw": 7111.9,
+        "synthetic_nw_wind_weighted_count": 615.68,
+        "synthetic_nw_wind_weighted_frp_mw": 6965.77
+      },
+      "haryana_ncr_corridor": {
+        "detections": 146,
+        "valid_frp_rows": 146,
+        "sampled_frp_sum_mw": 1785.2,
+        "synthetic_nw_wind_weighted_count": 144.15,
+        "synthetic_nw_wind_weighted_frp_mw": 1766.48
+      },
+      "western_rajasthan_corridor": {
+        "detections": 8,
+        "valid_frp_rows": 8,
+        "sampled_frp_sum_mw": 75.9,
+        "synthetic_nw_wind_weighted_count": 7.39,
+        "synthetic_nw_wind_weighted_frp_mw": 70.0
+      }
+    },
+    "body_bytes": 278668,
+    "elapsed_seconds": 31.97,
+    "sample_sha256": "dcea2e02af05a76fe3a752d76efae6ac1a41310a094531de0a90ccfd3937cb32"
+  },
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2024/viirs-snpp_2024_India.csv",
+    "utc_date": "2024-11-01",
+    "requests": [
+      {
+        "range": "bytes 0-8191/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 21605751-21613942/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 32408656-32416847/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 37810114-37818305/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35109423-35117614/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36459775-36467966/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35784620-35792811/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36122231-36130422/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35953480-35961671/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35869070-35877261/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35911317-35919508/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35890242-35898433/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35900810-35909001/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35906098-35914289/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 21605751-21613942/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 32408656-32416847/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 37810114-37818305/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35109423-35117614/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36459775-36467966/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35784620-35792811/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36122231-36130422/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35953480-35961671/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36037898-36046089/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36080108-36088299/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36059015-36067206/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36048478-36056669/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 36043224-36051415/43219694",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 35897911-36051467/43219694",
+        "body_bytes": 153557
+      }
+    ],
+    "historical_release_verified": false,
+    "etag": "\"5a7f8a1cf4db9ec1a4f3fd93c30875c0\"",
+    "last_modified": "Tue, 24 Jun 2025 16:59:23 GMT",
+    "file_bytes": 43219694,
+    "archive_versions": {
+      "2": 1691
+    },
+    "india_rows": 1691,
+    "retrospective_regions_observed_by_1330_utc": {
+      "punjab_corridor": {
+        "detections": 613,
+        "valid_frp_rows": 613,
+        "sampled_frp_sum_mw": 4322.44,
+        "synthetic_nw_wind_weighted_count": 591.63,
+        "synthetic_nw_wind_weighted_frp_mw": 4151.58
+      },
+      "haryana_ncr_corridor": {
+        "detections": 127,
+        "valid_frp_rows": 127,
+        "sampled_frp_sum_mw": 870.79,
+        "synthetic_nw_wind_weighted_count": 104.98,
+        "synthetic_nw_wind_weighted_frp_mw": 759.85
+      },
+      "western_rajasthan_corridor": {
+        "detections": 13,
+        "valid_frp_rows": 13,
+        "sampled_frp_sum_mw": 61.76,
+        "synthetic_nw_wind_weighted_count": 11.28,
+        "synthetic_nw_wind_weighted_frp_mw": 54.01
+      }
+    },
+    "body_bytes": 374741,
+    "elapsed_seconds": 38.65,
+    "sample_sha256": "8a6d21ec422afe90eace67f43caabf4182eb041939642874c9d192dfd5fdb958"
+  },
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2025/modis_2025_India.csv",
+    "utc_date": "2025-11-01",
+    "requests": [
+      {
+        "range": "bytes 0-8191/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 3728409-3736600/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5592643-5600834/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6524745-6532936/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6058747-6066938/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5825722-5833913/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5942270-5950461/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6000549-6008740/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6029667-6037858/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6015148-6023339/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6022466-6030657/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 3728409-3736600/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 5592643-5600834/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6524745-6532936/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6058747-6066938/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6291798-6299989/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6175319-6183510/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6117080-6125271/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6087965-6096156/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6073398-6081589/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6080742-6088933/7465011",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 6014308-6089009/7465011",
+        "body_bytes": 74702
+      }
+    ],
+    "historical_release_verified": false,
+    "etag": "\"5c9736a99eaf42f25ee9787fff34cc39\"",
+    "last_modified": "Sat, 10 Oct 2026 13:17:41 GMT",
+    "file_bytes": 7465011,
+    "archive_versions": {
+      "61.03": 636
+    },
+    "india_rows": 636,
+    "retrospective_regions_observed_by_1330_utc": {
+      "punjab_corridor": {
+        "detections": 373,
+        "valid_frp_rows": 373,
+        "sampled_frp_sum_mw": 4457.4,
+        "synthetic_nw_wind_weighted_count": 367.51,
+        "synthetic_nw_wind_weighted_frp_mw": 4395.32
+      },
+      "haryana_ncr_corridor": {
+        "detections": 93,
+        "valid_frp_rows": 93,
+        "sampled_frp_sum_mw": 1039.4,
+        "synthetic_nw_wind_weighted_count": 77.79,
+        "synthetic_nw_wind_weighted_frp_mw": 886.33
+      },
+      "western_rajasthan_corridor": {
+        "detections": 11,
+        "valid_frp_rows": 11,
+        "sampled_frp_sum_mw": 129.3,
+        "synthetic_nw_wind_weighted_count": 9.96,
+        "synthetic_nw_wind_weighted_frp_mw": 116.91
+      }
+    },
+    "body_bytes": 246734,
+    "elapsed_seconds": 31.65,
+    "sample_sha256": "6f83fa2ef3ca837fbec89bb7b28f495c7c7e09f08732f80fc03700264edae1ee"
+  },
+  {
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2025/viirs-snpp_2025_India.csv",
+    "utc_date": "2025-11-01",
+    "requests": [
+      {
+        "range": "bytes 0-8191/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 25281087-25289278/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 37921648-37929839/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 44241947-44250138/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41081852-41090043/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42661955-42670146/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41871973-41880164/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42267036-42275227/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42069569-42077760/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41970829-41979020/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42020223-42028414/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41995554-42003745/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41983201-41991392/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41989387-41997578/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 25281087-25289278/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 37921648-37929839/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 44241947-44250138/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41081852-41090043/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42661955-42670146/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41871973-41880164/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42267036-42275227/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42069569-42077760/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41970829-41979020/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42020223-42028414/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42044940-42053131/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42032632-42040823/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 42026454-42034645/50570367",
+        "body_bytes": 8192
+      },
+      {
+        "range": "bytes 41975017-42040829/50570367",
+        "body_bytes": 65813
+      }
+    ],
+    "historical_release_verified": false,
+    "etag": "\"2f432b48d7d081615effe851bdd0fac3\"",
+    "last_modified": "Sat, 10 Oct 2026 13:22:43 GMT",
+    "file_bytes": 50570367,
+    "archive_versions": {
+      "2": 535
+    },
+    "india_rows": 535,
+    "retrospective_regions_observed_by_1330_utc": {
+      "punjab_corridor": {
+        "detections": 149,
+        "valid_frp_rows": 149,
+        "sampled_frp_sum_mw": 845.34,
+        "synthetic_nw_wind_weighted_count": 144.78,
+        "synthetic_nw_wind_weighted_frp_mw": 824.33
+      },
+      "haryana_ncr_corridor": {
+        "detections": 52,
+        "valid_frp_rows": 52,
+        "sampled_frp_sum_mw": 294.5,
+        "synthetic_nw_wind_weighted_count": 44.27,
+        "synthetic_nw_wind_weighted_frp_mw": 267.21
+      },
+      "western_rajasthan_corridor": {
+        "detections": 22,
+        "valid_frp_rows": 22,
+        "sampled_frp_sum_mw": 86.77,
+        "synthetic_nw_wind_weighted_count": 19.9,
+        "synthetic_nw_wind_weighted_frp_mw": 78.23
+      }
+    },
+    "body_bytes": 286997,
+    "elapsed_seconds": 38.69,
+    "sample_sha256": "b3670c886ead4f1be9049cbf282971f615fc79419c898a401fa322698c071ca5"
+  }
+]

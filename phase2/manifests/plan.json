@@ -1,0 +1,1424 @@
+{
+  "groups": [
+    {
+      "days": [
+        "2022-04-02",
+        "2022-10-02"
+      ],
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "station_id": "site_103",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-02-25",
+        "2022-10-26"
+      ],
+      "station": "Burari Crossing, Delhi - IMD",
+      "station_id": "site_104",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-01",
+        "2022-10-05"
+      ],
+      "station": "North Campus, DU, Delhi - IMD",
+      "station_id": "site_105",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-31",
+        "2022-10-02"
+      ],
+      "station": "IGI Airport (T3), Delhi - IMD",
+      "station_id": "site_106",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-16",
+        "2022-10-16"
+      ],
+      "station": "Pusa, Delhi - IMD",
+      "station_id": "site_107",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-26",
+        "2022-09-26"
+      ],
+      "station": "Aya Nagar, Delhi - IMD",
+      "station_id": "site_108",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-31",
+        "2022-10-02"
+      ],
+      "station": "Lodhi Road, Delhi - IMD",
+      "station_id": "site_109",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-26",
+        "2022-10-08"
+      ],
+      "station": "Shadipur, Delhi - CPCB",
+      "station_id": "site_113",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-02",
+        "2022-10-26"
+      ],
+      "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
+      "station_id": "site_114",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-05",
+        "2022-09-28"
+      ],
+      "station": "NSIT Dwarka, Delhi - CPCB",
+      "station_id": "site_115",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-07",
+        "2022-09-29"
+      ],
+      "station": "ITO, Delhi - CPCB",
+      "station_id": "site_117",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-19",
+        "2022-10-24"
+      ],
+      "station": "DTU, Delhi - CPCB",
+      "station_id": "site_118",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-28",
+        "2022-10-03"
+      ],
+      "station": "Sirifort, Delhi - CPCB",
+      "station_id": "site_119",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-30",
+        "2022-10-18"
+      ],
+      "station": "Mandir Marg, Delhi - DPCC",
+      "station_id": "site_122",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-07",
+        "2022-10-03"
+      ],
+      "station": "R K Puram, Delhi - DPCC",
+      "station_id": "site_124",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-02",
+        "2022-10-05"
+      ],
+      "station": "Punjabi Bagh, Delhi - DPCC",
+      "station_id": "site_125",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-02",
+        "2022-10-01"
+      ],
+      "station": "Ashok Vihar, Delhi - DPCC",
+      "station_id": "site_1420",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-02",
+        "2022-10-01"
+      ],
+      "station": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+      "station_id": "site_1421",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-05",
+        "2022-10-02"
+      ],
+      "station": "Dwarka-Sector 8, Delhi - DPCC ",
+      "station_id": "site_1422",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-22",
+        "2022-09-15"
+      ],
+      "station": "Jahangirpuri, Delhi - DPCC",
+      "station_id": "site_1423",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-27",
+        "2022-10-06"
+      ],
+      "station": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+      "station_id": "site_1424",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-31",
+        "2022-09-26"
+      ],
+      "station": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+      "station_id": "site_1425",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-04",
+        "2022-10-01"
+      ],
+      "station": "Narela, Delhi - DPCC",
+      "station_id": "site_1426",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-09",
+        "2022-10-02"
+      ],
+      "station": "Najafgarh, Delhi - DPCC",
+      "station_id": "site_1427",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-01",
+        "2022-10-02"
+      ],
+      "station": "Okhla Phase-2, Delhi - DPCC",
+      "station_id": "site_1428",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-04",
+        "2022-10-03"
+      ],
+      "station": "Nehru Nagar, Delhi - DPCC",
+      "station_id": "site_1429",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-29",
+        "2022-09-21"
+      ],
+      "station": "Rohini, Delhi - DPCC",
+      "station_id": "site_1430",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-30",
+        "2022-10-05"
+      ],
+      "station": "Patparganj, Delhi - DPCC",
+      "station_id": "site_1431",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-04",
+        "2022-10-06"
+      ],
+      "station": "Sonia Vihar, Delhi - DPCC",
+      "station_id": "site_1432",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-30",
+        "2022-10-02"
+      ],
+      "station": "Wazirpur, Delhi - DPCC",
+      "station_id": "site_1434",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-03",
+        "2022-10-05"
+      ],
+      "station": "Vivek Vihar, Delhi - DPCC",
+      "station_id": "site_1435",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-31",
+        "2022-10-01"
+      ],
+      "station": "Bawana, Delhi - DPCC",
+      "station_id": "site_1560",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-07",
+        "2022-09-29"
+      ],
+      "station": "Mundka, Delhi - DPCC",
+      "station_id": "site_1561",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-31",
+        "2022-09-26"
+      ],
+      "station": "Sri Aurobindo Marg, Delhi - DPCC",
+      "station_id": "site_1562",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-28",
+        "2022-09-27"
+      ],
+      "station": "Pusa, Delhi - DPCC",
+      "station_id": "site_1563",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-06",
+        "2022-10-02"
+      ],
+      "station": "Anand Vihar, Delhi - DPCC",
+      "station_id": "site_301",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-04-02",
+        "2022-10-04"
+      ],
+      "station": "Alipur, Delhi - DPCC",
+      "station_id": "site_5024",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-02-20",
+        "2022-05-28"
+      ],
+      "station": "Chandni Chowk, Delhi - IITM",
+      "station_id": "site_5393",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2022-03-07",
+        "2022-06-21"
+      ],
+      "station": "Lodhi Road, Delhi - IITM",
+      "station_id": "site_5395",
+      "year": 2022
+    },
+    {
+      "days": [
+        "2023-04-06",
+        "2023-10-11"
+      ],
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "station_id": "site_103",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-02",
+        "2023-10-06"
+      ],
+      "station": "Burari Crossing, Delhi - IMD",
+      "station_id": "site_104",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-02",
+        "2023-10-06"
+      ],
+      "station": "North Campus, DU, Delhi - IMD",
+      "station_id": "site_105",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-05",
+        "2023-10-04"
+      ],
+      "station": "IGI Airport (T3), Delhi - IMD",
+      "station_id": "site_106",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-17",
+        "2023-10-20"
+      ],
+      "station": "Pusa, Delhi - IMD",
+      "station_id": "site_107",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-28",
+        "2023-10-06"
+      ],
+      "station": "Aya Nagar, Delhi - IMD",
+      "station_id": "site_108",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-28",
+        "2023-10-07"
+      ],
+      "station": "Lodhi Road, Delhi - IMD",
+      "station_id": "site_109",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-05",
+        "2023-10-10"
+      ],
+      "station": "Shadipur, Delhi - CPCB",
+      "station_id": "site_113",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-04",
+        "2023-10-19"
+      ],
+      "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
+      "station_id": "site_114",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-29",
+        "2023-10-07"
+      ],
+      "station": "NSIT Dwarka, Delhi - CPCB",
+      "station_id": "site_115",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-30",
+        "2023-10-03"
+      ],
+      "station": "ITO, Delhi - CPCB",
+      "station_id": "site_117",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-27",
+        "2023-10-04"
+      ],
+      "station": "DTU, Delhi - CPCB",
+      "station_id": "site_118",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-25",
+        "2023-09-15"
+      ],
+      "station": "Sirifort, Delhi - CPCB",
+      "station_id": "site_119",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-25",
+        "2023-10-04"
+      ],
+      "station": "Mandir Marg, Delhi - DPCC",
+      "station_id": "site_122",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-24",
+        "2023-09-30"
+      ],
+      "station": "R K Puram, Delhi - DPCC",
+      "station_id": "site_124",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-27",
+        "2023-10-08"
+      ],
+      "station": "Punjabi Bagh, Delhi - DPCC",
+      "station_id": "site_125",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-19",
+        "2023-09-16"
+      ],
+      "station": "Ashok Vihar, Delhi - DPCC",
+      "station_id": "site_1420",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-27",
+        "2023-10-05"
+      ],
+      "station": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+      "station_id": "site_1421",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-03",
+        "2023-10-06"
+      ],
+      "station": "Dwarka-Sector 8, Delhi - DPCC ",
+      "station_id": "site_1422",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-29",
+        "2023-10-03"
+      ],
+      "station": "Jahangirpuri, Delhi - DPCC",
+      "station_id": "site_1423",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-25",
+        "2023-10-03"
+      ],
+      "station": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+      "station_id": "site_1424",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-02",
+        "2023-10-03"
+      ],
+      "station": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+      "station_id": "site_1425",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-30",
+        "2023-10-03"
+      ],
+      "station": "Narela, Delhi - DPCC",
+      "station_id": "site_1426",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-25",
+        "2023-10-04"
+      ],
+      "station": "Najafgarh, Delhi - DPCC",
+      "station_id": "site_1427",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-30",
+        "2023-10-04"
+      ],
+      "station": "Okhla Phase-2, Delhi - DPCC",
+      "station_id": "site_1428",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-25",
+        "2023-10-01"
+      ],
+      "station": "Nehru Nagar, Delhi - DPCC",
+      "station_id": "site_1429",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-03",
+        "2023-10-08"
+      ],
+      "station": "Rohini, Delhi - DPCC",
+      "station_id": "site_1430",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-28",
+        "2023-10-08"
+      ],
+      "station": "Patparganj, Delhi - DPCC",
+      "station_id": "site_1431",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-03",
+        "2023-10-07"
+      ],
+      "station": "Sonia Vihar, Delhi - DPCC",
+      "station_id": "site_1432",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-01",
+        "2023-10-07"
+      ],
+      "station": "Wazirpur, Delhi - DPCC",
+      "station_id": "site_1434",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-25",
+        "2023-10-06"
+      ],
+      "station": "Vivek Vihar, Delhi - DPCC",
+      "station_id": "site_1435",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-27",
+        "2023-09-29"
+      ],
+      "station": "Bawana, Delhi - DPCC",
+      "station_id": "site_1560",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-02",
+        "2023-10-04"
+      ],
+      "station": "Mundka, Delhi - DPCC",
+      "station_id": "site_1561",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-28",
+        "2023-10-05"
+      ],
+      "station": "Sri Aurobindo Marg, Delhi - DPCC",
+      "station_id": "site_1562",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-01",
+        "2023-10-02"
+      ],
+      "station": "Pusa, Delhi - DPCC",
+      "station_id": "site_1563",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-03-16",
+        "2023-09-25"
+      ],
+      "station": "Anand Vihar, Delhi - DPCC",
+      "station_id": "site_301",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-04-02",
+        "2023-10-08"
+      ],
+      "station": "Alipur, Delhi - DPCC",
+      "station_id": "site_5024",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-02-07",
+        "2023-04-25"
+      ],
+      "station": "Chandni Chowk, Delhi - IITM",
+      "station_id": "site_5393",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2023-02-17",
+        "2023-05-09"
+      ],
+      "station": "Lodhi Road, Delhi - IITM",
+      "station_id": "site_5395",
+      "year": 2023
+    },
+    {
+      "days": [
+        "2024-03-11",
+        "2024-08-07"
+      ],
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "station_id": "site_103",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-01",
+        "2024-10-06"
+      ],
+      "station": "Burari Crossing, Delhi - IMD",
+      "station_id": "site_104",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-26",
+        "2024-10-06"
+      ],
+      "station": "North Campus, DU, Delhi - IMD",
+      "station_id": "site_105",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-02",
+        "2024-10-03"
+      ],
+      "station": "IGI Airport (T3), Delhi - IMD",
+      "station_id": "site_106",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-03",
+        "2024-10-05"
+      ],
+      "station": "Pusa, Delhi - IMD",
+      "station_id": "site_107",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-03",
+        "2024-10-08"
+      ],
+      "station": "Aya Nagar, Delhi - IMD",
+      "station_id": "site_108",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-03",
+        "2024-10-01"
+      ],
+      "station": "Lodhi Road, Delhi - IMD",
+      "station_id": "site_109",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-29",
+        "2024-09-28"
+      ],
+      "station": "Shadipur, Delhi - CPCB",
+      "station_id": "site_113",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-28",
+        "2024-10-05"
+      ],
+      "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
+      "station_id": "site_114",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-31",
+        "2024-10-04"
+      ],
+      "station": "NSIT Dwarka, Delhi - CPCB",
+      "station_id": "site_115",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-03",
+        "2024-10-09"
+      ],
+      "station": "ITO, Delhi - CPCB",
+      "station_id": "site_117",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-30",
+        "2024-10-01"
+      ],
+      "station": "DTU, Delhi - CPCB",
+      "station_id": "site_118",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-06-17",
+        "2024-10-22"
+      ],
+      "station": "Sirifort, Delhi - CPCB",
+      "station_id": "site_119",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-07",
+        "2024-10-15"
+      ],
+      "station": "Mandir Marg, Delhi - DPCC",
+      "station_id": "site_122",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-24",
+        "2024-09-24"
+      ],
+      "station": "R K Puram, Delhi - DPCC",
+      "station_id": "site_124",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-29",
+        "2024-09-29"
+      ],
+      "station": "Punjabi Bagh, Delhi - DPCC",
+      "station_id": "site_125",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-30",
+        "2024-10-01"
+      ],
+      "station": "Ashok Vihar, Delhi - DPCC",
+      "station_id": "site_1420",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-28",
+        "2024-09-29"
+      ],
+      "station": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+      "station_id": "site_1421",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-01",
+        "2024-10-01"
+      ],
+      "station": "Dwarka-Sector 8, Delhi - DPCC ",
+      "station_id": "site_1422",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-09",
+        "2024-09-03"
+      ],
+      "station": "Jahangirpuri, Delhi - DPCC",
+      "station_id": "site_1423",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-30",
+        "2024-10-01"
+      ],
+      "station": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+      "station_id": "site_1424",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-31",
+        "2024-10-02"
+      ],
+      "station": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+      "station_id": "site_1425",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-31",
+        "2024-10-01"
+      ],
+      "station": "Narela, Delhi - DPCC",
+      "station_id": "site_1426",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-04",
+        "2024-10-02"
+      ],
+      "station": "Najafgarh, Delhi - DPCC",
+      "station_id": "site_1427",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-03",
+        "2024-10-02"
+      ],
+      "station": "Okhla Phase-2, Delhi - DPCC",
+      "station_id": "site_1428",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-31",
+        "2024-09-29"
+      ],
+      "station": "Nehru Nagar, Delhi - DPCC",
+      "station_id": "site_1429",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-10",
+        "2024-10-18"
+      ],
+      "station": "Rohini, Delhi - DPCC",
+      "station_id": "site_1430",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-31",
+        "2024-10-02"
+      ],
+      "station": "Patparganj, Delhi - DPCC",
+      "station_id": "site_1431",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-29",
+        "2024-09-27"
+      ],
+      "station": "Sonia Vihar, Delhi - DPCC",
+      "station_id": "site_1432",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-28",
+        "2024-09-27"
+      ],
+      "station": "Wazirpur, Delhi - DPCC",
+      "station_id": "site_1434",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-01",
+        "2024-10-06"
+      ],
+      "station": "Vivek Vihar, Delhi - DPCC",
+      "station_id": "site_1435",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-28",
+        "2024-09-27"
+      ],
+      "station": "Bawana, Delhi - DPCC",
+      "station_id": "site_1560",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-01",
+        "2024-10-04"
+      ],
+      "station": "Mundka, Delhi - DPCC",
+      "station_id": "site_1561",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-29",
+        "2024-10-01"
+      ],
+      "station": "Sri Aurobindo Marg, Delhi - DPCC",
+      "station_id": "site_1562",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-03",
+        "2024-10-02"
+      ],
+      "station": "Pusa, Delhi - DPCC",
+      "station_id": "site_1563",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-04",
+        "2024-10-22"
+      ],
+      "station": "Anand Vihar, Delhi - DPCC",
+      "station_id": "site_301",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-31",
+        "2024-09-29"
+      ],
+      "station": "Alipur, Delhi - DPCC",
+      "station_id": "site_5024",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-04-27",
+        "2024-08-23"
+      ],
+      "station": "Chandni Chowk, Delhi - IITM",
+      "station_id": "site_5393",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2024-03-25",
+        "2024-09-30"
+      ],
+      "station": "Lodhi Road, Delhi - IITM",
+      "station_id": "site_5395",
+      "year": 2024
+    },
+    {
+      "days": [
+        "2025-04-05",
+        "2025-09-29"
+      ],
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "station_id": "site_103",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-28",
+        "2025-10-05"
+      ],
+      "station": "Burari Crossing, Delhi - IMD",
+      "station_id": "site_104",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-28",
+        "2025-10-06"
+      ],
+      "station": "North Campus, DU, Delhi - IMD",
+      "station_id": "site_105",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-23",
+        "2025-10-14"
+      ],
+      "station": "IGI Airport (T3), Delhi - IMD",
+      "station_id": "site_106",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-27",
+        "2025-10-01"
+      ],
+      "station": "Pusa, Delhi - IMD",
+      "station_id": "site_107",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-23",
+        "2025-10-12"
+      ],
+      "station": "Aya Nagar, Delhi - IMD",
+      "station_id": "site_108",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-14",
+        "2025-10-16"
+      ],
+      "station": "Lodhi Road, Delhi - IMD",
+      "station_id": "site_109",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-18",
+        "2025-10-10"
+      ],
+      "station": "Shadipur, Delhi - CPCB",
+      "station_id": "site_113",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-07",
+        "2025-10-10"
+      ],
+      "station": "IHBAS, Dilshad Garden, Delhi - CPCB",
+      "station_id": "site_114",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-22",
+        "2025-09-23"
+      ],
+      "station": "NSIT Dwarka, Delhi - CPCB",
+      "station_id": "site_115",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-25",
+        "2025-10-06"
+      ],
+      "station": "ITO, Delhi - CPCB",
+      "station_id": "site_117",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-24",
+        "2025-10-06"
+      ],
+      "station": "DTU, Delhi - CPCB",
+      "station_id": "site_118",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-28",
+        "2025-10-03"
+      ],
+      "station": "Sirifort, Delhi - CPCB",
+      "station_id": "site_119",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-01",
+        "2025-10-19"
+      ],
+      "station": "Mandir Marg, Delhi - DPCC",
+      "station_id": "site_122",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-29",
+        "2025-10-06"
+      ],
+      "station": "R K Puram, Delhi - DPCC",
+      "station_id": "site_124",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-22",
+        "2025-10-04"
+      ],
+      "station": "Punjabi Bagh, Delhi - DPCC",
+      "station_id": "site_125",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-30",
+        "2025-10-03"
+      ],
+      "station": "Ashok Vihar, Delhi - DPCC",
+      "station_id": "site_1420",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-01",
+        "2025-10-04"
+      ],
+      "station": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+      "station_id": "site_1421",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-30",
+        "2025-09-30"
+      ],
+      "station": "Dwarka-Sector 8, Delhi - DPCC ",
+      "station_id": "site_1422",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-07",
+        "2025-09-19"
+      ],
+      "station": "Jahangirpuri, Delhi - DPCC",
+      "station_id": "site_1423",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-27",
+        "2025-10-04"
+      ],
+      "station": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+      "station_id": "site_1424",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-27",
+        "2025-10-05"
+      ],
+      "station": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+      "station_id": "site_1425",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-31",
+        "2025-10-01"
+      ],
+      "station": "Narela, Delhi - DPCC",
+      "station_id": "site_1426",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-30",
+        "2025-10-01"
+      ],
+      "station": "Najafgarh, Delhi - DPCC",
+      "station_id": "site_1427",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-31",
+        "2025-09-26"
+      ],
+      "station": "Okhla Phase-2, Delhi - DPCC",
+      "station_id": "site_1428",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-31",
+        "2025-10-01"
+      ],
+      "station": "Nehru Nagar, Delhi - DPCC",
+      "station_id": "site_1429",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-25",
+        "2025-08-29"
+      ],
+      "station": "Rohini, Delhi - DPCC",
+      "station_id": "site_1430",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-29",
+        "2025-10-04"
+      ],
+      "station": "Patparganj, Delhi - DPCC",
+      "station_id": "site_1431",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-03",
+        "2025-10-05"
+      ],
+      "station": "Sonia Vihar, Delhi - DPCC",
+      "station_id": "site_1432",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-02",
+        "2025-10-04"
+      ],
+      "station": "Wazirpur, Delhi - DPCC",
+      "station_id": "site_1434",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-30",
+        "2025-10-04"
+      ],
+      "station": "Vivek Vihar, Delhi - DPCC",
+      "station_id": "site_1435",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-31",
+        "2025-10-02"
+      ],
+      "station": "Bawana, Delhi - DPCC",
+      "station_id": "site_1560",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-30",
+        "2025-10-04"
+      ],
+      "station": "Mundka, Delhi - DPCC",
+      "station_id": "site_1561",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-01",
+        "2025-10-04"
+      ],
+      "station": "Sri Aurobindo Marg, Delhi - DPCC",
+      "station_id": "site_1562",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-03",
+        "2025-10-01"
+      ],
+      "station": "Pusa, Delhi - DPCC",
+      "station_id": "site_1563",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-27",
+        "2025-10-14"
+      ],
+      "station": "Anand Vihar, Delhi - DPCC",
+      "station_id": "site_301",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-29",
+        "2025-10-02"
+      ],
+      "station": "Alipur, Delhi - DPCC",
+      "station_id": "site_5024",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-03-16",
+        "2025-08-21"
+      ],
+      "station": "Chandni Chowk, Delhi - IITM",
+      "station_id": "site_5393",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-04-20",
+        "2025-10-26"
+      ],
+      "station": "Lodhi Road, Delhi - IITM",
+      "station_id": "site_5395",
+      "year": 2025
+    },
+    {
+      "days": [
+        "2025-12-09",
+        "2025-12-24"
+      ],
+      "station": "IIT Delhi, Delhi - IITM",
+      "station_id": "site_6060",
+      "year": 2025
+    }
+  ],
+  "policy": "c8c1c760270c1cea423834893cae7a6db7d476e76cbec4d60f7f5dcc1f1b2d36",
+  "raw": {
+    "2022": "cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "2023": "10337ebc2efa45e3ec9739ba3fd01063ce95337e9341621ca010359316eaa348",
+    "2024": "9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75",
+    "2025": "355c55ac3d1702c0094af4d8487fb577f3bbc391769167eb1fa6450c216fdd4e"
+  }
+}

@@ -1,0 +1,1372 @@
+{
+  "airport": {
+    "bias": {
+      "rh": -27.89047059788903,
+      "t": 3.0443264546367637
+    },
+    "dates": 18,
+    "diurnal": {
+      "06-18 IST": {
+        "n": 72,
+        "rh": -22.58665832451287,
+        "t": 2.885174899631099
+      },
+      "18-06 IST": {
+        "n": 105,
+        "rh": -31.527370442489826,
+        "t": 3.1534589494977907
+      }
+    },
+    "mae": {
+      "rh": 28.247390184157332,
+      "t": 3.0853180793719326
+    },
+    "n": 177,
+    "possible_pairs": 190
+  },
+  "benchmark": {
+    "new_ncss": {
+      "bytes": 805280,
+      "bytes_per_s": 17355.920513815254,
+      "mean_seconds": 15.466,
+      "median_bytes": 267576,
+      "median_seconds": 10.465,
+      "request_seconds": 46.397999999999996,
+      "requests": 3
+    },
+    "packing": {
+      "cpu_seconds": 1.96875,
+      "packed_bytes": 3033920,
+      "seconds": 2.713289800216444,
+      "source_bytes": 51276728
+    },
+    "pilot_ncss": {
+      "bytes": 61135980,
+      "bytes_per_s": 2036.3907706460516,
+      "mean_seconds": 122.53768571428571,
+      "median_bytes": 270112,
+      "median_seconds": 26.565,
+      "request_seconds": 30021.733,
+      "requests": 245
+    },
+    "six_grib_fields": {
+      "bytes": 19574555,
+      "bytes_per_s": 229169.59486534947,
+      "mean_seconds": 3.5589645249953414,
+      "median_bytes": 831405.0,
+      "median_seconds": 2.4654082499910146,
+      "request_seconds": 85.4151485998882,
+      "requests": 24
+    }
+  },
+  "cross_check": {
+    "2025-01-15": {
+      "DPT": {
+        "Punjab": 2.9260070800781337,
+        "Shadipur": 7.108626311669983,
+        "unit": "[C]",
+        "valid": "1736985600",
+        "value": 6.830018310546869
+      },
+      "PRES": {
+        "Punjab": 98940.499375,
+        "Shadipur": 99192.59776083125,
+        "unit": "[Pa]",
+        "valid": "1736985600",
+        "value": 99211.15562500001
+      },
+      "PRMSL": {
+        "Punjab": 101915.4178125,
+        "Shadipur": 101809.95361066874,
+        "unit": "[Pa]",
+        "valid": "1736985600",
+        "value": 101803.99562500001
+      },
+      "RH": {
+        "Punjab": 73.30400177001967,
+        "Shadipur": 66.10138963577624,
+        "unit": "[%]",
+        "valid": "1736985600",
+        "value": 64.09199966430661
+      },
+      "SPFH": {
+        "Punjab": 0.00474700797349214,
+        "Shadipur": 0.006349950769156235,
+        "unit": "[kg/kg]",
+        "valid": "1736985600",
+        "value": 0.006230860706418741
+      },
+      "TMP": {
+        "Punjab": 7.374694824218732,
+        "Shadipur": 13.309922588354443,
+        "unit": "[C]",
+        "valid": "1736985600",
+        "value": 13.485491943359376
+      },
+      "check": {
+        "ncss_P": 99211.15307610034,
+        "ncss_RH": 64.09199279281242,
+        "ncss_T": 13.485489614008316,
+        "rh_q": 64.09081878700941,
+        "rh_td": 64.07369812956435
+      }
+    },
+    "2025-04-15": {
+      "DPT": {
+        "Punjab": 11.423419189453139,
+        "Shadipur": 9.981863085937501,
+        "unit": "[C]",
+        "valid": "1744761600",
+        "value": 10.083416748046902
+      },
+      "PRES": {
+        "Punjab": 97870.12968750001,
+        "Shadipur": 98127.88409504374,
+        "unit": "[Pa]",
+        "valid": "1744761600",
+        "value": 98155.8253125
+      },
+      "PRMSL": {
+        "Punjab": 100696.3071875,
+        "Shadipur": 100644.93717229375,
+        "unit": "[Pa]",
+        "valid": "1744761600",
+        "value": 100649.811875
+      },
+      "RH": {
+        "Punjab": 42.300000152587856,
+        "Shadipur": 29.86655386243745,
+        "unit": "[%]",
+        "valid": "1744761600",
+        "value": 30.640000915527526
+      },
+      "SPFH": {
+        "Punjab": 0.008635731115937227,
+        "Shadipur": 0.00780392593629508,
+        "unit": "[kg/kg]",
+        "valid": "1744761600",
+        "value": 0.007862278260290626
+      },
+      "TMP": {
+        "Punjab": 25.0234020996094,
+        "Shadipur": 29.318082464111306,
+        "unit": "[C]",
+        "valid": "1744761600",
+        "value": 29.039400634765553
+      },
+      "check": {
+        "ncss_P": 98155.82274907967,
+        "ncss_RH": 30.640049116325088,
+        "ncss_T": 29.039374980036087,
+        "rh_q": 30.743156875533526,
+        "rh_td": 30.723725078715532
+      }
+    },
+    "2025-07-15": {
+      "DPT": {
+        "Punjab": 23.102015380859413,
+        "Shadipur": 23.202260515771528,
+        "unit": "[C]",
+        "valid": "1752624000",
+        "value": 23.23400512695317
+      },
+      "PRES": {
+        "Punjab": 97017.13812500001,
+        "Shadipur": 97364.28723483124,
+        "unit": "[Pa]",
+        "valid": "1752624000",
+        "value": 97397.23500000002
+      },
+      "PRMSL": {
+        "Punjab": 99804.1821875,
+        "Shadipur": 99858.38337978125,
+        "unit": "[Pa]",
+        "valid": "1752624000",
+        "value": 99868.9809375
+      },
+      "RH": {
+        "Punjab": 77.80800048828141,
+        "Shadipur": 72.82371947777709,
+        "unit": "[%]",
+        "valid": "1752624000",
+        "value": 74.61600402832072
+      },
+      "SPFH": {
+        "Punjab": 0.018329055234789865,
+        "Shadipur": 0.018345914892590062,
+        "unit": "[kg/kg]",
+        "valid": "1752624000",
+        "value": 0.018384326174855255
+      },
+      "TMP": {
+        "Punjab": 27.33588989257813,
+        "Shadipur": 28.564605625366248,
+        "unit": "[C]",
+        "valid": "1752624000",
+        "value": 28.211892089843705
+      },
+      "check": {
+        "ncss_P": 97397.23626608466,
+        "ncss_RH": 74.61610376074816,
+        "ncss_T": 28.211864538837403,
+        "rh_q": 74.37112705495714,
+        "rh_td": 74.41411721677072
+      }
+    },
+    "2025-10-15": {
+      "DPT": {
+        "Punjab": 13.29398559570314,
+        "Shadipur": 9.16011908283695,
+        "unit": "[C]",
+        "valid": "1760572800",
+        "value": 9.269976806640685
+      },
+      "PRES": {
+        "Punjab": 98196.0909375,
+        "Shadipur": 98498.12355045624,
+        "unit": "[Pa]",
+        "valid": "1760572800",
+        "value": 98521.46875
+      },
+      "PRMSL": {
+        "Punjab": 101050.389375,
+        "Shadipur": 101043.250195275,
+        "unit": "[Pa]",
+        "valid": "1760572800",
+        "value": 101043.046875
+      },
+      "RH": {
+        "Punjab": 63.97199981689445,
+        "Shadipur": 38.04022357508869,
+        "unit": "[%]",
+        "valid": "1760572800",
+        "value": 38.98000015258826
+      },
+      "SPFH": {
+        "Punjab": 0.009719239659607404,
+        "Shadipur": 0.007359202970654896,
+        "unit": "[kg/kg]",
+        "valid": "1760572800",
+        "value": 0.00741854179650547
+      },
+      "TMP": {
+        "Punjab": 20.326005859375034,
+        "Shadipur": 24.346949286474562,
+        "unit": "[C]",
+        "valid": "1760572800",
+        "value": 24.15000366210929
+      },
+      "check": {
+        "ncss_P": 98521.46993566368,
+        "ncss_RH": 38.9800998149847,
+        "ncss_T": 24.149975582305274,
+        "rh_q": 38.85976887605599,
+        "rh_td": 38.815968914155974
+      }
+    }
+  },
+  "dual_window": {
+    "cycle": 6,
+    "issue": "2024-10-15",
+    "leads": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39
+    ],
+    "windows": {
+      "bulletin": {
+        "hours": 24,
+        "rain_mm": 0.0,
+        "temperature_C": 29.998313625022977
+      },
+      "elapsed": {
+        "hours": 6,
+        "rain_mm": 0.0,
+        "temperature_C": 30.97919238039043
+      },
+      "future": {
+        "hours": 18,
+        "rain_mm": 0.0,
+        "temperature_C": 29.671354039900493
+      },
+      "pm": {
+        "hours": 24,
+        "rain_mm": 0.0,
+        "temperature_C": 29.998693732321282
+      }
+    }
+  },
+  "native_grib": {
+    "parameters": [
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 6,
+        "reference": 1921.0,
+        "sample": "2025-01-15-DPT.grb",
+        "surface": 103,
+        "valid": "2025-01-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 4,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 485941.9375,
+        "sample": "2025-01-15-PRES.grb",
+        "surface": 1,
+        "valid": "2025-01-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 2,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 944358.0,
+        "sample": "2025-01-15-PRMSL.grb",
+        "surface": 101,
+        "valid": "2025-01-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 1,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 10.0,
+        "sample": "2025-01-15-RH.grb",
+        "surface": 103,
+        "valid": "2025-01-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 6,
+        "category": 1,
+        "decimal_scale": 8,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 9.999999747378752e-05,
+        "sample": "2025-01-15-SPFH.grb",
+        "surface": 103,
+        "valid": "2025-01-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 2,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 22276.189453125,
+        "sample": "2025-01-15-TMP.grb",
+        "surface": 103,
+        "valid": "2025-01-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 6,
+        "reference": 1935.5340576171875,
+        "sample": "2025-04-15-DPT.grb",
+        "surface": 103,
+        "valid": "2025-04-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 4,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 492655.1875,
+        "sample": "2025-04-15-PRES.grb",
+        "surface": 1,
+        "valid": "2025-04-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 2,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 941513.125,
+        "sample": "2025-04-15-PRMSL.grb",
+        "surface": 101,
+        "valid": "2025-04-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 1,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 42.0,
+        "sample": "2025-04-15-RH.grb",
+        "surface": 103,
+        "valid": "2025-04-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 6,
+        "category": 1,
+        "decimal_scale": 8,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 328.28521728515625,
+        "sample": "2025-04-15-SPFH.grb",
+        "surface": 103,
+        "valid": "2025-04-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 2051.533935546875,
+        "sample": "2025-04-15-TMP.grb",
+        "surface": 103,
+        "valid": "2025-04-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 6,
+        "reference": 1928.0,
+        "sample": "2025-07-15-DPT.grb",
+        "surface": 103,
+        "valid": "2025-07-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 4,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 495438.5625,
+        "sample": "2025-07-15-PRES.grb",
+        "surface": 1,
+        "valid": "2025-07-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 1,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 954820.6875,
+        "sample": "2025-07-15-PRMSL.grb",
+        "surface": 101,
+        "valid": "2025-07-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 1,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 40.0,
+        "sample": "2025-07-15-RH.grb",
+        "surface": 103,
+        "valid": "2025-07-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 6,
+        "category": 1,
+        "decimal_scale": 8,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 229.69125366210938,
+        "sample": "2025-07-15-SPFH.grb",
+        "surface": 103,
+        "valid": "2025-07-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 2020.538818359375,
+        "sample": "2025-07-15-TMP.grb",
+        "surface": 103,
+        "valid": "2025-07-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 6,
+        "reference": 1956.999755859375,
+        "sample": "2025-10-15-DPT.grb",
+        "surface": 103,
+        "valid": "2025-10-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 4,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 494466.5,
+        "sample": "2025-10-15-PRES.grb",
+        "surface": 1,
+        "valid": "2025-10-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 1,
+        "category": 3,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 959502.125,
+        "sample": "2025-10-15-PRMSL.grb",
+        "surface": 101,
+        "valid": "2025-10-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 1,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 1,
+        "reference": 56.0,
+        "sample": "2025-10-15-RH.grb",
+        "surface": 103,
+        "valid": "2025-10-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 6,
+        "category": 1,
+        "decimal_scale": 8,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 739.3287353515625,
+        "sample": "2025-10-15-SPFH.grb",
+        "surface": 103,
+        "valid": "2025-10-16T00:00:00+00:00"
+      },
+      {
+        "binary_scale": 0,
+        "category": 0,
+        "decimal_scale": 1,
+        "discipline": 0,
+        "packing": 3,
+        "parameter": 0,
+        "reference": 2103.0,
+        "sample": "2025-10-15-TMP.grb",
+        "surface": 103,
+        "valid": "2025-10-16T00:00:00+00:00"
+      }
+    ],
+    "terrain_gpm": {
+      "Delhi": 217.94097351074183,
+      "Ludhiana": 245.99856994628888,
+      "airport": 224.5861667595681
+    }
+  },
+  "point_batch": {
+    "bytes": 8478,
+    "comparisons": {
+      "RH": 40,
+      "T": 40
+    },
+    "max_abs": {
+      "RH": 0.1999969482421875,
+      "T": 0.10616455078127274
+    },
+    "seconds": 2.7141633999999613
+  },
+  "point_snapshot": "DW3Z164RCNMKPDVZJQJG",
+  "receipts": {
+    "2021-04-15-airport-input.json": {
+      "sha256": "9c3e4814d8d8fcd7a5dedf08b8ab501e7537604966399da2e76a0ff1cce24e96",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2021-04-15&endDate=2021-04-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2021-04-15-dew.json": {
+      "sha256": "26bf69dfc0fbdd39d58eee360e32b1f4fb42b7f4dc8288d5e1896337941d0a1d",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2021-04-15&end_date=2021-04-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2021-07-15-airport-input.json": {
+      "sha256": "c748c233497744673bb2c5ebded99d8d6f8cd9998628441074663bca381d2db5",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2021-07-15&endDate=2021-07-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2021-07-15-dew.json": {
+      "sha256": "d7799f4e2dd30aeda488b5b1058677fb3d60db46d22ef1892c9b65cbfb7b7f7f",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2021-07-15&end_date=2021-07-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2021-10-15-airport-input.json": {
+      "sha256": "5025680dc99f43ac8219f96a4a8c11bb8f7660469f9ad952feb5d516acd0ea54",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2021-10-15&endDate=2021-10-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2021-10-15-dew.json": {
+      "sha256": "715559141da6fb7dea42db16fed6de793f17231fe4e9ebe5cff170795a34fa16",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2021-10-15&end_date=2021-10-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2022-01-15-airport-input.json": {
+      "sha256": "6cc388e03cc67ee8b1918a1160841c74625e3cb187c8bcf29b32503deb9a2228",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2022-01-15&endDate=2022-01-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2022-01-15-dew.json": {
+      "sha256": "1ae6aa1dca31dfcdcfac4d349eb53b03e1916f883d10929bd96a0927ebd0fc41",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2022-01-15&end_date=2022-01-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2022-04-15-airport-input.json": {
+      "sha256": "c52cd480a6ec8dc9fb3ccec834f9dc0359d2fd76a5b59b2eba136b11368f36af",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2022-04-15&endDate=2022-04-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2022-04-15-dew.json": {
+      "sha256": "d3e7fea6fbb4fd19e44736e481a1c52c32fc92889b213e5d63c64baad2be619b",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2022-04-15&end_date=2022-04-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2022-07-15-airport-input.json": {
+      "sha256": "050d0846fdac151e5d8c0e92f84f464cccfc3b69c6826d3753eec4c3cf6782ed",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2022-07-15&endDate=2022-07-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2022-07-15-dew.json": {
+      "sha256": "dc9997f81706a6c5fb86b691896f8ba654673081263f87747073cfb270ca1eba",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2022-07-15&end_date=2022-07-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2022-10-15-airport-input.json": {
+      "sha256": "ba3998f9c67aeff768ddd3fc5b9b1f6c6c6301c688ec6bc7f8e7445d3edda249",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2022-10-15&endDate=2022-10-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2022-10-15-dew.json": {
+      "sha256": "618418235f40223ac0f3ca9bee9be0dec38158743e08a4bea7916f4c7c7083b1",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2022-10-15&end_date=2022-10-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2023-01-15-airport-input.json": {
+      "sha256": "f26de297be84b47b7e2acb591be8bf78d3e2e282a98e33a2d291f2dcb59d92b0",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2023-01-15&endDate=2023-01-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2023-01-15-dew.json": {
+      "sha256": "1fb01e2d041a290a454cfc547e89c54befb7d239aa6b902f54f6322500d2f348",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2023-01-15&end_date=2023-01-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2023-04-15-airport-input.json": {
+      "sha256": "9d5c2ffeabc612b9ff3e5358dc7ba163a3f0f251c8336adcbb14fb13f4ae6d38",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2023-04-15&endDate=2023-04-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2023-04-15-dew.json": {
+      "sha256": "45cdad45fde806ecbdd472155a4d94a16bc2bac8a5539f0bee01ff83134e46b9",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2023-04-15&end_date=2023-04-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2023-07-15-airport-input.json": {
+      "sha256": "d4c6012a2b81deb6134412de2cd0340a4aa57f911871215f55223d5578ac6ea9",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2023-07-15&endDate=2023-07-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2023-07-15-dew.json": {
+      "sha256": "f7f4c46ee3745a4b4c5cd7c81ad80f6fe445cfaf547d3bf6330f9894a58cfa58",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2023-07-15&end_date=2023-07-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2023-10-15-airport-input.json": {
+      "sha256": "1a8d6eec0a0584154f785fe16fe5c83e0e83f0038357a5985c488f9c74ea0f38",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2023-10-15&endDate=2023-10-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2023-10-15-dew.json": {
+      "sha256": "ce324548e9d189b36a2519046857a22b81ddf84e775430536bfebf14b1d2c456",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2023-10-15&end_date=2023-10-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2024-01-15-airport-input.json": {
+      "sha256": "009aa4a992d22a322f760c6f12372a23ba47945cc36d93169ef83c1ec531d222",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2024-01-15&endDate=2024-01-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2024-01-15-dew.json": {
+      "sha256": "e6dc360fe800cf7514746d50c76ae3e8b2a052b9ff787fdc53e1b95e4691cee2",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2024-01-15&end_date=2024-01-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2024-04-15-airport-input.json": {
+      "sha256": "2f5e4153213cebb640a86067d5082dca5c23595606a9da111b59b09079d9d407",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2024-04-15&endDate=2024-04-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2024-04-15-dew.json": {
+      "sha256": "fe6d1ebdbeaaee8ace2dd264fa4e6f9ce00d2977e05febf4601d8f50f6c165d1",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2024-04-15&end_date=2024-04-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2024-07-15-airport-input.json": {
+      "sha256": "1969eb17e548d7c22d0b745f5118e20e289103f3536ef59cc450c5bad4c6547e",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2024-07-15&endDate=2024-07-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2024-07-15-dew.json": {
+      "sha256": "5cfafb0e5bc91870e4778e687bd0069c6f0a41f11bbe2666d543dfc234015dcd",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2024-07-15&end_date=2024-07-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2024-10-15-06-003.idx.json": {
+      "bytes": 40473,
+      "seconds": 1.732,
+      "sha256": "7bfb3fef3fa5048c2255487f530a9e50586a822bd047b6488a3453ffd37e9a46",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20241015/06/atmos/gfs.t06z.pgrb2.0p25.f003.idx"
+    },
+    "2024-10-15-06-003.nc.json": {
+      "bytes": 267576,
+      "seconds": 8.145,
+      "sha256": "1bd8a0b020b63509125657be9d57886382ff9c76a363cae8adf6d52920c0a5c2",
+      "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/g/d084001/2024/20241015/gfs.0p25.2024101506.f003.grib2?time=all&var=Temperature_height_above_ground%2CRelative_humidity_height_above_ground%2Cu-component_of_wind_height_above_ground%2Cv-component_of_wind_height_above_ground%2CPlanetary_Boundary_Layer_Height_surface%2CPressure_surface%2CTemperature_isobaric%2CGeopotential_height_isobaric%2CTotal_precipitation_surface_3_Hour_Accumulation&north=33&south=27&west=73&east=79&accept=netcdf3"
+    },
+    "2024-10-15-06-006.idx.json": {
+      "bytes": 40474,
+      "seconds": 1.719,
+      "sha256": "9bff1566ec6fd6bf0e34d647842f53b127acf293a7dd3f9c892ae38bbf8b3ffc",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20241015/06/atmos/gfs.t06z.pgrb2.0p25.f006.idx"
+    },
+    "2024-10-15-06-006.nc.json": {
+      "bytes": 267576,
+      "seconds": 27.788,
+      "sha256": "176c9b7a7c18c819f706d46aa30d465e525d561b912909a6ce47f3c78b3f2eca",
+      "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/g/d084001/2024/20241015/gfs.0p25.2024101506.f006.grib2?time=all&var=Temperature_height_above_ground%2CRelative_humidity_height_above_ground%2Cu-component_of_wind_height_above_ground%2Cv-component_of_wind_height_above_ground%2CPlanetary_Boundary_Layer_Height_surface%2CPressure_surface%2CTemperature_isobaric%2CGeopotential_height_isobaric%2CTotal_precipitation_surface_6_Hour_Accumulation&north=33&south=27&west=73&east=79&accept=netcdf3"
+    },
+    "2024-10-15-06-009.idx.json": {
+      "bytes": 40478,
+      "seconds": 1.726,
+      "sha256": "5db6eecc9422ae971bf336f9b04270b3108458dd931a9577c448a8e643fc47c6",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20241015/06/atmos/gfs.t06z.pgrb2.0p25.f009.idx"
+    },
+    "2024-10-15-06-009.nc.json": {
+      "bytes": 270128,
+      "seconds": 10.465,
+      "sha256": "374a635326f27983fe7d317dbaca4534a5d2dc67ed50a76061d351eb0aa778e8",
+      "url": "https://thredds.rda.ucar.edu/thredds/ncss/grid/files/g/d084001/2024/20241015/gfs.0p25.2024101506.f009.grib2?time=all&var=Temperature_height_above_ground%2CRelative_humidity_height_above_ground%2Cu-component_of_wind_height_above_ground%2Cv-component_of_wind_height_above_ground%2CPlanetary_Boundary_Layer_Height_surface%2CPressure_surface%2CTemperature_isobaric%2CGeopotential_height_isobaric%2CTotal_precipitation_surface_Mixed_intervals_Accumulation&north=33&south=27&west=73&east=79&accept=netcdf3"
+    },
+    "2024-10-15-airport-input.json": {
+      "sha256": "a76a0850d91fb01d9573fe95039e60f642948f97593479d514dc6631529e67a9",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2024-10-15&endDate=2024-10-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2024-10-15-dew.json": {
+      "sha256": "8f86ac5eb601fadd240bdec243e1c5d727aa64a2188641572e0d2a9c3471fb98",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2024-10-15&end_date=2024-10-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2025-01-15-DPT.grb.json": {
+      "bytes": 534874,
+      "inventory": "583:414432542:d=2025011512:DPT:2 m above ground:12 hour fcst:",
+      "offset": 414432542,
+      "seconds": 6.131827399949543,
+      "sha256": "a9d8a4604a758a9fcb212770b38b7535fb32f4873774c93de18ff077c879148a",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-01-15-PRES.grb.json": {
+      "bytes": 838299,
+      "inventory": "561:403324092:d=2025011512:PRES:surface:12 hour fcst:",
+      "offset": 403324092,
+      "seconds": 3.4414852999616414,
+      "sha256": "8652618ec855e9aacc83c9105864242428b5660a985e37f5e063952a101c835a",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-01-15-PRMSL.grb.json": {
+      "bytes": 871817,
+      "inventory": "1:0:d=2025011512:PRMSL:mean sea level:12 hour fcst:",
+      "offset": 0,
+      "seconds": 2.135595600004308,
+      "sha256": "680c897e991b3888719ad80843794d746c1ccf6127bdb0e89dce4e3295b8aa56",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-01-15-RH.grb.json": {
+      "bytes": 784803,
+      "inventory": "584:414967416:d=2025011512:RH:2 m above ground:12 hour fcst:",
+      "offset": 414967416,
+      "seconds": 5.56392029998824,
+      "sha256": "cba481f463963cea11c861ffcd6fc3da8a67e77d56ca89aca6044ca8c3d50cac",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-01-15-SPFH.grb.json": {
+      "bytes": 1180458,
+      "inventory": "582:413252084:d=2025011512:SPFH:2 m above ground:12 hour fcst:",
+      "offset": 413252084,
+      "seconds": 3.953093299991451,
+      "sha256": "0c20197481e04b620028c4bb0eca9a9746f816793c39505b2bc926b7645daf6c",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-01-15-TMP.grb.json": {
+      "bytes": 874865,
+      "inventory": "581:412377219:d=2025011512:TMP:2 m above ground:12 hour fcst:",
+      "offset": 412377219,
+      "seconds": 9.415373099967837,
+      "sha256": "e6eb2d11a6141eba1d690220f3be9a81fea28cedb29be98b0f709f3701693b75",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-01-15-airport-input.json": {
+      "sha256": "6a5ba02aff67f2bd70182c7a8b7373f103e0b6199f164a4f0ea7434246e1a7ae",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2025-01-15&endDate=2025-01-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2025-01-15-dew.json": {
+      "sha256": "c9c91f41b2f481c127c17af60d5d54b81c6b79ac68e6575661eb6e934d9fcfd1",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2025-01-15&end_date=2025-01-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2025-04-15-DPT.grb.json": {
+      "bytes": 533268,
+      "inventory": "583:424341722:d=2025041512:DPT:2 m above ground:12 hour fcst:",
+      "offset": 424341722,
+      "seconds": 1.3034939999924973,
+      "sha256": "5152f81283627d15167115e8819cebd9e2ca49a20a5a03097aa4c3586b56eff6",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250415/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-04-15-PRES.grb.json": {
+      "bytes": 841102,
+      "inventory": "561:413582664:d=2025041512:PRES:surface:12 hour fcst:",
+      "offset": 413582664,
+      "seconds": 9.451618900056928,
+      "sha256": "e36ea8e0f5b86e2167e36bba155d2fdd5a287bbab756d92452be45f12735164e",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250415/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-04-15-PRMSL.grb.json": {
+      "bytes": 880925,
+      "inventory": "1:0:d=2025041512:PRMSL:mean sea level:12 hour fcst:",
+      "offset": 0,
+      "seconds": 5.478551200008951,
+      "sha256": "bc7ba3a6d417bf995322463d02ab55b7802ad0a477444e6cd2203566bd39c1d2",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250415/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-04-15-RH.grb.json": {
+      "bytes": 776158,
+      "inventory": "584:424874990:d=2025041512:RH:2 m above ground:12 hour fcst:",
+      "offset": 424874990,
+      "seconds": 1.0971366000594571,
+      "sha256": "85352a2853bd85e95d4ca1e8378ea2c42579515606b7bfb8ca13d033efc47dc6",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250415/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-04-15-SPFH.grb.json": {
+      "bytes": 1195397,
+      "inventory": "582:423146325:d=2025041512:SPFH:2 m above ground:12 hour fcst:",
+      "offset": 423146325,
+      "seconds": 1.6918693999759853,
+      "sha256": "710ebcafaa3214b725fbafd9f2dde2ef1772e140acf2caf1f9ddb7365d692393",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250415/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-04-15-TMP.grb.json": {
+      "bytes": 504096,
+      "inventory": "581:422642229:d=2025041512:TMP:2 m above ground:12 hour fcst:",
+      "offset": 422642229,
+      "seconds": 1.135228700004518,
+      "sha256": "e02567a271aad149e8e2564061d5efb80c6d3818521d84290b29d5f2dc635850",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250415/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-04-15-airport-input.json": {
+      "sha256": "4a5201f401380b1d5b83e4df985eb5c86e888d98a9b639cbf314e90764ead532",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2025-04-15&endDate=2025-04-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2025-04-15-dew.json": {
+      "sha256": "1c37096f994455bc87c4407fe11667e050c7e5d2914756808d304884ccde627f",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2025-04-15&end_date=2025-04-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2025-07-15-DPT.grb.json": {
+      "bytes": 526841,
+      "inventory": "583:417832037:d=2025071512:DPT:2 m above ground:12 hour fcst:",
+      "offset": 417832037,
+      "seconds": 2.551261999993585,
+      "sha256": "7a472a97703dbc435ac399e50493f04f800902a675ddb8a7a0448bca09af122e",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250715/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-07-15-PRES.grb.json": {
+      "bytes": 831242,
+      "inventory": "561:407826037:d=2025071512:PRES:surface:12 hour fcst:",
+      "offset": 407826037,
+      "seconds": 4.5415695999981835,
+      "sha256": "add0f7975e7072b9dd7a590a8692cf35e19e1e3859e564b731e21165fcbd4dec",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250715/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-07-15-PRMSL.grb.json": {
+      "bytes": 992635,
+      "inventory": "1:0:d=2025071512:PRMSL:mean sea level:12 hour fcst:",
+      "offset": 0,
+      "seconds": 6.770726799964905,
+      "sha256": "90b7ae578c44d74c77506aff0f2bdac779efa2559c470e08bc6cca0a196f1610",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250715/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-07-15-RH.grb.json": {
+      "bytes": 788515,
+      "inventory": "584:418358878:d=2025071512:RH:2 m above ground:12 hour fcst:",
+      "offset": 418358878,
+      "seconds": 3.472105299937539,
+      "sha256": "776a6baab10016e58b5088ff730b3f3c7fec4eb24dd62140269cc45b5a2662df",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250715/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-07-15-SPFH.grb.json": {
+      "bytes": 1224168,
+      "inventory": "582:416607869:d=2025071512:SPFH:2 m above ground:12 hour fcst:",
+      "offset": 416607869,
+      "seconds": 5.358520600013435,
+      "sha256": "087c291f456dddb63234d238edd8fd3bd68ec3a6ca588a6e85960de7578cf821",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250715/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-07-15-TMP.grb.json": {
+      "bytes": 511515,
+      "inventory": "581:416096354:d=2025071512:TMP:2 m above ground:12 hour fcst:",
+      "offset": 416096354,
+      "seconds": 2.2120741000398993,
+      "sha256": "824d27c102abc24a6887d367a32a8ca9131e67cd1f64a6a87560a54ccd0ff7fd",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250715/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-07-15-airport-input.json": {
+      "sha256": "eff062c98166887bedef8ae34e4f69f5ea839a7e8daa0e9c9544bc29a6082cac",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2025-07-15&endDate=2025-07-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2025-07-15-dew.json": {
+      "sha256": "759ecd5b2ab4d6ada5cf80e10f4af412f9464515888cf1d9a0d90d5305dae235",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2025-07-15&end_date=2025-07-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "2025-10-15-DPT.grb.json": {
+      "bytes": 534029,
+      "inventory": "583:425099825:d=2025101512:DPT:2 m above ground:12 hour fcst:",
+      "offset": 425099825,
+      "seconds": 0.9341609999537468,
+      "sha256": "05a4b9a293a820647cdac90d329b57181524dcede96b0aeb7609ebc25e6be859",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20251015/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-10-15-PRES.grb.json": {
+      "bytes": 831568,
+      "inventory": "561:414404377:d=2025101512:PRES:surface:12 hour fcst:",
+      "offset": 414404377,
+      "seconds": 1.811759499949403,
+      "sha256": "b953474a2079e5067905fc107d4b379b925797955a98aedcb03a3ee23f9754f2",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20251015/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-10-15-PRMSL.grb.json": {
+      "bytes": 991774,
+      "inventory": "1:0:d=2025101512:PRMSL:mean sea level:12 hour fcst:",
+      "offset": 0,
+      "seconds": 1.6410544000100344,
+      "sha256": "1421a4cc6a349de39391f11399bcbcc1e676115f08749a3415c65a00d6d88b70",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20251015/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-10-15-RH.grb.json": {
+      "bytes": 793857,
+      "inventory": "584:425633854:d=2025101512:RH:2 m above ground:12 hour fcst:",
+      "offset": 425633854,
+      "seconds": 1.6681215000571683,
+      "sha256": "2ff238dfc0796324ba01468c4b6ba16039ddf97993d5b7da001c20a688ae0f3f",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20251015/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-10-15-SPFH.grb.json": {
+      "bytes": 1222578,
+      "inventory": "582:423877247:d=2025101512:SPFH:2 m above ground:12 hour fcst:",
+      "offset": 423877247,
+      "seconds": 2.379554499988444,
+      "sha256": "bd886f5c477ae7027e241bff22442159eea57bbedc7846be9a75ae0a1944b6c7",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20251015/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-10-15-TMP.grb.json": {
+      "bytes": 509771,
+      "inventory": "581:423367476:d=2025101512:TMP:2 m above ground:12 hour fcst:",
+      "offset": 423367476,
+      "seconds": 1.2750455000204965,
+      "sha256": "cb2580b7b45a1c3d89676cf9acc12f666a023410f46dab55b04537b8cc9080da",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20251015/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "2025-10-15-airport-input.json": {
+      "sha256": "3fbbd4c6d76130399b0c79cdf41758669224a91e05b7b216953f0c9728750865",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=global-hourly&stations=42181099999&startDate=2025-10-15&endDate=2025-10-17&format=json&dataTypes=TMP%2CDEW&includeStationLocation=1&includeStationName=1"
+    },
+    "2025-10-15-dew.json": {
+      "sha256": "cb040333895cbe7799d4140733f9bcdc6fe298c2ea4a7914bb1ce4441a95af9f",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=28.65%2C30.90&longitude=77.30%2C75.85&models=era5&timezone=GMT&start_date=2025-10-15&end_date=2025-10-17&hourly=temperature_2m%2Cdew_point_2m%2Crelative_humidity_2m%2Csurface_pressure%2Cpressure_msl"
+    },
+    "gdex-bulk-template.json": {
+      "bytes": 381,
+      "sha256": "585eeb5b167118c6fcdd586aa03c509caa7db4db9a94bca1fd8c3eaa148174fa",
+      "url": "https://gdex.ucar.edu/api/control_file_template/d084001/"
+    },
+    "gdex-year-2016.json": {
+      "bytes": 74011,
+      "sha256": "a5be749bc468577ecca8b95f68e42aca0c6c6e43d4a6dd85a3e76fdb4a7f0fdf",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2016/catalog.xml"
+    },
+    "gdex-year-2017.json": {
+      "bytes": 73816,
+      "sha256": "478e9c5db8454659dc15c303aaef5a9cbcc2a7016d1685741fdbe588d976064d",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2017/catalog.xml"
+    },
+    "gdex-year-2018.json": {
+      "bytes": 73816,
+      "sha256": "6d794e372ea73171f7fffa55963f81596bfb71d380e3488211bb41ee49911919",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2018/catalog.xml"
+    },
+    "gdex-year-2019.json": {
+      "bytes": 73995,
+      "sha256": "d583fe21bd86cab8fc7fecb9641ce693d66aeaa1ceb4f35a2348ac706dc8e11e",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2019/catalog.xml"
+    },
+    "gdex-year-2020.json": {
+      "bytes": 74011,
+      "sha256": "7c5ece1f523dede1fc0330a47293cadbbd7b217b6a60b4eee104cdee97e18086",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2020/catalog.xml"
+    },
+    "gdex-year-2021.json": {
+      "bytes": 74011,
+      "sha256": "dcee13409051230ab7598d22b5a7bc34ae7188e15ca146297f0b8618a62e8bc5",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2021/catalog.xml"
+    },
+    "gdex-year-2022.json": {
+      "bytes": 73816,
+      "sha256": "d2999941506a4046ff657c58bbce12171efe7f1fbe56933ac22745ccd04a15a9",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2022/catalog.xml"
+    },
+    "gdex-year-2023.json": {
+      "bytes": 73816,
+      "sha256": "6748b0b8fdafba153881813a26ef5686c79c0bb37ac8534634ff655c272997c3",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2023/catalog.xml"
+    },
+    "gdex-year-2024.json": {
+      "bytes": 74011,
+      "sha256": "b20ddd6f9216b25c341f702502bf2a5a1e4c1135d4bc3c1b058263a133789523",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2024/catalog.xml"
+    },
+    "gdex-year-2025.json": {
+      "bytes": 73816,
+      "sha256": "458e86b6ddf6ad6c7a50cab2bf3419793e14977d6f11296a08b0fbede925d894",
+      "url": "https://tds.gdex.ucar.edu/thredds/catalog/files/g/d084001/2025/catalog.xml"
+    },
+    "google-year-2016.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2016&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2017.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2017&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2018.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2018&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2019.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2019&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2020.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2020&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2021.json": {
+      "bytes": 283,
+      "sha256": "30307e660ba02334c868546a0680cb7c2963487b05dc85d910aa203c5c053dca",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2021&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2022.json": {
+      "bytes": 297,
+      "sha256": "bbd530c6d927611f934d1a3cc6b68fb16a7fe67c4e09c951d702249880ab88bf",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2022&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2023.json": {
+      "bytes": 297,
+      "sha256": "5f552034432bfeb87a5d357f3802778b545e3c66127957bbd61f0e7d4600325f",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2023&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2024.json": {
+      "bytes": 297,
+      "sha256": "f11e86d321b11d459eb35817d580e5250de344f93c20bd068031466350ac5e31",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2024&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "google-year-2025.json": {
+      "bytes": 297,
+      "sha256": "dea81e795909c2f57a7e3854e1ce626ca3c4889beba80631cdfac4ee48bdd250",
+      "url": "https://storage.googleapis.com/storage/v1/b/global-forecast-system/o?prefix=gfs.2025&maxResults=1&fields=items%28name%2CtimeCreated%2Cupdated%29%2CnextPageToken"
+    },
+    "nco-2016-01-15.json": {
+      "bytes": 1840,
+      "sha256": "1bea30a75afa656b67e03572e95bbf4b239bf8e8651a44f3bb38d146ae7d1c26",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2016-01-15T00%3A00Z&edate=2016-01-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2016-04-15.json": {
+      "bytes": 1102,
+      "sha256": "1ba187f9bb9d2a040b995a3f6696a3beac26092721d4034c471caefb8c6b86ba",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2016-04-15T00%3A00Z&edate=2016-04-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2016-07-15.json": {
+      "bytes": 1701,
+      "sha256": "af832339198a25f8aff6131f1f9ba7dde277bbca3212ddfa1d2d2375c3226ea2",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2016-07-15T00%3A00Z&edate=2016-07-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2016-10-15.json": {
+      "bytes": 1182,
+      "sha256": "525caa21ad09b18559385313062c1520c04dfb6254da2570f7e8d160851f2ae9",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2016-10-15T00%3A00Z&edate=2016-10-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2017-01-15.json": {
+      "bytes": 2034,
+      "sha256": "d2a70786fd9ae5facd6234bae10b68095be7d30354acabdf9ea697e8c99829cb",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2017-01-15T00%3A00Z&edate=2017-01-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2017-04-15.json": {
+      "bytes": 1577,
+      "sha256": "66e367fb95ad0f496d094f0e77c0391b31b7316df432455d3663bb5de9a17590",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2017-04-15T00%3A00Z&edate=2017-04-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2017-07-15.json": {
+      "bytes": 2465,
+      "sha256": "df5d7676754e42046f27d37d56b70e07a4c0997af72332f785fa0de816b3bd2c",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2017-07-15T00%3A00Z&edate=2017-07-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2017-10-15.json": {
+      "bytes": 1417,
+      "sha256": "0ae1a6e952095e6ecad975f5a160712dc8b919983571c15d4e938ba2b7577f25",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2017-10-15T00%3A00Z&edate=2017-10-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2018-01-15.json": {
+      "bytes": 1079,
+      "sha256": "91873d31a081cf7f5542100f2611df0e33fed6bcf96dc15fc1a634736945297c",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2018-01-15T00%3A00Z&edate=2018-01-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2018-04-15.json": {
+      "bytes": 2410,
+      "sha256": "d1c6b232277cf16734dd9885d5cde778e28b0039ee4695b3d5dc518a8dd9ac7a",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2018-04-15T00%3A00Z&edate=2018-04-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2018-07-15.json": {
+      "bytes": 1894,
+      "sha256": "9430b8d6197cb0b10f509f29228ce8b0f33cc41f611e41cb7f2ffc953d5eddcb",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2018-07-15T00%3A00Z&edate=2018-07-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2018-10-15.json": {
+      "bytes": 2245,
+      "sha256": "32d403055ceed35590ed14335483918ae80128a539136af1dbaf35e4d7320221",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2018-10-15T00%3A00Z&edate=2018-10-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2019-01-15.json": {
+      "bytes": 1278,
+      "sha256": "4a08a3979830a52f19f55702d889a231bde5411f83ea8de6035f2c4d6cdade36",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2019-01-15T00%3A00Z&edate=2019-01-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2019-04-15.json": {
+      "bytes": 1268,
+      "sha256": "e92998c1d0dc48797437b0d50a30a933e7c1091da923ce60c02be90ada96c742",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2019-04-15T00%3A00Z&edate=2019-04-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2019-07-15.json": {
+      "bytes": 2906,
+      "sha256": "a862f90d8c73c74b21dd85830600c51bfa730c4b9e92ae0d1883bdfe114e5da6",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2019-07-15T00%3A00Z&edate=2019-07-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2019-10-15.json": {
+      "bytes": 4580,
+      "sha256": "288140ef05533d722dcf7ae7697484467630f5f14bfb8bb886c2a15407f8576c",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2019-10-15T00%3A00Z&edate=2019-10-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2020-01-15.json": {
+      "bytes": 2931,
+      "sha256": "fc84339026b0b1bc8de2d2e62ead26d9b4b1f97ac887c43c5e3293e009fc8711",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2020-01-15T00%3A00Z&edate=2020-01-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2020-04-15.json": {
+      "bytes": 2365,
+      "sha256": "663af7f29c9e790efb7de34f78b8e1339befa81c5e21ee7664bf8cacfd7a2914",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2020-04-15T00%3A00Z&edate=2020-04-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2020-07-15.json": {
+      "bytes": 4525,
+      "sha256": "6852fd8f0a1fcd764dcc893a3e23c71e816b191c4325255489ce05a4dab6ab8b",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2020-07-15T00%3A00Z&edate=2020-07-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "nco-2020-10-15.json": {
+      "bytes": 2016,
+      "sha256": "0fe16715ed1024517cf177509cb693079e5c36b343abdf30ca119a98004c7f54",
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?sdate=2020-10-15T00%3A00Z&edate=2020-10-15T16%3A31Z&fmt=text&pil=ADMSDM%2CADMNFD&center=KWNO&limit=100"
+    },
+    "pilot-terrain-receipt.json": {
+      "bytes": 492443,
+      "inventory": "562:404162391:d=2025011512:HGT:surface:12 hour fcst:",
+      "offset": 404162391,
+      "seconds": 3.009966899990104,
+      "sha256": "c51459ae2db9662187fc97a8aad0cfa8e2d158bcde936e001fce37146be0a9df",
+      "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250115/12/atmos/gfs.t12z.pgrb2.0p25.f012"
+    },
+    "point-batch-response.json": {
+      "bytes": 8478,
+      "seconds": 2.7141633999999613,
+      "sha256": "bd1e9717b7b2d79e36e604a500a3f627025c2887996ceec6883c04b462a188d4",
+      "url": "https://api.dynamical.org/v1/forecasts"
+    }
+  },
+  "thermodynamics": {
+    "local": [
+      {
+        "non_null": 0,
+        "other_non_null": 835443,
+        "plausible": 0,
+        "rows": 34461,
+        "year": 2021
+      },
+      {
+        "non_null": 94,
+        "other_non_null": 837723,
+        "plausible": 94,
+        "rows": 34276,
+        "year": 2022
+      },
+      {
+        "non_null": 0,
+        "other_non_null": 812836,
+        "plausible": 0,
+        "rows": 34339,
+        "year": 2023
+      },
+      {
+        "non_null": 0,
+        "other_non_null": 862861,
+        "plausible": 0,
+        "rows": 34463,
+        "year": 2024
+      },
+      {
+        "non_null": 0,
+        "other_non_null": 884658,
+        "plausible": 0,
+        "rows": 33487,
+        "year": 2025
+      }
+    ],
+    "mean": [
+      {
+        "era_closure": -0.011,
+        "moisture_component": -20.656,
+        "mslp_surface": 23.75,
+        "nearest_delta": -0.553,
+        "rh_bias": -33.958,
+        "site": "Delhi",
+        "t_bias": 3.434,
+        "temp_component": -13.292
+      },
+      {
+        "era_closure": -0.014,
+        "moisture_component": -23.982,
+        "mslp_surface": 28.563,
+        "nearest_delta": -0.285,
+        "rh_bias": -30.033,
+        "site": "Ludhiana",
+        "t_bias": 1.678,
+        "temp_component": -6.037
+      }
+    ],
+    "n": 380,
+    "season": [
+      {
+        "era_closure": -0.023,
+        "moisture_component": -17.341,
+        "mslp_surface": 23.084,
+        "nearest_delta": -1.012,
+        "rh_bias": -29.976,
+        "season": "monsoon",
+        "site": "Delhi",
+        "t_bias": 3.068,
+        "temp_component": -12.611
+      },
+      {
+        "era_closure": -0.045,
+        "moisture_component": -24.831,
+        "mslp_surface": 23.752,
+        "nearest_delta": -0.195,
+        "rh_bias": -39.179,
+        "season": "post-monsoon",
+        "site": "Delhi",
+        "t_bias": 3.388,
+        "temp_component": -14.302
+      },
+      {
+        "era_closure": 0.024,
+        "moisture_component": -16.614,
+        "mslp_surface": 23.28,
+        "nearest_delta": 0.064,
+        "rh_bias": -25.414,
+        "season": "pre-monsoon",
+        "site": "Delhi",
+        "t_bias": 3.617,
+        "temp_component": -8.824
+      },
+      {
+        "era_closure": 0.006,
+        "moisture_component": -24.633,
+        "mslp_surface": 25.167,
+        "nearest_delta": -1.196,
+        "rh_bias": -43.092,
+        "season": "winter",
+        "site": "Delhi",
+        "t_bias": 3.721,
+        "temp_component": -18.464
+      },
+      {
+        "era_closure": 0.002,
+        "moisture_component": -17.128,
+        "mslp_surface": 27.69,
+        "nearest_delta": -0.783,
+        "rh_bias": -26.075,
+        "season": "monsoon",
+        "site": "Ludhiana",
+        "t_bias": 2.234,
+        "temp_component": -8.95
+      },
+      {
+        "era_closure": -0.017,
+        "moisture_component": -28.945,
+        "mslp_surface": 28.53,
+        "nearest_delta": -0.299,
+        "rh_bias": -33.011,
+        "season": "post-monsoon",
+        "site": "Ludhiana",
+        "t_bias": 0.939,
+        "temp_component": -4.049
+      },
+      {
+        "era_closure": -0.038,
+        "moisture_component": -18.104,
+        "mslp_surface": 28.122,
+        "nearest_delta": 0.202,
+        "rh_bias": -24.086,
+        "season": "pre-monsoon",
+        "site": "Ludhiana",
+        "t_bias": 2.301,
+        "temp_component": -5.943
+      },
+      {
+        "era_closure": 0.002,
+        "moisture_component": -33.691,
+        "mslp_surface": 30.245,
+        "nearest_delta": -0.255,
+        "rh_bias": -38.69,
+        "season": "winter",
+        "site": "Ludhiana",
+        "t_bias": 1.128,
+        "temp_component": -5.0
+      }
+    ]
+  }
+}

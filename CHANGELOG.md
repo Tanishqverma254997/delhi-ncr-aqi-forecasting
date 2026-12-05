@@ -1,0 +1,47 @@
+# Changelog
+
+Dates follow the repository milestones in IST. Phase 1 design is recorded before the timestamp reconstruction milestone. Update this file and [README.md](README.md) after each subsequent major phase.
+
+## 2026-12-05 · Phase 4 chronological baselines
+
+- Reconciled the two omitted visually verified national bulletin dates and checked both Phase 3A replays against their source intervals, station eligibility, calendar, lag and missing-data rules. [Audit and evidence](phase4/REPORT.md#independent-phase-3a-audit)
+- Added grouped walk-forward validation, label-availability and overlap gates, training-only preprocessing, four baselines and leakage tests. Published 2024 metrics for both observation delays, including prediction coverage, season, station, horizon and severe episodes. The 2025 Phase 3A holdout scores remain unopened. [Results and reproduction](phase4/REPORT.md)
+
+## 2026-12-05 · Phase 3A model-ready historical datasets
+
+- Published 1,096 daily national AQI rows and 973,176 hourly station PM2.5 rows for 2023–2025, with missing outcomes retained and verified station-year boundaries enforced.
+- Added a three-hour station-delay replay, a six-hour sensitivity replay, issue-aligned features, provenance manifests and regression tests. Both scenarios reproduced byte for byte. [Completion report](phase3a/PROGRESS.md) · [Feature dictionary](phase3a/FEATURE_DICTIONARY.md)
+
+## 2026-12-05 · Phase 2D calendar release and fire pilot
+
+- Added reproducible, issue-aligned daily and hourly calendar tables for 2023–2025, a sourced Delhi holiday ledger and tests for publication dates, Diwali, leap day, weekends, rush hour and both target windows.
+- Sampled four preselected NASA FIRMS archive days across MODIS and VIIRS. Retained regional counts, fire radiative power and a directional example for optional retrospective evaluation. [Phase 2D results](phase2d/PROGRESS.md)
+
+## 2026-12-01 · Phase 2C weather investigation and census
+
+- Completed the bounded NOAA GFS pilot, the 2016–2025 metadata census and the 10 PM cutoff checks for both forecast windows.
+- Recorded 1,770 archive-evidence dates, 19 pilot dates with validated PM-window values, and unknown historical project receipt times. Compared archived forecasts against ERA5 and Delhi airport observations. Documented the humidity discrepancy and projected regional acquisition costs.
+- Rebuilt the portfolio README around the verified phase history and documented the local reproduction paths. [Census report](reports/meteorology/CENSUS_FINAL.md) · [Availability](reports/meteorology/AVAILABILITY.md)
+
+## 2026-11-30 · Phase 2B historical releases
+
+- Released `observations_v2` with 170 verified station-years and 1,246,107 usable PM2.5 station-hours. Preserved the 192 unresolved station-years in quarantine.
+- Released `bulletin_aqi_v1` with 3,637 verified national Delhi labels and 16 national nulls. Preserved regional values separately. Reproduced both releases from cached evidence. [Final report](historical/PHASE_2B_FINAL.md) · [Pilot report](reports/phase2b/PHASE_2B.md)
+
+## 2026-11-29 · Phase 2A clock verification
+
+- Established the IST interval-start interpretation for 111 station-years using independent CPCB exports and a frozen verification policy.
+- Rebuilt `observations_v1` from original quarter-hour observations with provenance, QC flags and IST hourly aggregation. [Phase 2A report](phase2/REPORT.md)
+
+## Phase 1 · Forecast design before Phase 2A
+
+- Defined a common 10 PM IST issue time for tomorrow's official Delhi 4 PM CPCB AQI and tomorrow's 24 station-level PM2.5 hourly means.
+- Kept published bulletin labels, calendar-day station measurements and historical availability evidence distinct. [Phase 2A design constraints](phase2/REPORT.md#remaining-limits-and-phase-3-decision)
+
+## 2026-11-27 · Phase 0 prototype revisions
+
+- Reworked the station-hour feature pipeline, fitted the legacy residual PM2.5 prototype and consolidated the regression and tier classifiers into one bundle. Compared the revised pipeline against the previous live settings and persistence on matched historical hours. [Comparison](scripts/compare_benchmark.py)
+
+## 2026-08-31 to 2026-09-07 · Phase 0 audit and warning tiers
+
+- Corrected nowcasting, station-major split and future-weather leakage issues. Documented the weak early regression advantage over persistence and investigated tiered station alerts. [Audit and implementation history](PROJECT_STATUS.md)
