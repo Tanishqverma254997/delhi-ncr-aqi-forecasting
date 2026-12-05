@@ -1,0 +1,319 @@
+{
+  "source_url": "https://app.cpcbccr.com/ccr_docs/caaqms_list_All_India.pdf",
+  "sha256": "72bd87631dffac40b29ebf111bae8fe5f773943734073b93007d18810f055513",
+  "effective_dates": null,
+  "stations": [
+    {
+      "id": "site_5024",
+      "name": "Alipur, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.8153,
+      "longitude": 77.153,
+      "page": 2
+    },
+    {
+      "id": "site_301",
+      "name": "Anand Vihar, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6476,
+      "longitude": 77.3158,
+      "page": 2
+    },
+    {
+      "id": "site_1420",
+      "name": "Ashok Vihar, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6954,
+      "longitude": 77.1817,
+      "page": 2
+    },
+    {
+      "id": "site_108",
+      "name": "Aya Nagar, Delhi",
+      "agency": "IMD",
+      "latitude": 28.4707,
+      "longitude": 77.1099,
+      "page": 2
+    },
+    {
+      "id": "site_1560",
+      "name": "Bawana, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.7762,
+      "longitude": 77.0511,
+      "page": 2
+    },
+    {
+      "id": "site_104",
+      "name": "Burari Crossing, Delhi",
+      "agency": "IMD",
+      "latitude": 28.7257,
+      "longitude": 77.2012,
+      "page": 2
+    },
+    {
+      "id": "site_103",
+      "name": "CRRI Mathura Road, Delhi",
+      "agency": "IMD",
+      "latitude": 28.5512,
+      "longitude": 77.2736,
+      "page": 2
+    },
+    {
+      "id": "site_5393",
+      "name": "Chandni Chowk, Delhi",
+      "agency": "IITM",
+      "latitude": 28.6568,
+      "longitude": 77.2272,
+      "page": 2
+    },
+    {
+      "id": "site_118",
+      "name": "DTU, Delhi",
+      "agency": "CPCB",
+      "latitude": 28.75,
+      "longitude": 77.1113,
+      "page": 3
+    },
+    {
+      "id": "site_1421",
+      "name": "Dr. Karni Singh Shooting Range, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.4986,
+      "longitude": 77.2648,
+      "page": 3
+    },
+    {
+      "id": "site_1422",
+      "name": "Dwarka-Sector 8, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.571,
+      "longitude": 77.0719,
+      "page": 3
+    },
+    {
+      "id": "site_106",
+      "name": "IGI Airport (T3), Delhi",
+      "agency": "IMD",
+      "latitude": 28.5628,
+      "longitude": 77.118,
+      "page": 3
+    },
+    {
+      "id": "site_114",
+      "name": "IHBAS, Dilshad Garden, Delhi",
+      "agency": "CPCB",
+      "latitude": 28.6812,
+      "longitude": 77.3025,
+      "page": 3
+    },
+    {
+      "id": "site_117",
+      "name": "ITO, Delhi",
+      "agency": "CPCB",
+      "latitude": 28.6286,
+      "longitude": 77.2411,
+      "page": 3
+    },
+    {
+      "id": "site_1423",
+      "name": "Jahangirpuri, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.7328,
+      "longitude": 77.1706,
+      "page": 3
+    },
+    {
+      "id": "site_1424",
+      "name": "Jawaharlal Nehru Stadium, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.5803,
+      "longitude": 77.2338,
+      "page": 3
+    },
+    {
+      "id": "site_5395",
+      "name": "Lodhi Road, Delhi",
+      "agency": "IITM",
+      "latitude": 28.5883,
+      "longitude": 77.2217,
+      "page": 3
+    },
+    {
+      "id": "site_109",
+      "name": "Lodhi Road, Delhi",
+      "agency": "IMD",
+      "latitude": 28.5918,
+      "longitude": 77.2273,
+      "page": 3
+    },
+    {
+      "id": "site_1425",
+      "name": "Major Dhyan Chand National Stadium, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6113,
+      "longitude": 77.2377,
+      "page": 3
+    },
+    {
+      "id": "site_122",
+      "name": "Mandir Marg, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6364,
+      "longitude": 77.2011,
+      "page": 3
+    },
+    {
+      "id": "site_1561",
+      "name": "Mundka, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6847,
+      "longitude": 77.0766,
+      "page": 3
+    },
+    {
+      "id": "site_115",
+      "name": "NSIT Dwarka, Delhi",
+      "agency": "CPCB",
+      "latitude": 28.6091,
+      "longitude": 77.0325,
+      "page": 3
+    },
+    {
+      "id": "site_1427",
+      "name": "Najafgarh, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.5702,
+      "longitude": 76.9338,
+      "page": 3
+    },
+    {
+      "id": "site_1426",
+      "name": "Narela, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.8228,
+      "longitude": 77.102,
+      "page": 3
+    },
+    {
+      "id": "site_1429",
+      "name": "Nehru Nagar, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.5679,
+      "longitude": 77.2505,
+      "page": 3
+    },
+    {
+      "id": "site_105",
+      "name": "North Campus, DU, Delhi",
+      "agency": "IMD",
+      "latitude": 28.6574,
+      "longitude": 77.1585,
+      "page": 3
+    },
+    {
+      "id": "site_1428",
+      "name": "Okhla Phase-2, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.5308,
+      "longitude": 77.2713,
+      "page": 3
+    },
+    {
+      "id": "site_1431",
+      "name": "Patparganj, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6238,
+      "longitude": 77.2872,
+      "page": 3
+    },
+    {
+      "id": "site_125",
+      "name": "Punjabi Bagh, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.674,
+      "longitude": 77.131,
+      "page": 3
+    },
+    {
+      "id": "site_1563",
+      "name": "Pusa, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6396,
+      "longitude": 77.1463,
+      "page": 3
+    },
+    {
+      "id": "site_107",
+      "name": "Pusa, Delhi",
+      "agency": "IMD",
+      "latitude": 28.6396,
+      "longitude": 77.1463,
+      "page": 3
+    },
+    {
+      "id": "site_124",
+      "name": "R K Puram, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.5633,
+      "longitude": 77.1869,
+      "page": 3
+    },
+    {
+      "id": "site_1430",
+      "name": "Rohini, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.7325,
+      "longitude": 77.1199,
+      "page": 3
+    },
+    {
+      "id": "site_113",
+      "name": "Shadipur, Delhi",
+      "agency": "CPCB",
+      "latitude": 28.6515,
+      "longitude": 77.1473,
+      "page": 3
+    },
+    {
+      "id": "site_119",
+      "name": "Sirifort, Delhi",
+      "agency": "CPCB",
+      "latitude": 28.5504,
+      "longitude": 77.2159,
+      "page": 3
+    },
+    {
+      "id": "site_1432",
+      "name": "Sonia Vihar, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.7105,
+      "longitude": 77.2495,
+      "page": 3
+    },
+    {
+      "id": "site_1562",
+      "name": "Sri Aurobindo Marg, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.5313,
+      "longitude": 77.1902,
+      "page": 3
+    },
+    {
+      "id": "site_1435",
+      "name": "Vivek Vihar, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6723,
+      "longitude": 77.3153,
+      "page": 3
+    },
+    {
+      "id": "site_1434",
+      "name": "Wazirpur, Delhi",
+      "agency": "DPCC",
+      "latitude": 28.6998,
+      "longitude": 77.1655,
+      "page": 3
+    }
+  ]
+}
