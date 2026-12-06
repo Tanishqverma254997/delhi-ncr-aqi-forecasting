@@ -1,7 +1,9 @@
 """Regression tests for the Phase 3A issue clock and information boundary."""
 
+import argparse
 from datetime import date
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -10,6 +12,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from phase2d.calendar_features import load_holidays, target_features
+from phase3a.access import add_holdout_access_flag, require_full_release_access
 from phase3a.build import publish_or_verify
 from phase3a.features import city_history, daily_product, issue_snapshots, station_product
 from phase3a.sources import EXPERIMENTAL, HOUR, SPECIES, ZONE, digest, read_json, unknown_receipts
@@ -181,8 +184,14 @@ class FeatureTests(unittest.TestCase):
 
 
 class PublishedTests(unittest.TestCase):
+    allow_holdout_labels = False
+
     @classmethod
     def setUpClass(cls):
+        try:
+            require_full_release_access(cls.allow_holdout_labels)
+        except PermissionError as exc:
+            raise unittest.SkipTest(str(exc)) from None
         cls.release = EXPERIMENTAL / "phase3a_v1"
         if not cls.release.is_dir():
             raise unittest.SkipTest("Build the published Phase 3A release first")
@@ -251,4 +260,8 @@ class PublishedTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser(add_help=False)
+    add_holdout_access_flag(parser)
+    args, unittest_args = parser.parse_known_args()
+    PublishedTests.allow_holdout_labels = args.allow_holdout_labels
+    unittest.main(argv=[sys.argv[0], *unittest_args])

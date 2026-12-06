@@ -9,6 +9,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from phase2.common import ROOT, SPECIES, ZONE, digest
+from .access import require_full_release_access
 
 PHASE = Path(__file__).resolve().parent
 EXPERIMENTAL = ROOT / "data/experimental"
@@ -106,7 +107,8 @@ def load_calendar(provenance):
     return tuple(products)
 
 
-def load_bulletin(provenance):
+def load_bulletin(provenance, *, allow_holdout_labels=False):
+    require_full_release_access(allow_holdout_labels)
     base, manifest = release_manifest("bulletin_aqi_v1", provenance)
     path = base / "delhi_daily.parquet"
     provenance[path.relative_to(ROOT).as_posix()] = checked(path, manifest["files"][path.name])
@@ -144,7 +146,8 @@ def load_coordinates(names, provenance):
     return coords
 
 
-def load_observations(provenance):
+def load_observations(provenance, *, allow_holdout_labels=False):
+    require_full_release_access(allow_holdout_labels)
     base, manifest = release_manifest("observations_v2", provenance)
     verification = HISTORICAL / "station-verification.json"
     quarantine = HISTORICAL / "quarantine.json"

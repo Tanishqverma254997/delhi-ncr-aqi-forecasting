@@ -94,9 +94,10 @@ From the project root, use the pinned Phase 3A environment and the existing immu
 ```powershell
 $phase4Py = ".\data\experimental\phase3a_env\Scripts\python.exe"
 & $phase4Py -m pip install -r phase4/requirements.txt
-& $phase4Py -B -m phase4.audit
 & $phase4Py -B -m unittest phase4.test_phase4 phase3a.test_phase3a phase2d.test_features -v
 & $phase4Py -B -m phase4.evaluate
 ```
 
-All 28 evaluation, feature and calendar tests passed. They include a future-observation perturbation across both delays, target and preprocessing perturbations, an overlapping-window example, exact cutoff equality, missing reference slots, grouped splits on shuffled rows, identical target masks, missing-prediction denominators and the December issue at the holdout boundary. Phase 2C.4 acquisition and the immutable releases were read-only for this work. The run trained the ridge baselines only.
+The original 28 evaluation, feature and calendar tests passed. They include a future-observation perturbation across both delays, target and preprocessing perturbations, an overlapping-window example, exact cutoff equality, missing reference slots, grouped splits on shuffled rows, identical target masks, missing-prediction denominators and the December issue at the holdout boundary.
+
+The default test command now skips full-release label checks. The separate provenance audit reads the complete 2023–2025 release. An authorized rerun uses `python -B -m phase4.audit --allow-holdout-labels`. The baseline evaluator uses development data. [Holdout access audit](../phase5/HOLDOUT_AUDIT.md)

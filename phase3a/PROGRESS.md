@@ -61,12 +61,16 @@ Run from the repository root in PowerShell with Python 3.13.3. The required loca
 python -m venv data/experimental/phase3a_env
 $phase3Py = ".\data\experimental\phase3a_env\Scripts\python.exe"
 & $phase3Py -m pip install -r phase3a/requirements.txt
-& $phase3Py -B -m phase3a.build
-& $phase3Py -B -m phase3a.build --delay-hours 6
 & $phase3Py -B -m unittest phase3a.test_phase3a -v
 ```
 
-Run either build a second time to verify its published manifest and Parquets against a fresh build. It reports `reproduced` if the existing bytes match.
+The default test command runs the synthetic feature checks. For an authorized full-release operation, the following commands explicitly enable 2025 label access. Running either build again reports `reproduced` if the existing manifest and Parquets match. [Holdout access audit](../phase5/HOLDOUT_AUDIT.md)
+
+```powershell
+& $phase3Py -B -m phase3a.build --allow-holdout-labels
+& $phase3Py -B -m phase3a.build --delay-hours 6 --allow-holdout-labels
+& $phase3Py -B -m phase3a.test_phase3a --allow-holdout-labels PublishedTests -v
+```
 
 To repeat the prerequisite checks, install the additional packages in the Phase 3A environment and use the existing prototype environment for its benchmark tests.
 

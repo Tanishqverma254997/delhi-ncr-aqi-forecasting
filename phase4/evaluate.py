@@ -23,9 +23,13 @@ def metrics(actual, predicted):
                 r2=1 - mse / variance if variance > 0 else np.nan)
 
 
+def severe_threshold(name):
+    return 400 if name == DAILY else 250
+
+
 def severe_episodes(rows, name):
     """A missing/non-severe target or a gap in the station clock breaks a run."""
-    severe = rows.actual.gt(400 if name == DAILY else 250)
+    severe = rows.actual.gt(severe_threshold(name))
     ordered = rows[severe].sort_values(["station", "start"])
     interval = DAY if name == DAILY else HOUR
     new_run = ordered.station.ne(ordered.station.shift()) | ordered.start.diff().ne(interval)
@@ -33,17 +37,29 @@ def severe_episodes(rows, name):
     return severe, ids
 
 
-def score(name, rows, forecasts):
-    # Also assert one unique physical target per row, including missing targets.
-    target_midnight = rows.issue.dt.tz_convert(ZONE) + 2 * HOUR
-    if rows.duplicated(["station", "start"]).any() or not target_midnight.dt.year.eq(2024).all():
-        raise ValueError("Expected unique 2024 development targets")
-    known = rows.actual.notna()
-    common = known.copy()
+def common_population(rows, forecasts):
+    common = rows.actual.notna()
     for predictions in forecasts.values():
         if not predictions.index.equals(rows.index) or np.isinf(predictions.to_numpy()).any():
             raise ValueError("Misaligned or infinite forecast")
         common &= predictions.notna().all(axis=1)
+    return common
+
+
+def validation_dates(name, rows):
+    start = rows.start.dt.tz_convert(ZONE)
+    dates = start + 8 * HOUR if name == DAILY else start.dt.normalize()
+    issued_for = rows.issue.dt.tz_convert(ZONE) + 2 * HOUR
+    if (not dates.dt.year.eq(2024).all() or not dates.eq(issued_for).all()
+            or rows.duplicated(["station", "start"]).any()):
+        raise ValueError("Expected unique 2024 development targets")
+    return dates
+
+
+def score(name, rows, forecasts):
+    target_midnight = validation_dates(name, rows)
+    known = rows.actual.notna()
+    common = common_population(rows, forecasts)
     severe, episodes = severe_episodes(rows, name)
     groups = [("overall", "all", rows.index), ("severity", "severe", rows.index[severe]),
               ("severity", "below_threshold", rows.index[known & ~severe])]
@@ -71,7 +87,7 @@ def score(name, rows, forecasts):
                     error = pd.Series(abs(actual - estimate), index=paired)
                     record.update(episodes_observed=episodes.nunique(), episodes_scored=ep.nunique(),
                                   episode_mean_mae=error.groupby(ep).mean().mean(),
-                                  severe_recall=np.mean(estimate > (400 if name == DAILY else 250))
+                                  severe_recall=np.mean(estimate > severe_threshold(name))
                                   if len(estimate) else np.nan)
                 output.append(record)
     return output

@@ -2,8 +2,8 @@
 
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
 
+from phase3a.access import DEVELOPMENT_YEARS, read_development_table, require_development_targets
 from phase3a.sources import EXPERIMENTAL, HOUR, ZONE, checked, read_json
 
 DAILY = "daily_aqi"
@@ -44,28 +44,29 @@ def development_data(name, delay):
     checked(path, entry["sha256"])
     # The late 2024 issue for January 1 belongs to the 2025 target year.
     date_key = END[name] if name == DAILY else START[name]
-    bounds = [pd.Timestamp(str(year), tz=ZONE) for year in (2023, 2025)]
-    frame = pq.read_table(path, filters=[(date_key, ">=", bounds[0]),
-                                         (date_key, "<", bounds[1])]).to_pandas()
-    for year in (2023, 2024):
-        group = frame.loc[frame[date_key].dt.year.eq(year), TARGET[name]]
+    frame = read_development_table(path, date_key)
+    target_year = frame[date_key].dt.tz_convert(ZONE).dt.year
+    for year in DEVELOPMENT_YEARS:
+        group = frame.loc[target_year.eq(year), TARGET[name]]
         if {"rows": len(group), "targets": group.count()} != entry["coverage_by_target_year"][str(year)]:
             raise ValueError(f"Incomplete development input: {name}/{year}")
     return frame, entry
 
 
-def folds(frame, name, delay):
+def folds(frame, name, delay, *, validation_year=2024, quarters=(1, 2, 3, 4)):
     """Freeze one training population before the first 22:00 issue of each quarter."""
+    if validation_year not in DEVELOPMENT_YEARS:
+        raise ValueError("Fold validation year must be in development")
+    target_times = frame[END[name] if name == DAILY else START[name]]
+    require_development_targets(target_times)
+    dates = target_times.dt.tz_convert(ZONE).dt.normalize()
     issue = frame.issue_time_utc
-    dates = frame[END[name] if name == DAILY else START[name]].dt.normalize()
-    if not dates.dt.year.isin([2023, 2024]).all():
-        raise ValueError("Development folds accept only 2023 and 2024 targets")
     if not (dates - 2 * HOUR).eq(issue).all():
         raise ValueError("Target date and issue disagree")
     last_end = frame[END[name]].groupby(issue).transform("max")
     available = last_end + (24 if name == DAILY else delay) * HOUR
-    for quarter in range(1, 5):
-        valid = dates.dt.year.eq(2024) & dates.dt.quarter.eq(quarter)
+    for quarter in quarters:
+        valid = dates.dt.year.eq(validation_year) & dates.dt.quarter.eq(quarter)
         first_issue = issue[valid].min()
         first_start = frame.loc[valid, START[name]].min()
         if pd.isna(first_issue):

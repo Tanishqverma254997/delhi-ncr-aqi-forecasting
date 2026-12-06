@@ -3,6 +3,7 @@
 This is a release integrity check. It never fits a model or scores forecasts.
 """
 
+import argparse
 import json
 import warnings
 
@@ -10,13 +11,15 @@ import numpy as np
 import pandas as pd
 
 from phase2.common import ROOT, SPECIES
+from phase3a.access import add_holdout_access_flag, require_full_release_access
 from phase3a.sources import (
     DAY, EXPERIMENTAL, HOUR, checked, load_bulletin, load_calendar, load_observations,
 )
 from .design import DAILY, HOURLY, TARGET, model_inputs, release
 
 
-def reconcile():
+def reconcile(*, allow_holdout_labels=False):
+    require_full_release_access(allow_holdout_labels)
     census = ROOT / "reports/meteorology/CENSUS_DATES.csv"
     census_hash = json.loads(census.with_name("CENSUS_RESULTS.json").read_bytes())["csv_sha256"]
     checked(census, census_hash)
@@ -90,12 +93,13 @@ def audit_snapshot(rows, history, delay):
     return list(calculated)
 
 
-def audit():
+def audit(*, allow_holdout_labels=False):
+    require_full_release_access(allow_holdout_labels)
     provenance = {}
     daily_cal, hourly_cal = load_calendar(provenance)
-    national = load_bulletin(provenance)
-    stations, coordinates = load_observations(provenance)
-    reconcile()
+    national = load_bulletin(provenance, allow_holdout_labels=allow_holdout_labels)
+    stations, coordinates = load_observations(provenance, allow_holdout_labels=allow_holdout_labels)
+    reconcile(allow_holdout_labels=allow_holdout_labels)
     by_station = {}
     for sid, years in stations.items():
         frame = pd.concat(years.values()).sort_index()
@@ -162,5 +166,16 @@ def audit():
             print(f"Audited {delay} h {name}: {len(rows):,} rows, {len(features)} allowed features", flush=True)
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_holdout_access_flag(parser)
+    args = parser.parse_args()
+    try:
+        require_full_release_access(args.allow_holdout_labels)
+    except PermissionError as exc:
+        parser.error(str(exc))
+    audit(allow_holdout_labels=args.allow_holdout_labels)
+
+
 if __name__ == "__main__":
-    audit()
+    main()

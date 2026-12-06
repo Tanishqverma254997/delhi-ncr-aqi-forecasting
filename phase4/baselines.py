@@ -10,6 +10,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from phase2.common import ROOT
+from phase3a.access import require_development_targets
 from phase3a.sources import DAY, HOUR, checked
 from .design import DAILY, END, START, TARGET, development_data, folds, model_inputs, release
 
@@ -56,6 +57,7 @@ def reference_forecasts(clocks, inputs, name, delay):
         return pd.DataFrame(dict(latest=recent.ffill(), seasonal=inputs.aqi_lag_7d.astype(float),
                                  rolling=recent.rolling(7, min_periods=5).mean()))
 
+    require_development_targets(clocks.interval_start_ist)
     out = pd.DataFrame(dict(latest=np.nan, seasonal=np.nan, rolling=inputs.pm25_mean_24h),
                        index=inputs.index)
     _, manifest = release(delay)
@@ -81,23 +83,28 @@ def reference_forecasts(clocks, inputs, name, delay):
     return out
 
 
-def replay(name, delay):
-    frame, entry = development_data(name, delay)
-    inputs = model_inputs(frame, entry)
-    predictions = reference_forecasts(frame[["issue_time_utc", START[name]]], inputs, name, delay)
-    predictions["ridge"] = np.nan
-    receipts = []
-    for train, valid, receipt in folds(frame, name, delay):
-        estimator = ridge_pipeline(entry["feature_columns"])
-        estimator.fit(inputs.iloc[train], frame[TARGET[name]].iloc[train].astype(float))
-        predictions.loc[valid, "ridge"] = estimator.predict(inputs.iloc[valid])
-        receipts.append(dict(product=name, delay_hours=delay, **receipt))
+def scoring_rows(frame, inputs, name):
     date_key = END[name] if name == DAILY else START[name]
     dev = frame[date_key].dt.year.eq(2024)
-    result = pd.DataFrame(dict(
+    return pd.DataFrame(dict(
         issue=frame.issue_time_utc, start=frame[START[name]], actual=frame[TARGET[name]].astype(float),
         station="Delhi" if name == DAILY else inputs.station_id,
         horizon=18 if name == DAILY else inputs.lead_hours,
         season=inputs.bulletin_season if name == DAILY else inputs.season,
-    ))
-    return result.loc[dev].reset_index(drop=True), predictions.loc[dev].reset_index(drop=True), receipts
+    )).loc[dev]
+
+
+def replay(name, delay):
+    frame, entry = development_data(name, delay)
+    splits = list(folds(frame, name, delay))
+    inputs = model_inputs(frame, entry)
+    predictions = reference_forecasts(frame[["issue_time_utc", START[name]]], inputs, name, delay)
+    predictions["ridge"] = np.nan
+    receipts = []
+    for train, valid, receipt in splits:
+        estimator = ridge_pipeline(entry["feature_columns"])
+        estimator.fit(inputs.iloc[train], frame[TARGET[name]].iloc[train].astype(float))
+        predictions.loc[valid, "ridge"] = estimator.predict(inputs.iloc[valid])
+        receipts.append(dict(product=name, delay_hours=delay, **receipt))
+    rows = scoring_rows(frame, inputs, name)
+    return rows.reset_index(drop=True), predictions.loc[rows.index].reset_index(drop=True), receipts

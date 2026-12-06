@@ -13,6 +13,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import tzdata
 
+from .access import add_holdout_access_flag, require_full_release_access
 from .features import (
     BULLETIN_DELAY,
     MIN_CITY_STATIONS,
@@ -125,11 +126,12 @@ def write_product(frame, name, keys, target, year, folder):
     return summary
 
 
-def build_into(folder, delay_hours):
+def build_into(folder, delay_hours, *, allow_holdout_labels=False):
+    require_full_release_access(allow_holdout_labels)
     provenance = {}
     daily_calendar, hourly_calendar = load_calendar(provenance)
-    bulletin = load_bulletin(provenance)
-    histories, coordinates = load_observations(provenance)
+    bulletin = load_bulletin(provenance, allow_holdout_labels=allow_holdout_labels)
+    histories, coordinates = load_observations(provenance, allow_holdout_labels=allow_holdout_labels)
     network = city_history(histories)
     delay = delay_hours * HOUR
     daily = daily_product(daily_calendar, bulletin, network, delay)
@@ -193,13 +195,18 @@ def publish_or_verify(stage, final, manifest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--delay-hours", type=int, choices=(3, 6), default=3)
+    add_holdout_access_flag(parser)
     args = parser.parse_args()
+    try:
+        require_full_release_access(args.allow_holdout_labels)
+    except PermissionError as exc:
+        parser.error(str(exc))
     final = EXPERIMENTAL / ("phase3a_v1" if args.delay_hours == 3 else "phase3a_v1_delay6h")
     wall_start, cpu_start = perf_counter(), process_time()
     with tempfile.TemporaryDirectory(prefix=".phase3a-", dir=EXPERIMENTAL) as folder:
         stage = Path(folder) / "release"
         stage.mkdir()
-        manifest = build_into(stage, args.delay_hours)
+        manifest = build_into(stage, args.delay_hours, allow_holdout_labels=args.allow_holdout_labels)
         action = publish_or_verify(stage, final, manifest)
     print(json.dumps({
         "action": action,
