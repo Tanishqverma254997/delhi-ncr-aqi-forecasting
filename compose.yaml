@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    environment:
+      PHASE6A_PROFILE: synthetic
+    ports:
+      - "127.0.0.1:${AQI_API_PORT:-8000}:8000"
+    init: true
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: deploy/dashboard.Dockerfile
+    environment:
+      PHASE6B_API_URL: "${PHASE6B_API_URL:-http://api:8000}"
+    ports:
+      - "127.0.0.1:${AQI_DASHBOARD_PORT:-8501}:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    init: true

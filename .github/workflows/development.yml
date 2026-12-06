@@ -1,0 +1,66 @@
+name: Development tests and container smoke
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  development-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [api, dashboard]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13.3'
+          cache: pip
+          cache-dependency-path: deploy/${{ matrix.component }}.lock
+      - name: Install pinned runtime dependencies
+        run: python -m pip install --only-binary=:all: -r deploy/${{ matrix.component }}.lock
+      - name: Serving and development guard tests
+        if: matrix.component == 'api'
+        run: |
+          test ! -d data/experimental
+          python -m pip install --only-binary=:all: httpx==0.28.1 httpcore==1.0.9 certifi==2026.11.20
+          python -B -m unittest phase3a.test_phase3a.FeatureTests phase4.test_phase4 \
+            phase5.test_holdout_access phase5.test_phase5 phase5b.test_phase5b \
+            phase6a.test_phase6a phase6c.test_demo -v
+      - name: Dashboard tests
+        if: matrix.component == 'dashboard'
+        run: python -B -m unittest phase6b.test_phase6b -v
+
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Build and start both containers
+        run: |
+          test ! -d data/experimental
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 120
+      - name: Verify isolated runtimes
+        run: |
+          for service in api dashboard; do
+            docker compose exec -T "$service" python -c \
+              'import os; from pathlib import Path; assert os.getuid() != 0; assert not any(Path(p).exists() for p in ("data", ".git", ".env", ".aws", "venv"))'
+          done
+      - name: Smoke-test the HTTP routes and rendered dashboard
+        run: |
+          python3 -B phase6c/smoke.py
+          docker compose exec -T dashboard python -B - --dashboard-app phase6b/app.py < phase6c/smoke.py
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop services
+        if: always()
+        run: docker compose down

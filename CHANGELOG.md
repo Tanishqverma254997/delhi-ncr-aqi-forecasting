@@ -2,6 +2,37 @@
 
 Dates follow the repository milestones in IST. Phase 1 design is recorded before the timestamp reconstruction milestone. Update this file and [README.md](README.md) after each subsequent major phase.
 
+## 2026-12-07 · Phase 6C containers and reproducibility
+
+- Added non-root FastAPI and Streamlit images with pinned runtimes, Compose readiness gates and a dataset-free synthetic demo. Trusted local 2024 replay uses a separate read-only mount configuration.
+- Added development-only GitHub Actions and end-to-end checks for both forecasts, the dashboard and the 2025 holdout guard.
+- Moved research history into linked documentation, brought the screenshot and benchmark results into the README quick start, and refreshed weather coverage from verified stage receipts. [Container setup](docs/CONTAINERS.md) · [Research history](docs/RESEARCH.md)
+
+## 2026-12-06 · Phase 6B Streamlit dashboard
+
+- Added a responsive dashboard backed by the Phase 6A API, with Delhi AQI categories, hourly Plotly forecasts, an offline station map, severe warnings and model provenance.
+- Added 2024 replay controls, a labeled synthetic mode, a verified-feed requirement for live forecasts, and a comparison of published Phase 4, 5 and 5B metrics.
+- Added dashboard tests, browser screenshots and local setup commands. [Dashboard walkthrough](docs/LOCAL_REPRODUCTION.md#phase-6b-streamlit-dashboard)
+
+## 2026-12-06 · Phase 6A model serving and inference
+
+- Added versioned Ridge, XGBoost and weighted XGBoost development artifacts for both next-day products, with feature schemas, training cutoffs and optional severe classifiers.
+- Added FastAPI health, model and forecast routes, with explicit historical replay and synthetic demonstration modes. Live requests return an availability error. Added schema and missing-input checks, structured logs and serving tests.
+- Reused the guarded Phase 4 training windows and kept Phase 2C.4 independent. [Setup and request examples](docs/LOCAL_REPRODUCTION.md#phase-6a-model-serving)
+
+## 2026-12-06 · Phase 5B severe warning experiments
+
+- Compared double-weighted XGBoost regression and binary classification with the original point forecasts and baselines. Fixed probability cutoffs using out-of-sample 2023 predictions and evaluated the existing 2024 folds at both delays. [Warning metrics and episode results](phase5b/REPORT.md)
+
+## 2026-12-06 · Holdout access audit and development guard
+
+- Traced the three release-integrity tests that read 2025 labels and checked the Phase 5 training and scoring path against the archived 2024 results. Added fail-closed development checks, explicit full-release access and synthetic regression tests. [Audit and final-evaluation status](phase5/HOLDOUT_AUDIT.md)
+
+## 2026-12-06 · Phase 5 XGBoost development comparison
+
+- Replayed both forecast products at three- and six-hour observation delays with fixed CPU XGBoost fits and verified the Phase 4 folds, baseline metrics and scoring populations.
+- Published raw and physically bounded results, severe-pollution detection and false alarms, and quarterly training and validation errors. [Results and reproduction](phase5/REPORT.md)
+
 ## 2026-12-05 · Phase 4 chronological baselines
 
 - Reconciled the two omitted visually verified national bulletin dates and checked both Phase 3A replays against their source intervals, station eligibility, calendar, lag and missing-data rules. [Audit and evidence](phase4/REPORT.md#independent-phase-3a-audit)
