@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 
 from phase3a.sources import HOUR, ZONE
-from phase4.design import DAILY, HOURLY, TARGET, development_data
+from phase4.design import DAILY, HOURLY, TARGET
+from phase4.test_phase4 import synthetic_daily_replay_data
 from .evaluate import BASELINES, alert_metrics, compare, replay
 from .models import constrain, encode_categories, xgboost_predictions
 
@@ -95,12 +96,13 @@ class ReplayTests(unittest.TestCase):
                 step.assert_not_called()
 
     def test_future_features_and_validation_labels_cannot_change_quarter_one(self):
-        frame, entry = development_data(DAILY, 3)
+        frame, entry = synthetic_daily_replay_data()
         dates = frame.window_end_ist
         validation = dates.dt.year.eq(2024)
         first = (validation & dates.dt.quarter.eq(1)).sum()
         with patch("phase5.evaluate.development_data", return_value=(frame, entry)):
             _, original, _, fit_errors = replay(DAILY, 3)
+            self.assertTrue(np.isfinite(original.iloc[:first]).all().all())
             self.assertEqual(fit_errors[0]["train_scored"], 364)
             frame.loc[validation, TARGET[DAILY]] = 499
             later = validation & dates.dt.quarter.gt(1)

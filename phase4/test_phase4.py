@@ -6,7 +6,7 @@ import pandas as pd
 
 from phase3a.sources import DAY, HOUR, ZONE
 from .baselines import hourly_references, reference_forecasts, replay
-from .design import DAILY, HOURLY, TARGET, development_data, folds, model_inputs
+from .design import DAILY, HOURLY, TARGET, folds, model_inputs
 from .evaluate import metrics, score, severe_episodes
 
 
@@ -15,6 +15,23 @@ def daily_frame():
     return pd.DataFrame(dict(issue_time_utc=(dates-2*HOUR).tz_convert("UTC"),
                              window_start_ist=dates-8*HOUR, window_end_ist=dates+16*HOUR,
                              target_national_aqi=np.arange(len(dates)) % 400))
+
+
+def synthetic_daily_replay_data():
+    frame = daily_frame()
+    frame["aqi_lag_2d"] = frame[TARGET[DAILY]].shift(2)
+    frame["aqi_lag_7d"] = frame[TARGET[DAILY]].shift(7)
+    frame["pm25_at_cutoff"] = 30.0 + np.arange(len(frame)) % 100
+    frame["pm25_mean_24h"] = frame.pm25_at_cutoff.rolling(2, min_periods=1).mean()
+    frame.loc[frame.index[::5], "pm25_mean_24h"] = np.nan
+    winter = frame.window_end_ist.dt.month.isin([12, 1, 2])
+    frame["bulletin_season"] = np.where(winter, "winter", "other")
+    entry = {
+        "feature_columns": ["aqi_lag_2d", "aqi_lag_7d", "pm25_at_cutoff", "pm25_mean_24h", "bulletin_season"],
+        "metadata_columns": ["issue_time_utc", "window_start_ist", "window_end_ist"],
+        "target_column": TARGET[DAILY],
+    }
+    return frame, entry
 
 
 class SplitTests(unittest.TestCase):
@@ -100,8 +117,10 @@ class BaselineTests(unittest.TestCase):
                 model_inputs(f, dict(entry, feature_columns=[forbidden]))
 
     def test_validation_labels_and_future_preprocessing_cannot_change_first_forecast(self):
-        frame, entry = development_data(DAILY, 3)
-        _, original, _ = replay(DAILY, 3)
+        frame, entry = synthetic_daily_replay_data()
+        with patch("phase4.baselines.development_data", return_value=(frame, entry)):
+            _, original, _ = replay(DAILY, 3)
+        self.assertTrue(np.isfinite(original.iloc[0]).all())
         first_issue = frame.window_end_ist.dt.date.astype(str).eq("2024-01-01")
         subsequent = frame.issue_time_utc > frame.loc[first_issue, "issue_time_utc"].iloc[0]
         frame.loc[first_issue | subsequent, TARGET[DAILY]] = 499
