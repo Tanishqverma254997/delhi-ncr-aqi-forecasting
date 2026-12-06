@@ -11,7 +11,7 @@ The screenshot uses local 2024 replay artifacts. The fresh-clone demo opens in *
 Install Docker Desktop or Docker Engine with the Compose plugin, then run:
 
 ```sh
-git clone https://github.com/Tanishqverma254997/delhi-ncr-aqi-forecasting.git
+git clone -b experiment/multi-tier-alert-system https://github.com/Tanishqverma254997/delhi-ncr-aqi-forecasting.git
 cd delhi-ncr-aqi-forecasting
 docker compose up --build --wait --wait-timeout 120
 ```
