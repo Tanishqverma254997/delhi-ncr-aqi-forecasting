@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from weather_period import cohort,DAY,DEFAULT_START,DEFAULT_END
+from weather_period import cohort,DAY,DEFAULT_START,DEFAULT_END,REPORT
 from publish_weather import digest
 from weather_checkpoints import staged_receipt
 
@@ -39,6 +39,8 @@ def audit_native(path,receipt,day):
 
 def audit_partitions(root,ledger,manifest_files=None):
     """Check weather payloads without reading AQI, PM2.5 targets, or model results."""
+    stations=json.loads((REPORT/"STATION_GRID_POINTS.json").read_bytes())["stations"]
+    point_ids={r["id"] for r in stations} | {"Delhi_reference"}
     rows=0
     months=Counter()
     missing=[]
@@ -68,7 +70,7 @@ def audit_partitions(root,ledger,manifest_files=None):
         if not np.isfinite(reference[list(REQUIRED)]).all().all():
             raise ValueError(f"Missing required Delhi field on {day}")
         points=receipt["sites"]+receipt["reference_points"]
-        if frame.point.nunique()!=points:
+        if set(frame.point)!=point_ids or len(point_ids)!=points:
             raise ValueError(f"Unexpected point membership on {day}")
         if set(frame.window.unique())!={"bulletin_elapsed","bulletin_future","pm"}:
             raise ValueError(f"Unexpected forecast window on {day}")
@@ -88,6 +90,14 @@ def audit(root,start,end):
     ledger=cohort(start,end)
     manifest=json.loads((root/"manifest.json").read_text())
     coverage=json.loads((root/"coverage.json").read_text())
+    if (manifest["version"]!=f"operational_weather_v1_target_{start:%Y%m%d}_{end:%Y%m%d}" or
+        manifest["target_start_ist"]!=str(start) or manifest["target_end_ist"]!=str(end) or
+        manifest["forecast_initialization_hour_utc"]!=6 or manifest["issue_cutoff_hour_ist"]!="22:00"):
+        raise ValueError("Release period or forecast clock differs from the selected cohort")
+    if end>=date(2025,1,1) and coverage.get("scope")!="weather_only":
+        raise ValueError("Holdout release must use weather-only coverage")
+    if manifest["validation_inputs"]!={name:digest(REPORT/name) for name in ("CENSUS_DATES.csv","STATION_GRID_POINTS.json")}:
+        raise ValueError("Release validation input checksum mismatch")
     expected={"coverage.json"}|{f"{day}/{name}" for day in ledger for name in ("native.npz","hourly.parquet","receipt.json")}
     actual={path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
     if manifest["issue_dates"]!=len(ledger) or set(manifest["files"])!=expected or actual!=expected|{"manifest.json"}:
@@ -101,9 +111,19 @@ def audit(root,start,end):
     rows=summary["rows"]
     if rows!=coverage["station_window_rows"]:
         raise ValueError("Coverage row total differs from verified payload")
-    return dict(version=manifest["version"],manifest_sha256=digest(root/"manifest.json"),
-                files=len(expected),issue_dates=len(ledger),rows=rows,cpcb_bulletin_matches=coverage["national_overlap"],
-                hourly_pm_matches=coverage["hourly_overlap"],payload_bytes=manifest["payload_bytes"])
+    result=dict(version=manifest["version"],manifest_sha256=digest(root/"manifest.json"),
+                files=len(expected),issue_dates=len(ledger),rows=rows,payload_bytes=manifest["payload_bytes"])
+    if coverage.get("scope")=="weather_only":
+        if set(coverage)!={"scope","station_window_rows","targets"}:
+            raise ValueError("Unexpected fields in weather-only coverage")
+        for day,evidence in ledger.items():
+            if coverage["targets"][str(day+DAY)]!=dict(issue=str(day),archive=evidence["full_pm_06"],
+                                                       evidence_sha256=evidence["metadata_sha256"]):
+                raise ValueError(f"Weather-only target provenance mismatch on {day}")
+        result.update(scope="weather_only",target_months=summary["verified_target_months"])
+    else:
+        result.update(cpcb_bulletin_matches=coverage["national_overlap"],hourly_pm_matches=coverage["hourly_overlap"])
+    return result
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

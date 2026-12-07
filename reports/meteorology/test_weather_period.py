@@ -9,6 +9,35 @@ import run_historical
 from weather_period import cohort, DEFAULT_START, DEFAULT_END
 
 class WeatherPeriodTests(TestCase):
+    def test_holdout_publication_only_reads_staged_weather(self):
+        import hashlib
+        import json
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            issue = "2024-12-31"
+            target = date(2025, 1, 1)
+            source = root / "cache" / "operational-staging" / issue
+            source.mkdir(parents=True)
+            files = {}
+            for name in ("hourly.parquet", "native.npz"):
+                (source / name).write_bytes(name.encode())
+                files[name] = hashlib.sha256(name.encode()).hexdigest()
+            evidence = cohort(target, target)[date.fromisoformat(issue)]
+            receipt = dict(issue_date=issue, archive=evidence["full_pm_06"], files=files, rows=1920)
+            (source / "receipt.json").write_text(json.dumps(receipt))
+            with (patch.object(publish_weather, "ROOT", root), patch.object(publish_weather, "CACHE", root/"cache"),
+                  patch.object(publish_weather, "report", side_effect=AssertionError("Pollution access"))):
+                publish_weather.publish(target, target)
+                publish_weather.publish(target, target, weather_only=True)
+                dest = root / "operational_weather_v1_target_20250101_20250101"
+                coverage = json.loads((dest / "coverage.json").read_bytes())
+                self.assertEqual(set(coverage), {"scope", "station_window_rows", "targets"})
+                self.assertEqual(coverage["targets"][str(target)]["issue"], issue)
+                (dest / issue / "hourly.parquet").write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "immutable"):
+                    publish_weather.publish(target, target)
+
     def test_recent_cohort_uses_ist_target_day(self):
         selected=cohort(DEFAULT_START,DEFAULT_END)
         self.assertEqual(len(selected),1096)

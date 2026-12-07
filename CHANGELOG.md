@@ -2,6 +2,12 @@
 
 Dates follow the repository milestones in IST. Phase 1 design is recorded before the timestamp reconstruction milestone. Update this file and [README.md](README.md) after each subsequent major phase.
 
+## 2026-12-07 · Phase 3B weather integration and bounded ablation
+
+- Joined the audited 06 UTC forecasts to Phase 3A on both product clocks for all 731 development dates. Reconciled two visually verified national AQI labels and retained issue-level source receipts and coordinate missingness.
+- Compared Ridge, XGBoost and severe-weighted XGBoost on four identical chronological 2024 folds. Added four weather-family removal tests. Weather reduced unweighted XGBoost MAE by 13.4% for daily AQI and 4.9% for hourly PM₂.₅. Published annual, quarterly and seasonal scores and alert counts. [Completion report](phase3b/REPORT.md) · [Feature dictionary](phase3b/FEATURE_DICTIONARY.md)
+- Published and independently audited the separate 365-day 2025 weather-only release with 700,800 rows. Added tests for the forecast windows, missing coordinates, physics, paired scoring, label reconciliation and weather-only publication.
+
 ## 2026-12-07 · Phase 2C.4 2023–2024 weather release
 
 - Recovered three failed 06 UTC GFS issue dates from matching regional archive copies. Added guards for malformed headers, ambiguous or mistimed coordinates, and corrupt payloads. Preserved the original responses, 728 valid staged dates and provider request records.

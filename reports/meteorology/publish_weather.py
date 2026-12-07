@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 
 from staged_coverage import report
+from weather_checkpoints import staged_receipt
 from weather_period import cohort, DEFAULT_START, DEFAULT_END, DAY
 
 ROOT=Path("data/experimental")
@@ -18,11 +19,28 @@ def digest(path):
     with path.open("rb") as handle:
         return hashlib.file_digest(handle,"sha256").hexdigest()
 
-def publish(start,end,*,audit=None):
+def weather_only_coverage(staging, selected):
+    targets = {}
+    rows = 0
+    for day, evidence in selected.items():
+        receipt = staged_receipt(staging, day)
+        if receipt is None:
+            continue
+        if receipt["archive"] != evidence["full_pm_06"]:
+            raise ValueError(f"Archive evidence mismatch on {day}")
+        targets[str(day + DAY)] = dict(issue=str(day), archive=receipt["archive"],
+                                       evidence_sha256=evidence["metadata_sha256"])
+        rows += receipt["rows"]
+    return dict(scope="weather_only", station_window_rows=rows, targets=targets)
+
+
+def publish(start,end,*,audit=None,weather_only=False):
+    weather_only = weather_only or end >= date(2025, 1, 1)
     selected=cohort(start,end)
     ledger={str(day):row for day,row in selected.items()}
     eligible=set(ledger)
-    coverage=report(eligible,write=False)
+    coverage=(weather_only_coverage(CACHE/"operational-staging",selected)
+              if weather_only else report(eligible,write=False))
     actual={item["issue"] for item in coverage["targets"].values()}
     if actual!=eligible:
         raise ValueError(f"Selected period requires {len(eligible)} eligible issue dates; {len(actual)} verified, {len(eligible-actual)} missing.")
@@ -70,10 +88,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--target-start",type=date.fromisoformat,default=DEFAULT_START)
     parser.add_argument("--target-end",type=date.fromisoformat,default=DEFAULT_END)
+    parser.add_argument("--weather-only", action="store_true")
     args=parser.parse_args()
     from audit_weather_release import audit
     dest=ROOT/f"operational_weather_v1_target_{args.target_start:%Y%m%d}_{args.target_end:%Y%m%d}"
-    result=publish(args.target_start,args.target_end,audit=audit)
+    result=publish(args.target_start,args.target_end,audit=audit,weather_only=args.weather_only)
     audit_path=CACHE/(dest.name+"-audit.json")
     temporary=audit_path.with_suffix(".writing")
     temporary.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

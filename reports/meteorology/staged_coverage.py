@@ -37,8 +37,12 @@ def report(selection=None, *, write=True):
         target=(pd.Timestamp(d)+pd.Timedelta(days=1)).date().isoformat()
         coverage[target]=dict(issue=d,archive=r["archive"],evidence_sha256=evidence[d]["metadata_sha256"],
                               hourly_pm_pairs={k:0 for k in ("one_quarter","three_quarters","four_quarters")})
-    labels=pd.read_parquet(D/"bulletin_aqi_v1/delhi_daily.parquet",columns=["date_ist","verification_status","national_aqi"])
-    verified=set(labels.loc[labels.verification_status.eq("national_verified")&labels.national_aqi.notna(),"date_ist"].astype(str))
+    verified=set()
+    if coverage:
+        labels=pd.read_parquet(D/"bulletin_aqi_v1/delhi_daily.parquet",
+                               columns=["date_ist","verification_status","national_aqi"],
+                               filters=[("date_ist","in",list(coverage))])
+        verified=set(labels.loc[labels.verification_status.eq("national_verified")&labels.national_aqi.notna(),"date_ist"].astype(str))
     sites={r["id"] for r in json.loads((REPORT/"STATION_GRID_POINTS.json").read_text())["stations"]}
     for target,c in coverage.items():c["national_verified"]=target in verified
     for year in sorted({int(d[:4]) for d in coverage}):
