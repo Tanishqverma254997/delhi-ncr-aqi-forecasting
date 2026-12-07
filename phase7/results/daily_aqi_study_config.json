@@ -1,0 +1,125 @@
+{
+  "config": {
+    "delay_hours": 3,
+    "direction": "minimize",
+    "expected_labeled": 366,
+    "expected_scheduled": 366,
+    "fixed_xgboost_params": {
+      "device": "cpu",
+      "enable_categorical": true,
+      "max_bin": 128,
+      "n_jobs": 2,
+      "objective": "reg:squarederror",
+      "random_state": 42,
+      "tree_method": "hist"
+    },
+    "max_trials_cap": 12,
+    "objective_metric": "overall_mae",
+    "product": "daily_aqi",
+    "quarters": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "retention_rule": {
+      "max_relative_rmse_degradation": 0.02,
+      "min_quarters_improved": 2,
+      "min_relative_mae_improvement": 0.01
+    },
+    "sampler": {
+      "multivariate": false,
+      "n_startup_trials": 4,
+      "name": "TPESampler"
+    },
+    "schema_version": "phase7-v1",
+    "scoring_population_id": "phase3b_labeled_2024",
+    "search_space": {
+      "colsample_bytree": {
+        "high": 1.0,
+        "kind": "float",
+        "low": 0.7,
+        "rationale": "Feature subsampling to decorrelate overlapping pollution lags and weather summaries.",
+        "step": 0.1
+      },
+      "feature_set": {
+        "choices": [
+          "weather",
+          "without_wind"
+        ],
+        "kind": "categorical",
+        "rationale": "Compare full weather against Phase 3B wind-removal challenger (lower RMSE and 0 FP)."
+      },
+      "learning_rate": {
+        "high": 0.1,
+        "kind": "float",
+        "log": true,
+        "low": 0.02,
+        "rationale": "Smooth boosting step sizes around 0.05 for small-sample stability."
+      },
+      "max_depth": {
+        "high": 4,
+        "kind": "int",
+        "low": 2,
+        "rationale": "Keep trees shallow on 364-638 daily training rows to avoid memorizing individual days.",
+        "step": 1
+      },
+      "min_child_weight": {
+        "high": 24,
+        "kind": "int",
+        "low": 4,
+        "rationale": "Prevent tiny day clusters from driving splits around the Phase 3B anchor of 8.",
+        "step": 4
+      },
+      "n_estimators": {
+        "high": 280,
+        "kind": "int",
+        "low": 80,
+        "rationale": "Bound tree count and CPU runtime around the Phase 3B baseline of 160 trees.",
+        "step": 40
+      },
+      "reg_lambda": {
+        "high": 20.0,
+        "kind": "float",
+        "log": true,
+        "low": 1.0,
+        "rationale": "L2 leaf weight regularization around the Phase 3B anchor of 5.0."
+      },
+      "subsample": {
+        "high": 1.0,
+        "kind": "float",
+        "low": 0.7,
+        "rationale": "Mild row subsampling to reduce variance across small daily folds.",
+        "step": 0.1
+      }
+    },
+    "seed": 42,
+    "source_digests": {
+      "phase3a_daily_aqi_parquet_sha256": "149e775796809974d191fd931f9515bdf8a58ccb458fd4588bae8b0f05de25cb",
+      "phase3a_manifest_sha256": "b853066e42c8e32d618fa1b80db918c36eb1fea7b4e01045bb8cd48b184ea1c3",
+      "phase3b_daily_aqi_parquet_sha256": "53b29bb0b69576d59c649cc891873805dfc4a2a9fd3ca9b281200d51e9dbc6b2",
+      "phase3b_manifest_sha256": "728aff3fec414492ef71771d9654ba4e0afd39b63db56fa5498203849505b276",
+      "phase3b_weather_manifest_sha256": "39c009eb03d055e8c3c12c8fa66896a4cb77b2e6f5606bcc2f9f06b1a7247843"
+    },
+    "study_name": "phase7_daily_aqi_v1",
+    "validation_year": 2024
+  },
+  "config_sha256": "c28369d82b3705d54dcfdfdcffbb064c86316dbb7bca88cc5f0e415bae61009a",
+  "status": {
+    "best_overall_mae": 24.682332450574865,
+    "best_params": {
+      "colsample_bytree": 0.8999999999999999,
+      "feature_set": "without_wind",
+      "learning_rate": 0.03386026735654593,
+      "max_depth": 2,
+      "min_child_weight": 8,
+      "n_estimators": 280,
+      "reg_lambda": 1.09080684830168,
+      "subsample": 0.8999999999999999
+    },
+    "best_trial_number": 2,
+    "completed_trials": 3,
+    "failed_trials": 0,
+    "total_trials": 3
+  }
+}

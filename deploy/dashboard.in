@@ -1,0 +1,2 @@
+-r ../phase6b/requirements.txt
+tzdata==2025.2

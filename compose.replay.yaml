@@ -1,0 +1,25 @@
+services:
+  api:
+    environment:
+      PHASE6A_PROFILE: artifact
+      PHASE6A_DAILY_ARTIFACT: /run/aqi/daily
+      PHASE6A_HOURLY_ARTIFACT: /run/aqi/hourly
+    volumes:
+      - type: bind
+        source: "${AQI_DAILY_BUNDLE:?Set AQI_DAILY_BUNDLE to a trusted local directory}"
+        target: /run/aqi/daily
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${AQI_HOURLY_BUNDLE:?Set AQI_HOURLY_BUNDLE to a trusted local directory}"
+        target: /run/aqi/hourly
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${AQI_PHASE3A_RELEASE:?Set AQI_PHASE3A_RELEASE to the matching Phase 3A release directory}"
+        target: /app/data/experimental/${AQI_PHASE3A_FOLDER:-phase3a_v1}
+        read_only: true
+        bind:
+          create_host_path: false
