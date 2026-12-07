@@ -2,6 +2,11 @@
 
 Dates follow the repository milestones in IST. Phase 1 design is recorded before the timestamp reconstruction milestone. Update this file and [README.md](README.md) after each subsequent major phase.
 
+## 2026-12-07 · Phase 2C.4 2023–2024 weather release
+
+- Recovered three failed 06 UTC GFS issue dates from matching regional archive copies. Added guards for malformed headers, ambiguous or mistimed coordinates, and corrupt payloads. Preserved the original responses, 728 valid staged dates and provider request records.
+- Published and independently audited the 731-date 2023–2024 weather release. Audited all 365 staged 2025 weather dates without scoring the holdout. [Release manifest details and recovery evidence](reports/meteorology/PROGRESS.md#phase-2c4-20232024-weather-release)
+
 ## 2026-12-07 · Phase 6C containers and reproducibility
 
 - Added non-root FastAPI and Streamlit images with pinned runtimes, Compose readiness gates and a dataset-free synthetic demo. Trusted local 2024 replay uses a separate read-only mount configuration.
@@ -47,6 +52,12 @@ Dates follow the repository milestones in IST. Phase 1 design is recorded before
 
 - Added reproducible, issue-aligned daily and hourly calendar tables for 2023–2025, a sourced Delhi holiday ledger and tests for publication dates, Diwali, leap day, weekends, rush hour and both target windows.
 - Sampled four preselected NASA FIRMS archive days across MODIS and VIIRS. Retained regional counts, fire radiative power and a directional example for optional retrospective evaluation. [Phase 2D results](phase2d/PROGRESS.md)
+
+## 2026-12-05 · Phase 2C.4 scope and reliability
+
+- Narrowed required weather acquisition to 1,096 IST target dates in 2023–2025. Audited 461 verified staged dates across the full archive cohort, one of which is in the revised period.
+- Recovered an existing May 2022 request via an explicit validated byte range. Preserved the forecast cache and provider request records. Hardened timeout and interrupted-transfer recovery.
+- Added recent-first planning, a network-free dry run and immutable releases keyed by inclusive IST target dates. Full acquisition is paused. [Revised scope and evidence](reports/meteorology/PHASE_2C4_SCOPE.md)
 
 ## 2026-12-01 · Phase 2C weather investigation and census
 

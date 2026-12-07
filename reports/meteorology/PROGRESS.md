@@ -85,8 +85,70 @@ July had one missing original forecast lead across all four GDEX groups, 13 July
 
 June's 30 dates passed, and temporary requests 1022324–1022327 were released after validation. May is processing under the same takeover launcher. Surface delivery is locally complete, and the runner is collecting or waiting for the other three groups. At this checkpoint 214 of 1,096 target dates are verified. The unattended launcher calls the gated release audit after the final batch. The full dataset has not yet been published.
 
+## Standalone resume regression audit, 6 December 2026
+
+Verified the stored payload checksums for all 735 staged issue dates. All 29 November dates are complete on this checkout. The former November KeyError came from directly looking up a field that was absent in four GDEX NetCDF members (+3 h and +6 h on 17 and 18 November). The recovery files were already local. They use the NCSS surface precipitation names, and naming differences do not explain the absence of the original GDEX fields. In 3,562 cached surface members inside the revised scope, 3,558 carried the canonical field and only those four omitted it. Unacquired batches were not represented in the scan.
+
+The verifier and staging now use one precipitation decoder for GDEX aliases and verify the same NCSS fallback receipts for missing GDEX rain. Selection requires the same run, native grid, units and exact accumulation interval. A valid end-to-end receipt takes precedence over batch state. Reusing a window-only checkpoint checks its identity, expected windows, and the original and fallback source hashes. The standalone runner invokes all children and optional publication in the same Python environment. PyArrow was installed in the existing venv, and release validation compares UTC instants independently of the pandas timestamp storage unit.
+
+An offline runner regression replayed both November fallback days in a disposable cache, once with no window receipt and once with an existing window receipt but no staged partition. The native precipitation and masks matched the existing verified output exactly. A second run skipped both dates. All 34 meteorology tests passed. The default scope still has 275 of 1,096 verified dates and 821 remaining.
+
+The latest actual stop was a March surface submission whose response was interrupted. Two read-only account checks found no matching March request. The original intent and audit evidence are retained alongside the March batch as surface.submission-reconciled.json. No new requests were sent. The standalone dry run starts with the 1–31 March 2025 issue batch.
+
+From the repository root, with no other runner active:
+
+```powershell
+& .\venv\Scripts\python.exe -u -B .\reports\meteorology\run_historical.py --target-start 2023-01-01 --target-end 2025-12-31 --release-completed-staging --publish
+```
+
+## Autonomous inventory recovery, 6 December 2026
+
+GDEX surface request 1022658 for 1–31 March 2025 reported Error. Its inventory contains 273 of 403 required 06 UTC NetCDF members and no duplicates. The exact omissions are all 13 three-hour leads (+003, +006, …, +039) on each date from 22 through 31 March 2025. The full list is saved locally in historical-2025-03-01-2025-03-31/inventory-audit-surface-1022658.json. Existing screen, wind and pressure request IDs 1022659–1022661 are preserved.
+
+The collector retains valid partial deliveries and records exact inventory gaps and duplicate counts. Direct duplicates are checked for length and forecast identity. Byte-identical valid copies can be deduplicated. Conflicting valid copies are withheld for NCSS recovery. The verifier requests only the absent parameters or absent forecast member's group, with the original 06 UTC cycle, exact lead, required grid, units and accumulation interval. Data and provenance from previously staged dates stay in place. At most 13 new full missing group-leads are fetched per date per pass.
+
+The runner attempts healthy batches during each pass before revisiting unresolved dates. The persistent unresolved-weather-dates.json queue records attempt counts, batch and reason, with a maximum of three attempts per date across restarts. A 25-minute provider polling deadline defers a pending batch so other batches can proceed. An uncertain POST still retains its original intent and prevents duplicate submissions. The command exits nonzero if any selected date remains unresolved, and publication independently requires the exact cohort. A valid release can never represent partial coverage as complete.
+
+The two live March 22 NCSS surface probes (+3h and +6h) passed, transferring 12,012 and 12,016 bytes in 6.09 and 4.49 seconds. If representative, the 130 missing surface files require about 1.56 MB. This favors targeted NCSS repair over rerunning and transferring a whole monthly batch. The previous full regional NCSS reference used about 3.51 MB per issue, versus about 0.63 MB per date in the narrow bulk pilot. Keep bulk GDEX for healthy batches and use NCSS selectively for omissions. The full acquisition was not restarted here. The ten affected dates were added to the queue with zero attempts. All 37 meteorology tests passed, including the existing network, interrupted TAR and submission tests, and new tests for partial inventories, conflicting duplicates, missing full group-days and continuing past a deferred date.
+
+From the repository root, with no other acquisition runner active:
+
+```powershell
+& .\venv\Scripts\python.exe -u -B .\reports\meteorology\run_historical.py --target-start 2023-01-01 --target-end 2025-12-31 --release-completed-staging --publish
+```
+
+## GDEX intent recovery and 2023–2024 priority
+
+The original 671-date queue contained 670 dates blocked by 24 unmatched intents and one date missing four native leads. Verified all 885 original staged dates. Two bounded NCSS days passed and were staged. Recovered the four exact November leads via 52 NOAA GRIB messages and staged the remaining November issue date. The cache now has 888 hash-verified dates, including 428 in 2023–2025 and 63 in 2023–2024. All 668 remaining dates are in the prioritized period. See [the recovery audit and exact unattended command](INTENT_RECOVERY_20261206.md).
+
 ## Phase 2C.4 verified acquisition totals
 
-735 issue dates from the full census have staged regional and hourly data. The hourly tables contain 1,411,200 point-window rows. Each date uses the same 06 UTC initialization for both products. Staged dates span 2021-02-26 to 2025-12-30 with gaps. Membership is defined by individual receipts under `data/experimental/weather_census_v1/operational-staging/YYYY-MM-DD/`.
+1,556 issue dates from the full census have staged regional and hourly data. The hourly tables contain 2,987,520 point-window rows. Each date uses the same 06 UTC initialization for both products. Staged dates span 2021-02-26 to 2025-12-30 with gaps. Membership is defined by individual receipts under `data/experimental/weather_census_v1/operational-staging/YYYY-MM-DD/`.
 
-The mandatory 2023–2025 IST target period has 275 of 1,096 dates staged. Use `python -B reports/meteorology/run_historical.py --dry-run` to inspect the plan without starting acquisition. Check existing request IDs before any resume. Staging is provisional until all release checks and target-overlap checks finish. A date's archive timing evidence describes availability on a distributor. Original publication and local historical receipt remain unknown.
+The mandatory 2023–2025 IST target period has 1,096 of 1,096 dates staged. Use `python -B reports/meteorology/run_historical.py --dry-run` to inspect the plan without starting acquisition. Check existing request IDs before any resume. Staging is provisional until all release checks and target-overlap checks finish. A date's archive timing evidence describes availability on a distributor. Original publication and local historical receipt remain unknown.
+
+## Phase 2C.4 2023–2024 weather release
+
+7 December 2026 IST. Recovered exactly three issue dates. Each replacement is the same NOAA GFS 0.25° operational run, 06 UTC initialization, and lead from the UCAR THREDDS NCSS archive endpoint. Only three regional forecast leads were replaced. The failed source bytes and their hashes, provider requests, other leads and all 728 previously staged partitions were retained. Each new receipt records the alternate endpoint, SHA-256 and the failed source it superseded. The original failed-date queue was archived locally before resolving its three entries.
+
+| Issue date | Lead | Original response | Verified replacement |
+| --- | ---: | --- | --- |
+| 2024-09-17 | +3 h | A Delhi accumulation of 97,964.488 mm produced a −97,964.488 mm increment at the next lead. Surface pressure was 176.95–186.87 Pa, and other fields also contained corrupt values. | Native 0–3 h rain ranged from 0 to 2.6875 kg/m². Its values and masks matched a separate rain-only request at all 625 grid cells. The entire affected lead was replaced so pressure, temperature and the other fields came from the same sound delivery. |
+| 2024-04-07 | +6 h | The response contained +3 h instantaneous fields and 0–3 h rain despite its +6 h request. Searching for the correct timestamp returned zero records, causing the scalar conversion error. | Exactly one +6 h record at every required level and 0–6 h accumulated rain from 0 to 7.1875 kg/m². |
+| 2023-07-26 | +39 h | The file had the NetCDF signature but its internal header was unreadable. | Readable field grids and a uniquely matched 36–39 h accumulation in the mixed-interval precipitation product, ranging from 0 to 11.875 kg/m². |
+
+Instantaneous fields require a unique matching valid time and the correct dimensions and level. For rain, NCSS can label the time coordinate at the midpoint of an accumulation. The exact start and end bounds identify the period. Converting cumulative rain to hourly amounts uses the original conservation and nonnegative checks. The decoder reports the exact run and lead on failure and checks new source files before creating a successful cache receipt. Broad pressure and temperature bounds detect scrambled responses while the original precipitation threshold, allowed windows and cutoff evidence still apply.
+
+The immutable local release is `data/experimental/operational_weather_v1_target_20230101_20241231/`. It covers all **731** IST targets (365 in 2023 and 366 in 2024), corresponding to issue dates 2022-12-31 through 2024-12-30. The manifest indexes **2,194** files, excluding itself, with **330,131,924 bytes** of payload (about 315 MiB). Manifest SHA-256 is `39c009eb03d055e8c3c12c8fa66896a4cb77b2e6f5606bcc2f9f06b1a7247843`. It contains **1,403,520** hourly rows for 39 station points and one Delhi reference across both forecast products. Weather coverage overlaps **729** observed national AQI labels and **586,081** verified station PM₂.₅ hours under the three-quarter rule (**553,481** under the four-quarter rule).
+
+The independent audit reopens release payloads and checks exact membership, all checksums, native grid and lead coordinates, masks, rain units and increments, 06 UTC provenance, unique point-window keys, and the 6 elapsed + 18 future bulletin and 24 PM₂.₅ target-hour intervals. The separate weather-only audit verified **365 of 365** staged 2025 targets, with no missing dates in any month and **700,800** hourly rows. It does not access pollution outcomes or holdout scores. The 2025 data remains in weather staging. Archive timing codes are retained, and original publication and project receipt remain unknown.
+
+All **46 meteorology tests** passed. The six new regression tests cover timestamp selection, corrupt values, exact rain bounds, unreadable headers, immutable replacement receipts, and replay against all three original and corrected cached payloads.
+
+Reproduce both audits and run the meteorology tests from the repository root:
+
+```powershell
+& .\venv\Scripts\python.exe -B .\reports\meteorology\audit_weather_release.py --target-start 2023-01-01 --target-end 2024-12-31
+& .\venv\Scripts\python.exe -B .\reports\meteorology\audit_weather_release.py --staging-only --target-start 2025-01-01 --target-end 2025-12-31
+& .\venv\Scripts\python.exe -B -m unittest discover -s reports/meteorology -p 'test_*.py'
+```

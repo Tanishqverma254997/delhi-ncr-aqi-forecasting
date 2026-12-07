@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import local
 from network_recovery import download, object_length, RangeProtocolError, TransferExhausted, event
 
-def get_cycles(url, rows, dest_dir, group):
+def get_cycles(url, rows, dest_dir, group, *, exclude_cycles=()):
     offset = 0
     selected = {}
     for row in rows:
@@ -15,7 +15,7 @@ def get_cycles(url, rows, dest_dir, group):
         size = int(row["size"])
         # GDEX prepends one 512-byte PAX header and one 512-byte extension record.
         end = offset + 1536 + ((size + 511) // 512) * 512
-        if name.split(".")[2].endswith("06"):
+        if name.split(".")[2].endswith("06") and name.split(".")[2] not in exclude_cycles:
             selected.setdefault(name.split(".")[2], []).append((offset,end,name,size))
         offset = end
     connections = local()
@@ -46,14 +46,16 @@ def get_cycles(url, rows, dest_dir, group):
         return dict(workers.map(fetch,selected.items()))
 
 
-def recover_reordered(url,rows,dest_dir,group):
+def recover_reordered(url,rows,dest_dir,group,*,exclude_cycles=()):
     """Use the weather-only TAR for an isolated GDEX bundle with shuffled member order."""
     from pathlib import Path
     from urllib.parse import urlsplit
     if not url.endswith(".grib2.nc.tar") or not all(r["wfile"].endswith(".grib2.nc") for r in rows):
         raise ValueError("Expected a weather-only delivery TAR")
     expected={r["wfile"]:int(r["size"]) for r in rows}
-    selected={n:n.split(".")[2] for n in expected if n.split(".")[2].endswith("06")}
+    selected={n:n.split(".")[2] for n in expected if n.split(".")[2].endswith("06") and n.split(".")[2] not in exclude_cycles}
+    if not selected:
+        return {}
     limit=sum(expected.values())+len(expected)*3072+10240
     wire=dest_dir/(group+"-"+Path(urlsplit(url).path).name+".wire")
     if not wire.is_file():

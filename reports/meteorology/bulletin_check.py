@@ -5,6 +5,7 @@ import pilot
 import validate_weather as weather
 from census import C, D, dt, json, commit_json, hashlib
 import numpy as np
+from window_math import integrate
 
 DAY = dt.date(2024, 10, 15)
 CYCLE = 6
@@ -28,13 +29,6 @@ def load_lead(lead):
             pilot.grid(DAY,CYCLE,lead)
     with cache(weather, source):
         return weather.unpack(DAY,CYCLE,lead)
-
-def integrate(start, stop, knots, temp, rain):
-    edges = sorted({start,stop,*[i for i in knots if start<i<stop]})
-    duration = stop-start
-    mean = np.trapezoid(np.interp(edges,knots,temp),edges)/duration
-    total = sum(v*max(0,min(stop,b)-max(start,b-3))/3 for b,v in zip(knots[1:],rain))
-    return float(mean), float(total)
 
 def main():
     leads = list(range(3,40,3))

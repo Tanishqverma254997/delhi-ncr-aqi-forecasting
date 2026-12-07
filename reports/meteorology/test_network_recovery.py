@@ -126,8 +126,6 @@ class NetworkRecovery(unittest.TestCase):
         control={"date":"202508010600/to/202508010600"}
         names=[f"gfs.0p25.2025080106.f{lead:03}.grib2.nc" for lead in range(3,40,3)]
         rows=[{"wfile":name,"web_path":"https://request.gdex.ucar.edu/staged/"+name,"size":3} for name in names]
-        with self.assertRaisesRegex(ValueError,"missing or duplicates"):
-            direct_archives(self.root,"surface",control,rows[:-1])
         def fake_download(session,url,path,*,limit):
             self.assertEqual(limit,3)
             path.write_bytes(b"CDF")
@@ -138,3 +136,12 @@ class NetworkRecovery(unittest.TestCase):
             self.assertEqual(fetch.call_count,13)
         with tarfile.open(self.root/next(iter(result))) as tar:
             self.assertEqual(tar.getnames(),names)
+        second=self.root/"partial"
+        second.mkdir()
+        diagnostics={}
+        with patch("collect_historical.download",side_effect=fake_download) as fetch:
+            partial=direct_archives(second,"surface",control,rows[:-1],diagnostics=diagnostics)
+            self.assertEqual(fetch.call_count,12)
+        self.assertEqual(diagnostics,{"missing":[names[-1]],"duplicates":{}})
+        with tarfile.open(second/next(iter(partial))) as tar:
+            self.assertEqual(tar.getnames(),names[:-1])

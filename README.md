@@ -54,7 +54,7 @@ At that delay, the bounded Ridge warning detected 13 of 17 severe AQI days and o
 
 ## Weather acquisition
 
-**7 December 2026 IST.** A read-only check matched the frozen census and both payload hashes for **1,234 of 1,770** eligible issue dates, totaling **2,369,280** staged point-window rows. These include **774 of 1,096** targets in 2023–2025 and **409 of 731** in the current 2023–2024 priority period. Staging and release validation run independently of the app. [Acquisition checkpoints](reports/meteorology/PROGRESS.md#phase-2c4-verified-acquisition-totals) · [Frozen availability census](reports/meteorology/CENSUS_FINAL.md)
+**7 December 2026 IST.** The immutable local NOAA GFS weather release covers **731 of 731 IST target dates in 2023–2024**, with **1,403,520** hourly rows across 39 station points and a Delhi reference point. A separate weather-only audit verified **365 of 365** staged 2025 target dates. Across the archive, 1,556 of 1,770 eligible issue dates are staged. The release uses archived operational forecasts and records distributor timing evidence. Historical publication and project receipt times remain unknown. [Release audit and reproduction](reports/meteorology/PROGRESS.md#phase-2c4-20232024-weather-release) · [Frozen availability census](reports/meteorology/CENSUS_FINAL.md)
 
 ## Research and reproduction
 

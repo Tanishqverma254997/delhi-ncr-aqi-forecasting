@@ -10,8 +10,10 @@ import numpy as np
 import pandas as pd
 from scipy.io import netcdf_file
 from acquisition_progress import update
+from weather_checkpoints import staged_receipt, window_receipt
 from validate_narrow import GROUPS,layer
-from rain_fallback import KEY as RAIN, cached
+from rain_fallback import KEY as RAIN, cached, gdex_grid
+from lead_fallback import field_grids
 
 ROOT = Path("data/experimental/weather_census_v1")
 STAGING = ROOT / "operational-staging"
@@ -26,19 +28,18 @@ def produce(folder,day):
     date_out=STAGING/day
     date_out.mkdir(parents=True,exist_ok=True)
     receipt=date_out/"receipt.json"
-    if receipt.exists():
-        record=json.loads(receipt.read_text())
-        if all(sha(date_out/k)==v for k,v in record["files"].items()):
-            return
-        raise ValueError("Staged partition checksum changed for "+day)
-    state=json.loads((folder/(day+"-windows.json")).read_text())
+    if staged_receipt(STAGING,day):
+        return
+    state=window_receipt(folder,day)
+    if state is None:
+        raise ValueError(f"No verified window checkpoint for {day}")
     stations=json.loads(DIRECTORY.read_text())["stations"]
     points=[("Delhi_reference",28.65,77.30)]+[(r["id"],r["latitude"],r["longitude"]) for r in stations]
     arrays,units,provenance={},{},{}
     lat=lon=None
     for group,fields in GROUPS.items():
-        job=json.loads((folder/(group+".json")).read_text())
-        provenance[group]=job["id"]
+        path=folder/(group+".json")
+        provenance[group]=json.loads(path.read_text())["id"] if path.is_file() else None
         for name,digest in state["hashes"].items():
             if not (name.startswith(group+"-") or name==group+".tar"):continue
             src=folder/name
@@ -51,11 +52,17 @@ def produce(folder,day):
                         if lat is None:lat,lon=v["lat"][:].copy(),v["lon"][:].copy()
                         np.testing.assert_array_equal(v["lat"][:],lat)
                         np.testing.assert_array_equal(v["lon"][:],lon)
+                        record=state.get("field_fallback",{}).get(f"{group}:{lead}")
+                        supplied=field_grids(folder,record,group,day,lead,lat,lon) if record else {}
                         for key,(levels,unit) in fields.items():
-                            if key not in v:
-                                if key!=RAIN:
-                                    continue
-                                rain,mask=cached(folder,state["rain_fallback"][str(lead)],day,lead,lat,lon)
+                            if key==RAIN:
+                                source=gdex_grid(n,day,lead)
+                                if source is None:
+                                    record=state.get("rain_fallback",{}).get(str(lead))
+                                    if record is None:
+                                        raise ValueError(f"{day} +{lead}h missing verified NCSS precipitation receipt")
+                                    source=cached(folder,record,day,lead,lat,lon)
+                                rain,mask=source
                                 if key not in arrays:
                                     arrays[key]=np.zeros((13,25,25),dtype=rain.dtype)
                                     arrays[key+"_mask"]=np.ones((13,25,25),dtype=bool)
@@ -63,15 +70,21 @@ def produce(folder,day):
                                 arrays[key][lead//3-1]=rain
                                 arrays[key+"_mask"][lead//3-1]=mask
                                 continue
+                            if key not in v and key in ("DPT_L103","SPF_H_L103"):
+                                continue
                             for level in levels or [None]:
                                 var=key if level is None else key+"_"+str(level)
-                                a=layer(n,key,level)
+                                if key in v:
+                                    a=layer(n,key,level)
+                                    mask=(a==v[key]._FillValue)|~np.isfinite(a)
+                                else:
+                                    a,mask=supplied[key,level]
                                 if var not in arrays:
                                     arrays[var]=np.zeros((13,25,25),dtype=a.dtype)
                                     arrays[var+"_mask"]=np.ones((13,25,25),dtype=bool)
                                     units[var]=unit.decode()
                                 arrays[var][lead//3-1]=a
-                                arrays[var+"_mask"][lead//3-1]=(a==v[key]._FillValue)|~np.isfinite(a)
+                                arrays[var+"_mask"][lead//3-1]=mask
     native_rain=np.where(arrays["A_PCP_L1_Accum_1_mask"],np.nan,arrays["A_PCP_L1_Accum_1"]).astype(float)
     for i,lead in enumerate(LEADS):
         increments=native_rain[i] if lead%6 else native_rain[i]-native_rain[i-1]
@@ -133,6 +146,8 @@ def produce(folder,day):
                 original_publication=None,source_sha256=state["hashes"],requests=provenance,units=units,
                 directory_sha256=sha(DIRECTORY),coordinate_effective_dates=None,missing_cells=state["missing_cells"],
                 sites=len(points)-1,reference_points=1,rows=len(frame),files={p.name:sha(p) for p in (grid,aligned_path)})
+    if state.get("field_fallback"):
+        record["field_fallback"]=state["field_fallback"]
     if state.get("lead_fallback"):
         record["lead_fallback"]=state["lead_fallback"]
     if state.get("rain_fallback"):

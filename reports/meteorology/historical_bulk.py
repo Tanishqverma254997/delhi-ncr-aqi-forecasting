@@ -4,7 +4,6 @@ import csv
 from datetime import date
 from pathlib import Path
 import json
-import time
 import hashlib
 
 from narrow_bulk import CACHE, OUT, GROUPS, submit_once
@@ -21,6 +20,16 @@ def submit(start, end):
         raise ValueError("Range endpoints must be eligible issue dates")
     batch = CACHE / ("historical-" + start + "-" + end)
     batch.mkdir(exist_ok=True)
+    pending=[batch/(group+".json") for group in GROUPS if not (batch/(group+".json")).exists()]
+    unresolved=[path.with_suffix(".submission") for path in pending if path.with_suffix(".submission").exists()]
+    if unresolved:
+        raise RuntimeError(f"Unresolved submission intent: {unresolved[0]}; preserve it and use exact reconciliation or --ncss-missing")
+    if pending:
+        from gdex_reconcile import account_history
+        occupied=sum(row["status"]!="Set for Purge" for row in account_history())
+        # Conservative stop using the observed account ceiling; the provider still decides capacity.
+        if occupied+len(pending)>20:
+            raise RuntimeError(f"GDEX capacity preflight deferred {len(pending)} writes with {occupied} retained requests")
     for group in GROUPS:
         path = batch / (group + ".json")
         if path.exists():

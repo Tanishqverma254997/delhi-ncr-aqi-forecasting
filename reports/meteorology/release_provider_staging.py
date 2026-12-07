@@ -19,7 +19,7 @@ def release(folder):
         receipt=json.loads((sub/"receipt.json").read_text())
         if not all(hashlib.sha256((sub/f).read_bytes()).hexdigest()==h for f,h in receipt["files"].items()):
             raise ValueError("Local data must pass hash verification")
-        sources={**receipt.get("rain_fallback",{}),**receipt.get("lead_fallback",{})}
+        sources={**receipt.get("rain_fallback",{}),**receipt.get("lead_fallback",{}),**receipt.get("field_fallback",{})}
         for source in sources.values():
             artifact=(folder/source["path"]).resolve()
             if (not artifact.is_relative_to(folder.resolve()) or
@@ -27,8 +27,10 @@ def release(folder):
                 raise ValueError("Rain fallback source must pass hash verification")
     for group in ("surface","screen","wind","pressure"):
         path=folder/(group+".json")
+        if not path.is_file():
+            continue
         job=json.loads(path.read_text())
-        if job.get("staging_released") or job.get("provider_terminal_status")=="Error":continue
+        if job.get("staging_released") or job.get("provider_terminal_status")=="Error" or not job.get("download_complete"):continue
         expected={day.replace("-","")+"06" for day in complete["issue_dates"]}
         found=set()
         members=[]
