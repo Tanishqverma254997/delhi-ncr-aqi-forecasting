@@ -35,6 +35,8 @@ Use the [container setup guide](docs/CONTAINERS.md) to change ports, mount trust
 
 ## Development benchmarks
 
+**Phase 8A model freeze.** Both development studies completed 12/12 trials. Daily AQI uses full-weather XGBoost trial 11 (3h MAE 24.4945). Hourly PM₂.₅ retains fixed Phase 3B XGBoost (36.2871 µg/m³). Daily weather Ridge and hourly weighted XGBoost without mixing lead warnings across both delays. The historical evaluation framework is ready for separate authorization. [Scientific audit](phase8/REPORT.md) · [Frozen configuration](phase8/frozen_models.json) · [Evaluation protocol and commands](phase8/PROTOCOL.md)
+
 **Phase 3B weather experiment.** On four chronological 2024 folds, adding archived GFS forecasts reduced XGBoost MAE from **29.14 to 25.24 AQI points** and from **38.17 to 36.29 µg/m³** for hourly PM₂.₅. All six model/input combinations predicted every scheduled target. Each comparison scored the same 366 daily labels and 281,788 hourly labels. Weather Ridge caught 13 of 17 severe AQI days with five false alarms. Hourly weighted XGBoost caught 60.3% of severe station-hours with 53.9% precision. The report explains the post-monsoon error increase and the temperature, humidity, wind, mixing and rain experiments. [Phase 3B report](phase3b/REPORT.md) · [Weather feature dictionary](phase3b/FEATURE_DICTIONARY.md) · [All model comparisons](phase3b/results/development_metrics.csv)
 
 ### Historical application benchmarks

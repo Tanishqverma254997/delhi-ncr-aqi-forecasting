@@ -2,6 +2,23 @@
 
 Dates follow the repository milestones in IST. Phase 1 design is recorded before the timestamp reconstruction milestone. Update this file and [README.md](README.md) after each subsequent major phase.
 
+## 2026-12-08 · Phase 8A scientific audit and freeze
+
+- Verified 24 completed trials, the retention and warning decisions, matching populations and three independent development objective replays. Froze four model configurations and their provenance.
+- Added a guarded historical evaluator and predeclared reporting protocol. All 35 focused tests passed. The 2025 pollution holdout remains closed. [Audit](phase8/REPORT.md) · [Protocol](phase8/PROTOCOL.md)
+
+## 2026-12-08 · Phase 7 checkpoint and selection safeguards
+
+- Added per-study process locks for optimization and shortlist evaluation, verified checkpoint JSON and fingerprints against pinned development sources, and isolated this branch's SQLite copies and outputs under `phase7/results_multi_tier/`.
+- Preserved the six completed smoke trials. Added interrupted-run and queue recovery checks, non-finite objective rejection, matched scoring populations, and objective parity checks. Preliminary diagnostics report six-hour sensitivity while final point-model selection requires the full bounded study.
+- Require warning models to qualify at both delays for cross-delay selection. Return an empty selection when no model qualifies. [Verification and commands](phase7/REPORT.md)
+
+## 2026-12-07 · Phase 7 bounded Optuna framework and warning evaluation
+
+- Added a standalone, SQLite-backed Optuna optimization framework (`phase7/optimize.py`, `phase7/config.py`, `phase7/data.py`, `phase7/evaluate.py`) capped at 12 trials per product with fixed seeds, bounded CPU threads (`n_jobs=2`), SHA-256 config compatibility checks, stale `RUNNING` recovery, 2025 holdout guard enforcement, and a pre-declared `>= 1.0%` MAE retention rule.
+- Added bounded 3-hour and 6-hour warning evaluation (`phase7/warnings.py`) using fixed physical thresholds (`>400` AQI, `>250` µg/m³) and pre-declared reliability gates (`FPR <= 5.0%`, `precision >= 50.0%`), reporting precision, recall, F1, FPR, episode recall, and onset detection on the matched `366` daily and `281,788` hourly `phase3b_labeled_2024` populations.
+- Executed 12 new Phase 7 regression tests (59 total across Phases 3A–7 with the holdout full-release class skipped), a 3-trial bounded smoke test per product (`3/12` retained, verifying Phase 3B benchmark reproduction and SQLite resume), and the 3h/6h warning benchmark comparison. [Phase 7 report](phase7/REPORT.md) · [Warning results](phase7/results/warning_baseline_comparison.csv)
+
 ## 2026-12-07 · Phase 3B weather integration and bounded ablation
 
 - Joined the audited 06 UTC forecasts to Phase 3A on both product clocks for all 731 development dates. Reconciled two visually verified national AQI labels and retained issue-level source receipts and coordinate missingness.

@@ -15,3 +15,5 @@ data/
 .pypirc
 .ipynb_checkpoints/
 *.joblib
+/phase7/results_multi_tier/
+/phase7/results/studies/*.sqlite3.lock
