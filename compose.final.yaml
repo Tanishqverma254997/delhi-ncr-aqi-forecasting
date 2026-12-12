@@ -1,0 +1,26 @@
+services:
+  api:
+    environment:
+      PHASE6A_PROFILE: final
+      AQI_RELEASE: /run/aqi/release
+      AQI_RELEASE_SHA256: "${AQI_RELEASE_SHA256:?Pin the training manifest SHA-256}"
+      AQI_DELAY_HOURS: "${AQI_DELAY_HOURS:-3}"
+    volumes:
+      - type: bind
+        source: "${AQI_RELEASE:?Set the trusted model release directory}"
+        target: /run/aqi/release
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${AQI_OBSERVATIONS:?Set the matching Phase 3A directory}"
+        target: "/app/data/experimental/${AQI_OBSERVATION_FOLDER:-phase3a_v1}"
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${AQI_WEATHER:?Set the 2025 weather-only release directory}"
+        target: /app/data/experimental/operational_weather_v1_target_20250101_20251231
+        read_only: true
+        bind:
+          create_host_path: false

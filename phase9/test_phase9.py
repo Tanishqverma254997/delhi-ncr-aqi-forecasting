@@ -238,6 +238,7 @@ class SamplingAndHoldoutSafeguardTests(unittest.TestCase):
 
         pt_imp = compute_global_importance(pt_bundle)
         wn_imp = compute_global_importance(wn_bundle)
+        self.assertAlmostEqual(wn_imp["pct_total_importance"].sum(), 100.0)
         grp_pt = compute_group_importance(pt_bundle)
         grp_pt["short_name"] = pt_spec.short_name
         grp_wn = compute_group_importance(wn_bundle)

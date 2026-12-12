@@ -8,6 +8,10 @@ services:
     ports:
       - "127.0.0.1:${AQI_API_PORT:-8000}:8000"
     init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
 
   dashboard:
     build:
@@ -21,3 +25,7 @@ services:
       api:
         condition: service_healthy
     init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

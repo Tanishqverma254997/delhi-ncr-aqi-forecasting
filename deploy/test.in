@@ -1,0 +1,7 @@
+-r api.lock
+httpx==0.28.1
+requests==2.32.5
+matplotlib==3.11.2
+shap==0.54.1
+optuna==4.9.0
+ruff==0.14.10

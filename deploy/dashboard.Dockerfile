@@ -15,13 +15,24 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY deploy/dashboard.lock /tmp/requirements.txt
-RUN python -m pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements.txt
-
-COPY phase3a/stations.json phase3a/
-COPY phase4/results/development_metrics.csv phase4/results/
-COPY phase5/results/development_metrics.csv phase5/results/
-COPY phase5b/results/development_metrics.csv phase5b/results/
-COPY phase6b/app.py phase6b/charts.py phase6b/client.py phase6b/dashboard.css phase6b/delhi_boundary.geojson phase6b/evaluation.py phase6b/
+RUN --mount=type=secret,id=ca --mount=type=bind,target=/src \
+    if [ -f /run/secrets/ca ]; then export PIP_CERT=/run/secrets/ca; fi \
+    && python -m pip install --no-cache-dir --only-binary=:all: -r /tmp/requirements.txt \
+    && cd /src && cp --parents \
+        phase3a/stations.json \
+        phase4/results/development_metrics.csv \
+        phase5/results/development_metrics.csv \
+        phase5b/results/development_metrics.csv \
+        phase6b/app.py \
+        phase6b/charts.py \
+        phase6b/client.py \
+        phase6b/dashboard.css \
+        phase6b/delhi_boundary.geojson \
+        phase6b/evaluation.py \
+        phase6b/evidence.py \
+        phase8/historical_results/metrics.csv \
+        phase9/integrity.py \
+        /app/
 
 USER 10001:10001
 EXPOSE 8501

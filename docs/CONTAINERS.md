@@ -56,3 +56,27 @@ uv pip compile --only-binary :all: --python-version 3.13.3 --python-platform lin
 ```
 
 The offline map uses the public [CPCB station directory snapshot](../phase3a/stations.json) and the Delhi boundary by the DataMeet India community. [Boundary source](https://github.com/datameet/Municipal_Spatial_Data/tree/master/Delhi) · [CC BY-SA 2.5 India license](https://creativecommons.org/licenses/by-sa/2.5/in/)
+
+## Frozen replay and optional explanations
+
+Use the default synthetic profile for an offline walkthrough. The legacy artifact overlay loads operator-trusted joblib files. Treat those as executable input. The final profile uses the Python 3.13.3 image, XGBoost CPU 3.4.1 and a pinned bundle of native tree models and numeric Ridge parameters. Its /models/provenance response includes the release inventory. The final API verifies the historical aggregate checksum, frozen source hashes, release manifest and payloads before scoring. It projects input columns only and validates the selected weather files when the request arrives.
+
+Use `compose.final.yaml` with `compose.yaml`. Set AQI_RELEASE to the immutable training output directory and AQI_RELEASE_SHA256 to the digest recorded separately at publication. Set AQI_OBSERVATIONS to the appropriate Phase 3A directory and AQI_WEATHER to the 2025 weather-only release. Use AQI_DELAY_HOURS=3 with AQI_OBSERVATION_FOLDER=phase3a_v1 or 6 with phase3a_v1_delay6h. The primary and sensitivity deployments use distinct startup configurations. The overlay mounts only those three directories, read-only.
+
+The optional `compose.explanations.yaml` overlay requires AQI_EXPLANATIONS and AQI_EXPLANATIONS_SHA256 for the full Phase 9 release. It displays 2024 development importance figures in Model comparison. A missing, partial or unverified release leaves those figures unavailable.
+
+For an environment with a private HTTPS trust root, add a session-only BuildKit certificate bundle. For example on the managed Linux host, run these commands in order.
+
+```sh
+docker compose -p cloud9 config --quiet
+docker build --secret id=ca,src=/etc/ssl/certs/ca-certificates.crt -f deploy/api.Dockerfile -t cloud9-api .
+docker build --secret id=ca,src=/etc/ssl/certs/ca-certificates.crt -f deploy/dashboard.Dockerfile -t cloud9-dashboard .
+AQI_API_PORT=18000 AQI_DASHBOARD_PORT=18501 docker compose -p cloud9 up --no-build --wait --wait-timeout 120
+python -B phase6c/smoke.py --api http://127.0.0.1:18000 --dashboard http://127.0.0.1:18501
+docker compose -p cloud9 exec -T dashboard python -B - --dashboard-app phase6b/app.py < phase6c/smoke.py
+docker compose -p cloud9 down
+```
+
+Keep release directories immutable, record image IDs and digests, and check /health/ready plus a known replay issue after each change. To roll back, restore the previous image tags and matching model digest, archive paths and delay, then run the same Compose command with `--no-build --force-recreate --wait`. Keep the failed release for diagnostics. Use the synthetic profile explicitly for demonstration.
+
+For Linux CI dependencies, regenerate with `uv pip compile --only-binary :all: --python-version 3.13.3 --python-platform linux deploy/test.in --output-file deploy/test.lock`. Genuine data checks run separately on the restored machine.

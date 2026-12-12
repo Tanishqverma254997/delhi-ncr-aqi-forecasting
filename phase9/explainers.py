@@ -10,7 +10,7 @@ import xgboost as xgb
 from xgboost import XGBRegressor
 
 from .fitting import fit_frozen_estimator
-from phase4.design import DAILY, HOURLY, START, TARGET
+from phase4.design import DAILY, TARGET
 from phase5.models import CATEGORICAL, constrain, encode_categories
 from phase7.data import PreparedContext
 from .integrity import verify
@@ -22,7 +22,6 @@ from .config import (
     PRIMARY_DELAY_HOURS,
     SEED,
     FrozenModelSpec,
-    classify_feature,
     feature_group_map,
     load_station_lookup,
 )
@@ -496,7 +495,6 @@ def compute_additivity_and_clipping_audit(
     n_high_full = int((raw_full > high).sum()) if high is not None else 0
     n_clipped_full = int(np.sum(np.abs(delta_full) > 1e-12))
 
-    raw_s = bundle.raw_predictions
     delta_s = bundle.clipping_deltas
     n_clipped_sample = int(np.sum(np.abs(delta_s) > 1e-12))
 

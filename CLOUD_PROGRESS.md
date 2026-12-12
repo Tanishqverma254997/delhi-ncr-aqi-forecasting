@@ -28,3 +28,7 @@ Branch `experiment/cloud-phase9`, starting revision `a958acb`. Each checkpoint r
 ## 5 · Operational preparation
 
 Four mocked tests passed for concurrency, retry, validation and recovery. The command stages normalized files and the library accepts a pure forecast callback. Real provider adapters, receipt contracts and live scoring remain disabled pending verification.
+
+## 6 · Packaging and CI
+
+Python 3.13.3 with the Linux test lock passed 129 tests, the dashboard lock passed 12, and Ruff passed. Default Compose and combined final/explanation configuration validated. Removed only the failed project builds' large cache layers. Sequential BuildKit builds with temporary certificate mounts are in progress. Recheck both images and smoke tests at the next checkpoint.

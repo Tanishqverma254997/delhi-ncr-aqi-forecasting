@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.13.3'
           cache: pip
-          cache-dependency-path: deploy/${{ matrix.component }}.lock
+          cache-dependency-path: deploy/*.lock
       - name: Install pinned runtime dependencies
         run: |
           python -m pip install --only-binary=:all: -r deploy/${{ matrix.component }}.lock
@@ -29,10 +29,14 @@ jobs:
         if: matrix.component == 'api'
         run: |
           test ! -d data/experimental
-          python -m pip install --only-binary=:all: httpx==0.28.1 httpcore==1.0.9 certifi==2026.11.20
-          python -B -m unittest phase3a.test_phase3a.FeatureTests phase4.test_phase4 \
-            phase5.test_holdout_access phase5.test_phase5 phase5b.test_phase5b \
-            phase6a.test_phase6a phase6c.test_demo -v
+          python -m pip install --only-binary=:all: -r deploy/test.lock
+          python -B -m phase9.integrity
+          ruff check --select E9,F phase9 phase10 phase6a phase6b
+          python -B -m unittest tests.test_benchmark tests.test_forecast_horizon tests.test_phase2_observations \
+            phase2d.test_features phase3a.test_phase3a.FeatureTests phase3b.test_phase3b phase4.test_phase4 \
+            phase5.test_holdout_access phase5.test_phase5 phase5b.test_phase5b phase6a.test_phase6a \
+            phase6a.test_final phase6c.test_demo phase7.test_phase7 phase8.test_phase8 phase9.test_phase9 \
+            phase9.test_recovery phase10.test_artifacts phase10.test_operations -v
       - name: Dashboard tests
         if: matrix.component == 'dashboard'
         run: python -B -m unittest phase6b.test_phase6b -v
@@ -48,13 +52,17 @@ jobs:
         run: |
           test ! -d data/experimental
           docker compose config --quiet
-          docker compose up --build --wait --wait-timeout 120
+          docker compose build api
+          docker compose build dashboard
+          docker compose up --no-build --wait --wait-timeout 120
       - name: Verify isolated runtimes
         run: |
           for service in api dashboard; do
             docker compose exec -T "$service" python -c \
               'import os; from pathlib import Path; assert os.getuid() != 0; assert not any(Path(p).exists() for p in ("data", ".git", ".env", ".aws", "venv"))'
           done
+          docker compose exec -T api python -B -c \
+            'from phase6a.final import verify; verify()'
       - name: Smoke-test the HTTP routes and rendered dashboard
         run: |
           python3 -B phase6c/smoke.py

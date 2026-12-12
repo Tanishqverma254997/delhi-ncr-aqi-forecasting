@@ -290,7 +290,7 @@ def plot_group_comparison(group_summary_df: pd.DataFrame, out_path: Path) -> Non
 
     for group in GROUP_ORDER:
         vals = pivot[group].to_numpy(dtype=float) if group in pivot.columns else np.zeros(len(models))
-        bars = ax.barh(y_pos, vals, left=left, color=GROUP_COLORS[group], label=GROUP_LABELS[group], height=0.56)
+        ax.barh(y_pos, vals, left=left, color=GROUP_COLORS[group], label=GROUP_LABELS[group], height=0.56)
         for i, v in enumerate(vals):
             if v >= 5.5:
                 ax.text(
