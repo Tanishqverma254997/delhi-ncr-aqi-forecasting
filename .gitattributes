@@ -5,3 +5,7 @@ phase2d/samples/*.headers -text whitespace=cr-at-eol,-blank-at-eof
 phase2d/samples/fire_pilot/*.csv text eol=lf
 phase3a/stations.json whitespace=cr-at-eol
 phase8/frozen_models.json text eol=lf
+
+phase8/historical_results/metrics.csv text eol=lf
+phase7/results/** -text
+phase4/results/folds.csv -text

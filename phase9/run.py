@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 import time
+from tempfile import TemporaryDirectory
+from importlib.metadata import version
+from .integrity import FREEZE, digest
+from .validation import check_parity, preflight, require_aligned, validated_training
 
 import numpy as np
 import pandas as pd
@@ -61,6 +65,7 @@ def _case_contributions_df(case_bundle, spec) -> pd.DataFrame:
                 "model_key": spec.model_key,
                 "product": spec.product,
                 "case_label": str(meta.get("case_label", f"case_{i}")),
+                "target_date_ist": meta["target_date_ist"],
                 "target_start_ist": str(meta["target_start_ist"]),
                 "station_id": str(meta["station_id"]),
                 "actual": act,
@@ -78,7 +83,7 @@ def _case_contributions_df(case_bundle, spec) -> pd.DataFrame:
     return df.sort_values(["model_key", "case_label", "abs_shap_value"], ascending=[True, True, False]).reset_index(drop=True)
 
 
-def run_phase9(
+def _generate(
     *,
     output_dir: Path = RESULTS_DIR,
     smoke: bool = False,
@@ -89,7 +94,7 @@ def run_phase9(
 ) -> dict:
     """Execute the complete Phase 9 explainability workflow on 2024 development data."""
     t_start = time.perf_counter()
-    verify_phase8_freeze()
+    frozen = verify_phase8_freeze()
     specs = load_frozen_models(verify_freeze=True)
     limits = SMOKE_SAMPLE_LIMITS if smoke else DEFAULT_SAMPLE_LIMITS
 
@@ -110,7 +115,10 @@ def run_phase9(
     with threadpool_limits(limits=n_jobs):
         for product in (DAILY, HOURLY):
             print(f"[phase9] Loading development context: {product} delay={PRIMARY_DELAY_HOURS}h", flush=True)
+            validated_training(product, 3, frozen)
             ctx = prepare_context(product, PRIMARY_DELAY_HOURS)
+            if ctx.source_digests != frozen["products"][product]["sources"]["3"]:
+                raise ValueError("Primary source mismatch")
             contexts[product] = ctx
 
             for slot in ("point", "warning"):
@@ -120,6 +128,7 @@ def run_phase9(
                 bundle, fitted_by_q, full_df = explain_model_development_folds(
                     spec, ctx, limits[product], seed=seed, n_jobs=n_jobs
                 )
+                check_parity(spec, 3, full_df)
                 bundles[model_key] = bundle
                 fitted_models[model_key] = fitted_by_q
                 full_preds[model_key] = full_df
@@ -224,14 +233,19 @@ def run_phase9(
         if include_delay_sensitivity and not smoke:
             for product in (DAILY, HOURLY):
                 print(f"[phase9] Running 6h delay attribution sensitivity: {product}", flush=True)
+                validated_training(product, 6, frozen)
                 ctx6 = prepare_context(product, SENSITIVITY_DELAY_HOURS)
+                if ctx6.source_digests != frozen["products"][product]["sources"]["6"]:
+                    raise ValueError("Sensitivity source mismatch")
                 prefix = "daily" if product == DAILY else "hourly"
                 for slot in ("point", "warning"):
                     model_key = f"{prefix}_{slot}"
                     spec = specs[model_key]
                     b6, _, full6 = explain_model_development_folds(
-                        spec, ctx6, min(limits[product], 2000), seed=seed, n_jobs=n_jobs
+                        spec, ctx6, limits[product], seed=seed, n_jobs=n_jobs
                     )
+                    check_parity(spec, 6, full6)
+                    require_aligned(bundles[model_key].meta, b6.meta)
                     imp3 = importance_tables[model_key].set_index("feature")["mean_abs_shap"]
                     imp6 = compute_global_importance(b6).set_index("feature")["mean_abs_shap"]
                     aligned = pd.concat([imp3.rename("d3"), imp6.rename("d6")], axis=1)
@@ -276,13 +290,59 @@ def run_phase9(
     (tables_dir / "run_summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print(f"[phase9] Completed in {elapsed:.2f}s -> {output_dir}", flush=True)
+    print(f"[phase9] Generated draft in {elapsed:.2f}s", flush=True)
+    return summary
+
+
+def run_phase9(*, output_dir=None, smoke=False, include_delay_sensitivity=True,
+               include_boundary_check=True, n_jobs=N_THREADS, seed=SEED):
+    full = not smoke and include_delay_sensitivity and include_boundary_check
+    kind = "full" if full else ("smoke" if smoke else "partial")
+    default = RESULTS_DIR if full else RESULTS_DIR.with_name("results_" + kind)
+    destination = Path(output_dir or default).resolve()
+    canonical = RESULTS_DIR.resolve()
+    if destination.is_relative_to(canonical) and (not full or destination != canonical):
+        raise ValueError("Reserved canonical results directory")
+    if destination.exists():
+        raise FileExistsError(f"Preserve existing results, choose a new output directory: {destination}")
+    if (n_jobs, seed) != (N_THREADS, SEED):
+        raise ValueError("Use the frozen thread count and seed")
+    frozen = preflight()
+    dependencies = {name: version(name) for name in ("shap", "matplotlib")}
+    if dependencies != {"shap": "0.54.1", "matplotlib": "3.11.2"}:
+        raise ValueError("Install pinned Phase 9 dependencies")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent, prefix=".phase9-") as scratch:
+        stage = Path(scratch) / "run"
+        summary = _generate(output_dir=stage, smoke=smoke,
+                            include_delay_sensitivity=include_delay_sensitivity,
+                            include_boundary_check=include_boundary_check, n_jobs=n_jobs, seed=seed)
+        required = {"tables/run_summary.json", "tables/additivity_and_clipping_audit.csv",
+                    "tables/case_studies_summary.csv", "tables/case_study_contributions.csv",
+                    "figures/group_comparison.png", "tables/group_comparison_summary.csv"}
+        for key in load_frozen_models():
+            required.update({f"figures/importance_bar_{key}.png", f"tables/global_importance_{key}.csv",
+                             f"tables/group_importance_{key}.csv", f"figures/beeswarm_{key}.png",
+                             f"figures/dependence_{key}.png"})
+        if full:
+            required.update({"tables/delay_sensitivity_comparison.csv", "tables/fold_vs_boundary_stability.csv"})
+        inventory = {p.relative_to(stage).as_posix(): digest(p) for p in stage.rglob("*")
+                     if p.is_file() and p.stat().st_size}
+        if not required <= inventory.keys():
+            raise ValueError("Incomplete Phase 9 run")
+        receipt = {"kind": kind, "complete": True, "freeze": FREEZE, "files": inventory,
+                   "versions": frozen["software"] | dependencies, "models": summary["models_explained"],
+                   "delay_sensitivity": include_delay_sensitivity and not smoke,
+                   "boundary_check": include_boundary_check and not smoke}
+        (stage / "manifest.json").write_text(json.dumps(receipt, indent=2), encoding="utf8")
+        stage.rename(destination)
+    print(f"Published {kind} results to {destination}")
     return summary
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--smoke", action="store_true", help="Run a bounded smoke test without modifying main results.")
     parser.add_argument("--skip-delay-sensitivity", action="store_true")
     parser.add_argument("--skip-boundary-check", action="store_true")

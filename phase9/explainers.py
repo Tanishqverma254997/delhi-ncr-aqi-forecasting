@@ -12,8 +12,9 @@ from xgboost import XGBRegressor
 from phase4.baselines import ridge_pipeline
 from phase4.design import DAILY, HOURLY, START, TARGET
 from phase5.models import CATEGORICAL, constrain, encode_categories
-from phase7.data import PreparedContext, PreparedFold, load_development_weather_frame
-from phase8.evaluate import BOUNDARY, training_rows
+from phase7.data import PreparedContext
+from .integrity import verify
+from .validation import require_aligned, validated_training
 
 from .config import (
     GROUP_LABELS,
@@ -87,10 +88,9 @@ def _numeric_and_display_arrays(frame: pd.DataFrame, features: tuple[str, ...]) 
     disp_cols = []
     for col in features:
         s = frame[col]
-        if isinstance(s.dtype, pd.CategoricalDtype):
-            codes = s.cat.codes.to_numpy(dtype=float)
-            codes = np.where(codes < 0, np.nan, codes)
-            num_cols.append(codes)
+        if col in CATEGORICAL:
+            s = s.astype("category")
+            num_cols.append(np.full(len(s), np.nan))
             disp_cols.append(s.astype(object).where(s.notna(), "missing").to_numpy())
         else:
             vals = s.to_numpy(dtype=float)
@@ -122,7 +122,7 @@ def explain_xgboost_rows(
     clipped_pred = constrain(spec.product, raw_pred).astype(np.float64)
     add_err = np.abs(base_values + shap_values.sum(axis=1) - raw_pred)
     max_err = float(np.max(add_err))
-    if max_err > additivity_tol:
+    if not np.isfinite(max_err) or max_err > additivity_tol:
         raise ValueError(
             f"TreeSHAP additivity error {max_err:.6g} exceeded tolerance {additivity_tol} for {spec.model_key}"
         )
@@ -244,7 +244,7 @@ def explain_ridge_rows(
 
     add_err = np.abs(base_values + phi_original.sum(axis=1) - raw_pred)
     max_err = float(np.max(add_err))
-    if max_err > additivity_tol:
+    if not np.isfinite(max_err) or max_err > additivity_tol:
         raise ValueError(f"Ridge linear additivity error {max_err:.6g} exceeded tolerance {additivity_tol}")
 
     # Annotate encoded coefficients and raw-unit slopes.
@@ -260,9 +260,7 @@ def explain_ridge_rows(
     schema_df["intercept"] = float(ridge.intercept_)
     schema_df["expected_value_train_mean"] = base_value
 
-    # Encode categorical columns on training categories for numeric color axis in beeswarm plots.
-    x_tr_enc, x_ev_enc = encode_categories(x_tr, x_ev)
-    numeric_data, display_data = _numeric_and_display_arrays(x_ev_enc, spec.features)
+    numeric_data, display_data = _numeric_and_display_arrays(x_ev, spec.features)
 
     return AttributionBundle(
         model_key=spec.model_key,
@@ -274,7 +272,7 @@ def explain_ridge_rows(
         clipped_predictions=clipped_pred,
         clipping_deltas=clipped_pred - raw_pred,
         actual=np.full(len(x_ev), np.nan) if actual is None else np.asarray(actual, dtype=float),
-        eval_frame=x_ev_enc.reset_index(drop=True),
+        eval_frame=x_ev.reset_index(drop=True),
         numeric_data=numeric_data,
         display_data=display_data,
         max_additivity_error=max_err,
@@ -298,19 +296,23 @@ def select_quarter_sample_positions(
     total_labeled = 0
     for fold in ctx.folds:
         valid_labeled = fold.valid_idx[np.isfinite(ctx.actual[fold.valid_idx])]
-        labeled_by_q.append((fold.quarter, valid_labeled))
+        keys = ctx.rows.loc[ctx.frame_index[valid_labeled], ["issue", "station", "start"]]
+        if keys.duplicated().any() or keys.isna().any().any():
+            raise ValueError("Invalid sampling identities")
+        ordered = keys.assign(position=valid_labeled).sort_values(["issue", "station", "start"])
+        labeled_by_q.append((fold.quarter, ordered.position.to_numpy()))
         total_labeled += len(valid_labeled)
 
     if total_labeled <= sample_limit:
-        return {q: np.sort(idx) for q, idx in labeled_by_q}
+        return {q: idx for q, idx in labeled_by_q}
 
     base_quota, rem = divmod(sample_limit, len(labeled_by_q))
     selected: dict[int, np.ndarray] = {}
     for pos, (q, idx) in enumerate(labeled_by_q):
         quota = min(len(idx), base_quota + (1 if pos < rem else 0))
         rng = np.random.default_rng(seed + q)
-        chosen = rng.choice(idx, size=quota, replace=False)
-        selected[q] = np.sort(chosen)
+        chosen = rng.choice(len(idx), size=quota, replace=False)
+        selected[q] = idx[np.sort(chosen)]
     return selected
 
 
@@ -320,7 +322,10 @@ def _build_meta_rows(ctx: PreparedContext, frame_positions: np.ndarray, quarter:
     rows_sub = ctx.rows.loc[frame_idx]
     stations = load_station_lookup()
     station_ids = rows_sub["station"].astype(str)
+    start = rows_sub["start"].dt.tz_convert("Asia/Kolkata")
+    target = start + pd.Timedelta(days=1) if ctx.product == DAILY else start
     return pd.DataFrame({
+        "target_date_ist": target.dt.strftime("%Y-%m-%d").to_numpy(),
         "frame_pos": frame_positions,
         "quarter": int(quarter),
         "issue_utc": rows_sub["issue"].astype(str).to_numpy(),
@@ -404,6 +409,7 @@ def explain_model_development_folds(
         if len(sample_pos) == 0:
             continue
         meta_sample = _build_meta_rows(ctx, sample_pos, q)
+        meta_sample["population_weight"] = np.isfinite(ctx.actual[fold.valid_idx]).sum() / len(sample_pos)
         actual_sample = ctx.actual[sample_pos]
         if spec.family == "ridge":
             x_ev_sample = ctx.raw_inputs[features].iloc[sample_pos]
@@ -429,7 +435,8 @@ def compute_global_importance(bundle: AttributionBundle) -> pd.DataFrame:
     """Aggregate global feature importance from out-of-sample attributions."""
     group_map = feature_group_map(bundle.feature_names)
     shap_vals = bundle.shap_values
-    mean_abs = np.mean(np.abs(shap_vals), axis=0)
+    weights = bundle.meta.get("population_weight")
+    mean_abs = np.average(np.abs(shap_vals), axis=0, weights=weights)
     total_abs = float(np.sum(mean_abs))
 
     rows = []
@@ -450,13 +457,13 @@ def compute_global_importance(bundle: AttributionBundle) -> pd.DataFrame:
             "feature_group_label": GROUP_LABELS[group],
             "mean_abs_shap": float(mean_abs[idx]),
             "pct_total_importance": (100.0 * float(mean_abs[idx]) / total_abs) if total_abs > 0 else 0.0,
-            "mean_shap": float(np.mean(phi)),
+            "mean_shap": float(np.average(phi, weights=weights)),
             "std_shap": float(np.std(phi)),
             "median_abs_shap": float(np.median(np.abs(phi))),
             "p95_abs_shap": float(np.percentile(np.abs(phi), 95)),
             "spearman_value_vs_shap": corr,
             "n_explained": len(phi),
-            "n_missing_in_sample": int(np.isnan(x_num).sum()),
+            "n_missing_in_sample": int(bundle.eval_frame[feat].isna().sum()),
         })
 
     df = pd.DataFrame(rows).sort_values("mean_abs_shap", ascending=False).reset_index(drop=True)
@@ -471,7 +478,8 @@ def compute_group_importance(bundle: AttributionBundle) -> pd.DataFrame:
     for idx, feat in enumerate(bundle.feature_names):
         feature_idx_by_group[group_map[feat]].append(idx)
 
-    feature_mean_abs = np.mean(np.abs(bundle.shap_values), axis=0)
+    weights = bundle.meta.get("population_weight")
+    feature_mean_abs = np.average(np.abs(bundle.shap_values), axis=0, weights=weights)
     total_feature_mean_abs = float(np.sum(feature_mean_abs))
 
     rows = []
@@ -480,8 +488,8 @@ def compute_group_importance(bundle: AttributionBundle) -> pd.DataFrame:
         if indices:
             sum_mean_abs = float(np.sum(feature_mean_abs[indices]))
             group_net_shap = np.sum(bundle.shap_values[:, indices], axis=1)
-            mean_abs_net = float(np.mean(np.abs(group_net_shap)))
-            mean_signed_net = float(np.mean(group_net_shap))
+            mean_abs_net = float(np.average(np.abs(group_net_shap), weights=weights))
+            mean_signed_net = float(np.average(group_net_shap, weights=weights))
         else:
             sum_mean_abs = 0.0
             mean_abs_net = 0.0
@@ -571,6 +579,7 @@ def select_representative_cases(
     threshold: float,
 ) -> list[dict]:
     """Deterministically pick representative normal, elevated, severe, and comparative 2024 cases."""
+    require_aligned(point_preds, warning_preds)
     merged = point_preds.copy()
     merged = merged.rename(columns={
         "raw_prediction": "point_raw",
@@ -601,6 +610,7 @@ def select_representative_cases(
             "description": description,
             "frame_pos": int(row["frame_pos"]),
             "quarter": int(row["quarter"]),
+            "target_date_ist": row["target_date_ist"],
             "target_start_ist": str(row["target_start_ist"]),
             "station_id": str(row["station_id"]),
             "station_label": str(row["station_label"]),
@@ -646,7 +656,7 @@ def explain_selected_cases(
     fitted_by_q: dict[int, object],
     cases: list[dict],
 ) -> tuple[AttributionBundle, pd.DataFrame]:
-    """Compute exact attributions for selected individual case rows using their causal quarterly model."""
+    """Compute exact attributions for selected individual case rows using their out-of-fold quarterly model."""
     features = list(spec.features)
     bundles: list[AttributionBundle] = []
     summary_rows: list[dict] = []
@@ -680,6 +690,7 @@ def explain_selected_cases(
             "case_label": case["case_label"],
             "description": case["description"],
             "quarter": q,
+            "target_date_ist": case["target_date_ist"],
             "target_start_ist": case["target_start_ist"],
             "station_id": case["station_id"],
             "station_label": case["station_label"],
@@ -708,8 +719,7 @@ def compare_fold_vs_year_boundary(
     n_jobs: int | None = None,
 ) -> dict:
     """Fit frozen year-boundary model (2023-2024 only) and compare importances against 2024 dev explanations."""
-    dev, _, _ = load_development_weather_frame(spec.product, delay)
-    train_df = training_rows(dev, spec.product, delay, BOUNDARY)
+    train_df = validated_training(spec.product, delay, verify())
     features = list(spec.features)
     y_train = train_df[TARGET[spec.product]].to_numpy(dtype=float)
 

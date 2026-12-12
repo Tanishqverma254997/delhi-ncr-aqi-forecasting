@@ -10,6 +10,8 @@ import pandas as pd
 import shap
 
 from phase4.design import DAILY
+from phase5.models import CATEGORICAL
+from .validation import require_aligned
 
 from .config import GROUP_LABELS, GROUP_ORDER, PRODUCT_UNITS, FrozenModelSpec, classify_feature
 from .explainers import AttributionBundle, make_shap_explanation
@@ -159,9 +161,17 @@ def plot_dependence_grid(
         c_feat = secondary_driver if feat == color_driver else color_driver
         c_vals = bundle.numeric_data[:, feat_to_idx[c_feat]]
 
+        if feat in CATEGORICAL:
+            labels = bundle.display_data[:, idx].astype(str)
+            levels, positions = np.unique(labels, return_inverse=True)
+            ax.scatter(positions, y, s=12, alpha=0.55)
+            ax.set_xticks(range(len(levels)), levels, rotation=90, fontsize=7)
+            ax.set_ylabel(f"SHAP ({unit})")
+            ax.set_title(feat)
+            continue
         valid_x = np.isfinite(x)
         if valid_x.any():
-            # Add tiny horizontal jitter for integer/categorical codes so overlapping points stay visible.
+            # Add tiny horizontal jitter for discrete numeric values so overlapping points stay visible.
             uniq = np.unique(x[valid_x])
             x_plot = x[valid_x].copy()
             if len(uniq) <= 25 and np.allclose(x_plot, np.round(x_plot)):
@@ -252,11 +262,16 @@ def plot_waterfall(
     clip_note = f" | clipped={clip_p:.1f} (delta={clip_d:+.1f})" if abs(clip_d) > 1e-6 else ""
     alert_txt = "ALERT" if clip_p > spec.threshold else "No alert"
     obs_txt = "Severe" if actual > spec.threshold else "Non-severe"
+    clock = (f"bulletin {meta['target_date_ist']} 16:00" if spec.product == DAILY
+             else meta["target_start_ist"][:16])
     title = (
-        f"{spec.short_name} — {meta.get('case_label', 'case')} ({meta['target_start_ist'][:16]} IST, {where})\n"
+        f"{spec.short_name} — {meta.get('case_label', 'case')} ({clock} IST, {where})\n"
         f"Actual={actual:.1f} {unit} [{obs_txt}] | Raw f(x)={raw_p:.1f} {unit}{clip_note} | {alert_txt}"
     )
-    plt.title(title, fontsize=10, pad=26)
+    fig = plt.gcf()
+    fig.set_size_inches(12, 4 + 0.56 * max_display)
+    fig.subplots_adjust(top=0.79, left=0.36, right=0.91)
+    fig.suptitle(title, fontsize=10, y=0.98)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out_path, dpi=160, bbox_inches="tight")
     plt.close("all")
@@ -361,6 +376,7 @@ def plot_daily_ridge_vs_xgb_tail(
 ) -> None:
     """Compare Daily Point XGBoost vs Daily Warning Ridge behavior near and above the 400 AQI threshold."""
     _configure_style()
+    require_aligned(point_preds, warning_preds)
     actual = point_preds["actual"].to_numpy(dtype=float)
     xgb_clip = point_preds["clipped_prediction"].to_numpy(dtype=float)
     ridge_raw = warning_preds["raw_prediction"].to_numpy(dtype=float)
@@ -389,7 +405,7 @@ def plot_daily_ridge_vs_xgb_tail(
     ax1.legend(loc="upper left", fontsize=8)
 
     # Right: Mean signed bias by observed AQI regime
-    bins = [(0, 200, "<200\n(Normal)"), (200, 300, "200-300\n(Poor)"), (300, 400, "300-400\n(Very Poor)"), (400, 1000, ">400\n(Severe)")]
+    bins = [(0, 200, "≤200"), (200, 300, "201-300\n(Poor)"), (300, 400, "301-400\n(Very Poor)"), (400, 1000, ">400\n(Severe)")]
     labels_b, xgb_bias, ridge_bias = [], [], []
     for lo, hi, lbl in bins:
         in_bin = (actual > lo) & (actual <= hi) if lo > 0 else (actual <= hi)
@@ -406,7 +422,7 @@ def plot_daily_ridge_vs_xgb_tail(
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels(labels_b, fontsize=9)
     ax2.set_ylabel("Mean Bias (Predicted - Actual, AQI)")
-    ax2.set_title("Regime Bias: Tree Underprediction vs Ridge Extrapolation")
+    ax2.set_title("Mean signed error by observed AQI")
     ax2.legend(loc="lower left", fontsize=8.5)
     for i, (xb, rb) in enumerate(zip(xgb_bias, ridge_bias)):
         ax2.text(i - width / 2, xb + (-3.0 if xb < 0 else 1.5), f"{xb:+.1f}", ha="center", va="top" if xb < 0 else "bottom", fontsize=8)

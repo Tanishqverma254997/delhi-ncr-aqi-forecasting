@@ -8,3 +8,7 @@ Branch `experiment/cloud-phase9`, starting revision `a958acb`. Each checkpoint r
 - Manifest and historical freeze receipt match f868795527c309f09b2b9a04d76e734d15145af7718db243c36e493cef2c95c0. All 16 LF-normalized source checks passed. Historical metrics hash 6f07acb0d915f0748a3177222136c0a119d358ef56187fe5fe23fc0931816d41.
 - Evidence inventory has 4 matches, 9 mismatches against earlier checkpoints and 4 missing files. Restore the final Phase 7 results_multi_tier directory from the laptop. Keep original studies and Phase 8 protected. Strict verification deliberately blocks publication until recovery.
 - Prior smoke checks passed on the host. Default Docker builds encountered certificate errors, then vfs exhausted storage after a temporary CA mount.
+
+## 1 · Phase 9 corrections
+
+15 tests passed, including six new recovery tests. Strict provenance, forecast parity and complete-run checks precede publication. The prior unverified report remains linked by revision. No historical explanations were regenerated. The missing final evidence and development tables block real runs.

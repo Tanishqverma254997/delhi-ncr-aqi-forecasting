@@ -17,3 +17,6 @@ data/
 *.joblib
 /phase7/results_multi_tier/
 /phase7/results/studies/*.sqlite3.lock
+
+/phase9/results*/
+/phase9/.phase9-*/
