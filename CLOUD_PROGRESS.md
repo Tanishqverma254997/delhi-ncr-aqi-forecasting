@@ -12,3 +12,7 @@ Branch `experiment/cloud-phase9`, starting revision `a958acb`. Each checkpoint r
 ## 1 · Phase 9 corrections
 
 15 tests passed, including six new recovery tests. Strict provenance, forecast parity and complete-run checks precede publication. The prior unverified report remains linked by revision. No historical explanations were regenerated. The missing final evidence and development tables block real runs.
+
+## 2 · Phase 10A
+
+18 Phase 9 and serialization tests passed. All eight model and delay pairs round-tripped on clearly synthetic, temporary fixtures. Native UBJSON and JSON Ridge state require a separately supplied manifest digest. Real training awaits complete provenance and source releases.
