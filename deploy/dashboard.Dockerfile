@@ -32,7 +32,7 @@ RUN --mount=type=secret,id=ca --mount=type=bind,target=/src \
         phase6b/evidence.py \
         phase8/historical_results/metrics.csv \
         phase9/integrity.py \
-        /app/
+        /app/ && chmod -R a+rX /app
 
 USER 10001:10001
 EXPOSE 8501

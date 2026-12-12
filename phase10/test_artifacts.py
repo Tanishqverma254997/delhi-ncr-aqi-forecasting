@@ -9,7 +9,8 @@ import pandas as pd
 
 from phase4.design import DAILY, HOURLY, TARGET
 from phase9.config import load_frozen_models
-from .artifacts import load_release
+from phase9.integrity import digest
+from .artifacts import load_release, write_json
 from .train import publish
 
 
@@ -24,7 +25,7 @@ def fixtures():
             frame["station_id"] = ["site_301", "site_302"] * 48
             frame["lead_hours"] = list(range(2, 26)) * 4
         prefix = "bulletin_" if spec.product == DAILY else ""
-        frame[prefix + "day_of_week"] = np.arange(96) % 7
+        frame[prefix + "day_of_week"] = (np.arange(96) % 7).astype("uint8")
         frame[prefix + "season"] = ["summer", "winter"] * 48
         frame.loc[::3, "pm25_at_cutoff"] = np.nan
         frame[TARGET[spec.product]] = np.arange(96) * 5.
@@ -38,7 +39,7 @@ class Artifacts(unittest.TestCase):
             dest = Path(tmp) / "synthetic-test-all"
             frames = fixtures()
             sha = publish(dest, synthetic_frames=frames)
-            _, models = load_release(dest, sha, synthetic_test=True)
+            manifest, models = load_release(dest, sha, synthetic_test=True)
             self.assertEqual(len(models), 8)
             for predictor in models.values():
                 batch = frames[predictor.spec.product][list(predictor.spec.features)]
@@ -51,6 +52,16 @@ class Artifacts(unittest.TestCase):
                 load_release(dest, "0"*64, synthetic_test=True)
             with self.assertRaises(FileExistsError):
                 publish(dest, synthetic_frames=frames)
+            receipt = dest / "manifest.json"
+            for obj, field, changed in [(manifest["runtime"], "python", "0.0"),
+                                        (manifest["models"]["daily_warning_6h"], "threshold", 399)]:
+                before = obj[field]
+                obj[field] = changed
+                write_json(receipt, manifest)
+                with self.assertRaisesRegex(ValueError, "Incompatible"):
+                    load_release(dest, digest(receipt), synthetic_test=True)
+                obj[field] = before
+            write_json(receipt, manifest)
             (dest / "daily_point_3h.ubj").write_bytes(b"corrupt")
             with self.assertRaisesRegex(ValueError, "Checksum"):
                 load_release(dest, sha, synthetic_test=True)

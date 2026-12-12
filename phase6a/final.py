@@ -9,6 +9,7 @@ from phase2.common import ROOT
 from phase3a.sources import EXPERIMENTAL, HOUR, checked, read_json
 from phase3b.features import integrate, partition
 from phase4.design import DAILY, HOURLY, START, END, release
+from phase7.data import FORBIDDEN_PREDICTORS, _verify_weather_alignment
 from phase9.integrity import verify
 from phase10.artifacts import load_release
 from .contracts import ForecastError, ForecastResponse, ForecastValue, WarningResult, UNITS, schedule_for
@@ -31,6 +32,8 @@ class FinalReplay:
         checked(self.path, spec["sources"][str(delay)][f"phase3a_{product}_parquet_sha256"])
         self.features = meta["products"][product]["feature_columns"]
         weather = frozen["holdout_weather"]
+        if FORBIDDEN_PREDICTORS.intersection(self.features) or len(set(self.features)) != len(self.features):
+            raise ValueError("Invalid archive feature projection")
         self.weather = EXPERIMENTAL / weather["release"]
         checked(self.weather / "manifest.json", weather["sha256"])
         self.weather_meta = read_json(self.weather / "manifest.json")
@@ -50,13 +53,15 @@ class FinalReplay:
         frame = frame.sort_values(START[product], ignore_index=True)
         if frame.empty:
             raise ForecastError(404, "replay_not_found", "No rows for this issue and station")
+        # Parquet may store issue and availability clocks at different resolutions.
+        expected = frame.pm25_latest_end_utc + self.delay * HOUR
+        reported = frame.pm25_latest_assumed_available_at_utc
+        same_time = expected.eq(reported) | (expected.isna() & reported.isna())
         if (list(frame[START[product]]) != list(schedule.starts)
                 or list(frame[END[product]]) != list(schedule.ends)
                 or not frame.issue_time_utc.eq(issue).all()
                 or not frame.obs_latest_eligible_end_utc.eq(issue - self.delay * HOUR).all()
-                or frame.pm25_latest_assumed_available_at_utc.gt(issue).any()
-                or not (frame.pm25_latest_end_utc + self.delay * HOUR).equals(
-                    frame.pm25_latest_assumed_available_at_utc)):
+                or reported.gt(issue).any() or not same_time.all()):
             raise ValueError("Invalid issue-time observation snapshot")
         if product == HOURLY and (not frame.station_id.eq(station).all()
                                   or list(frame.lead_hours) != list(range(2, 26))):
@@ -69,7 +74,9 @@ class FinalReplay:
         if receipt["issue_date"] != day or pd.Timestamp(receipt["init_utc"]) != issue.normalize() + 6 * HOUR:
             raise ValueError("Incorrect weather cycle")
         daily, hourly = partition(pd.read_parquet(folder / "hourly.parquet"), issue, self.sites)
-        return integrate(frame, pd.DataFrame([daily]) if product == DAILY else hourly, product)
+        joined = integrate(frame, pd.DataFrame([daily]) if product == DAILY else hourly, product)
+        _verify_weather_alignment(joined, product)
+        return joined
 
 
 class FinalModels:

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -6,9 +7,10 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from phase4.design import DAILY
+from phase4.design import DAILY, HOURLY
 from phase7.data import build_context
-from phase7.test_phase7 import _synthetic_daily_weather_frame
+from phase7.test_phase7 import _synthetic_daily_weather_frame, _synthetic_hourly_weather_frame
+from .test_phase9 import _align_spec_to_synthetic
 from . import run
 from .config import load_frozen_models
 from .explainers import _build_meta_rows, _numeric_and_display_arrays, select_quarter_sample_positions
@@ -66,3 +68,34 @@ class RecoveryTests(unittest.TestCase):
             with patch("phase9.validation.load_development_weather_frame", return_value=(frame.iloc[1:], [], sources)):
                 with self.assertRaisesRegex(ValueError, "population|provenance"):
                     validated_training(DAILY, 3, frozen)
+
+    def test_unsigned_weekday_labels(self):
+        frame = pd.DataFrame({"day_of_week": np.array([0, 6], dtype="uint8")})
+        color, labels = _numeric_and_display_arrays(frame, ("day_of_week",))
+        self.assertTrue(np.isnan(color).all())
+        self.assertEqual(labels.ravel().tolist(), ["Mon", "Sun"])
+
+    def test_synthetic_four_model_smoke_is_ineligible_for_publication(self):
+        frozen = verify()
+        frames = {DAILY: _synthetic_daily_weather_frame(), HOURLY: _synthetic_hourly_weather_frame()}
+        specs = {k: _align_spec_to_synthetic(v, frames[v.product][0])
+                 for k, v in load_frozen_models().items()}
+
+        def context(product, delay):
+            frame, base = frames[product]
+            return build_context(frame, product, delay, base, frozen["products"][product]["sources"][str(delay)],
+                                 verify_published_folds=False)
+
+        with (TemporaryDirectory() as tmp, patch.object(run, "preflight", return_value=frozen),
+              patch.object(run, "validated_training"), patch.object(run, "load_frozen_models", return_value=specs),
+              patch.object(run, "prepare_context", side_effect=context), patch.object(run, "check_parity") as parity):
+            dest = Path(tmp) / "synthetic-smoke"
+            run.run_phase9(output_dir=dest, smoke=True)
+            self.assertEqual(parity.call_count, 4)
+            receipt = json.loads((dest / "manifest.json").read_bytes())
+            self.assertEqual(receipt["kind"], "smoke")
+            self.assertFalse(receipt["complete"])
+            for key in specs:
+                self.assertIn(f"figures/beeswarm_{key}.png", receipt["files"])
+            with self.assertRaises(FileExistsError):
+                run.run_phase9(output_dir=dest)

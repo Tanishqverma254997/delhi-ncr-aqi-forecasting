@@ -152,9 +152,6 @@ class StreamlitTests(unittest.TestCase):
         self.predictions.assert_not_called()
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class FrozenEvidenceTests(unittest.TestCase):
     def test_real_aggregates(self):
@@ -180,3 +177,28 @@ class FrozenEvidenceTests(unittest.TestCase):
             (Path(tmp) / "manifest.json").write_bytes(payload)
             with self.assertRaisesRegex(ValueError, "Incomplete"):
                 importance_png(tmp, hashlib.sha256(payload).hexdigest(), "daily_point")
+
+    def test_final_response_checks_issue_cutoff_window_and_policy(self):
+        client = ApiClient("http://localhost")
+        policy = "dedicated_regression"
+        day = date(2025, 1, 1)
+        row = dict(start_ist="2024-12-31T16:00:00+05:30", end_ist="2025-01-01T16:00:00+05:30",
+                   lead_hours=18, value=380, missing_features=[],
+                   warning=dict(policy=policy, severe=False, score=400, comparison=">", threshold=400))
+        data = dict(mode="historical_replay", input_source="frozen_weather_archive", product=DAILY,
+                    target_date=day.isoformat(), station_id=None, issue_time_utc="2024-12-31T16:30:00Z",
+                    assumed_station_delay_hours=3, observation_cutoff_utc="2024-12-31T13:30:00Z",
+                    feature_schema="frozen-weather-v1", model_version="test", model_family="xgboost",
+                    unit="AQI points", forecasts=[row])
+        with patch.object(client, "fetch", return_value=data) as fetch:
+            self.assertEqual(client.forecast(DAILY, "historical_replay", day, policy).issue.hour, 22)
+            for change in [dict(assumed_station_delay_hours=6), dict(latest_observation_utc="2024-12-31T13:31:00Z"),
+                           dict(forecasts=[row | {"start_ist": row["end_ist"]}]),
+                           dict(forecasts=[row | {"warning": row["warning"] | {"severe": True}}])]:
+                fetch.return_value = data | change
+                with self.assertRaises(ApiError):
+                    client.forecast(DAILY, "historical_replay", day, policy)
+
+
+if __name__ == "__main__":
+    unittest.main()

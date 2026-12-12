@@ -62,9 +62,13 @@ def _numeric_and_display_arrays(frame: pd.DataFrame, features: tuple[str, ...]) 
         if col in CATEGORICAL:
             s = s.astype("category")
             num_cols.append(np.full(len(s), np.nan))
-            disp_cols.append(s.astype(object).where(s.notna(), "missing").to_numpy())
+            labels = s.astype(object)
+            if col.endswith("day_of_week"):
+                weekdays = dict(enumerate(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")))
+                labels = labels.map(weekdays)
+            disp_cols.append(labels.where(labels.notna(), "missing").to_numpy())
         else:
-            vals = s.to_numpy(dtype=float)
+            vals = s.to_numpy(dtype=float, na_value=np.nan)
             num_cols.append(vals)
             disp_cols.append(
                 np.array(["missing" if np.isnan(v) else round(float(v), 3) for v in vals], dtype=object)
@@ -529,7 +533,8 @@ def make_shap_explanation(bundle: AttributionBundle, row_index: int | None = Non
         return shap.Explanation(
             values=bundle.shap_values,
             base_values=bundle.base_values,
-            data=bundle.numeric_data,
+            data=bundle.eval_frame.loc[:, list(bundle.feature_names)].astype(
+                {c: "category" for c in bundle.feature_names if c in CATEGORICAL}),
             display_data=bundle.display_data,
             feature_names=list(bundle.feature_names),
         )
@@ -589,13 +594,13 @@ def select_representative_cases(
         })
 
     if product == DAILY:
-        _pick(labeled["actual"] <= 150, 95.0, "normal", "Normal day (Satisfactory/Moderate AQI)")
-        _pick(labeled["actual"].between(250, 380), 320.0, "elevated", "Elevated day (Very Poor AQI below 400 threshold)")
+        _pick(labeled["actual"] <= 150, 95.0, "normal", "Daily AQI ≤150")
+        _pick(labeled["actual"].between(250, 380), 320.0, "elevated", "Daily AQI 250–380")
         _pick(
             (labeled["actual"] > threshold) & (labeled["warning_alert"]),
             440.0,
             "severe",
-            "Severe day (>400 AQI, post-monsoon/winter episode)",
+            "Daily AQI >400 flagged by the warning model",
         )
         # Comparative warning diagnostics on daily AQI
         xgb_miss = (labeled["actual"] > threshold) & (~labeled["point_alert"]) & (labeled["warning_alert"])
@@ -605,17 +610,17 @@ def select_representative_cases(
         if ridge_fp.any():
             _pick(ridge_fp, 380.0, "ridge_false_positive", "Near-threshold false alarm by Ridge warning model")
     else:
-        _pick(labeled["actual"] <= 60, 35.0, "normal", "Normal hour (Good/Satisfactory PM2.5)")
-        _pick(labeled["actual"].between(140, 220), 180.0, "elevated", "Elevated hour (Very Poor PM2.5 below 250)")
+        _pick(labeled["actual"] <= 60, 35.0, "normal", "Hourly PM2.5 ≤60 µg/m³")
+        _pick(labeled["actual"].between(140, 220), 180.0, "elevated", "Hourly PM2.5 140–220 µg/m³")
         _pick(
             (labeled["actual"] > threshold) & (labeled["point_alert"]) & (labeled["warning_alert"]),
             320.0,
             "severe",
-            "Severe hour (>250 ug/m3 caught by both point & warning)",
+            "Experimental hourly PM2.5 >250 µg/m³ flagged by both models",
         )
         warn_only = (labeled["actual"] > threshold) & (~labeled["point_alert"]) & (labeled["warning_alert"])
         if warn_only.any():
-            _pick(warn_only, 280.0, "warning_hit_point_miss", "Severe hour caught by weighted no-mixing model, missed by point")
+            _pick(warn_only, 280.0, "warning_hit_point_miss", "Experimental hourly threshold exceeded only by the warning prediction")
 
     return cases
 

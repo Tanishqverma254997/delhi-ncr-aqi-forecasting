@@ -32,3 +32,10 @@ Four mocked tests passed for concurrency, retry, validation and recovery. The co
 ## 6 · Packaging and CI
 
 Python 3.13.3 with the Linux test lock passed 129 tests, the dashboard lock passed 12, and Ruff passed. Default Compose and combined final/explanation configuration validated. Removed only the failed project builds' large cache layers. Sequential BuildKit builds with temporary certificate mounts are in progress. Recheck both images and smoke tests at the next checkpoint.
+
+## 7 · Cross-system review
+
+- Reproduced a categorical index type failure with unsigned weekdays, a microsecond vs nanosecond equality failure at the Parquet boundary and a private-copy permission failure for non-root containers. Preserved the fitted dtypes, compared instants with paired null checks and granted read access to allowlisted application files in the images. The rebuilt API verified all 16 sources as UID 10001. Final stack smoke follows the last replay change.
+- Validated projection without outcome columns, late observations, Ridge state, checksums, versions and warning thresholds. Removed dashboard forecast caching across release changes. Added issue, interval, delay and alert consistency checks. The Phase 9 receipt now requires case graphics and both diagnostics for a complete run.
+- Ruff passed. Final local counts on CPython 3.13.3 are 132 backend/science and 13 dashboard passes. Separately the full-release class skipped at setup, leaving three label-dependent methods unexecuted. The strict integrity, SHAP smoke and real training entry points refused missing evidence without publishing. A temporary synthetic four-model exercise ran both delays and year-boundary diagnostics with mocked provenance and development parity. No real SHAP run, fitted release or live validation.
+- GitHub Actions reported success for packaging checkpoint 2bb6e3b. Phase 7 and 8 files and upstream feature sources remain unchanged from a958acb.

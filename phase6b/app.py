@@ -19,19 +19,17 @@ API_URL = os.environ.get("PHASE6B_API_URL", "http://127.0.0.1:8000")
 MODE_NAMES = {"historical_replay": "Historical replay", "demonstration": "Synthetic demo", "live": "Live"}
 POLICY_NAMES = {"dedicated_regression": "Experimental regressor", "point_threshold": "Point threshold", "classifier_threshold": "Severe classifier"}
 PRODUCT_NAMES = {DAILY: "Daily Delhi AQI", HOURLY: "Hourly station PM₂.₅"}
-SOURCE_NAMES = {"phase3a_archive": "Phase 3A archive", "caller_supplied_synthetic": "Synthetic pollution inputs"}
+SOURCE_NAMES = {"frozen_weather_archive": "Verified Phase 3A + forecast weather", "phase3a_archive": "Phase 3A archive", "caller_supplied_synthetic": "Synthetic pollution inputs"}
 CPCB = "https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvRklOQUwtUkVQT1JUX0FRSV8ucGRm#page=20"
 MAP_SOURCE = "https://github.com/datameet/Municipal_Spatial_Data/tree/master/Delhi"
 CHART_CONFIG = {"displaylogo": False, "scrollZoom": False}
 
 
-@st.cache_data(ttl=15, show_spinner=False)
 def model_info(base_url):
     return ApiClient(base_url).models()
 
 
-@st.cache_data(ttl=60, max_entries=180, show_spinner=False)
-def fetch_forecast(base_url, product, mode, day, policy, station=None, features=None, version=None):
+def fetch_forecast(base_url, product, mode, day, policy, station=None, features=None):
     return ApiClient(base_url).forecast(product, mode, day, policy, station, features)
 
 
@@ -156,7 +154,7 @@ def provenance(models, results):
                 col.caption(f"{issue_label} {date_text(result.issue)} at {result.issue:%H:%M} IST · {source}")
                 availability = f"Up to {missing} missing inputs per forecast row"
                 if not fixture:
-                    delay_label = "Assumed station delay" if result.source == "phase3a_archive" else "Artifact station delay"
+                    delay_label = "Assumed station delay" if result.source in ("phase3a_archive", "frozen_weather_archive") else "Artifact station delay"
                     availability = f"{delay_label} {result.delay} h · {availability}"
                 col.caption(availability)
                 if result.cutoff:
@@ -190,7 +188,11 @@ def product_forecast(models, product, mode, day, policy, station, demo_level):
         artifact = model["artifact"]
         features = synthetic_features(artifact, demo_level, station) if mode == "demonstration" else None
         station_id = station["id"] if station else None
-        return fetch_forecast(API_URL, product, mode, day, policy, station_id, features, artifact["version"]), None
+        result = fetch_forecast(API_URL, product, mode, day, policy, station_id, features)
+        if (result.version != artifact["version"] or result.delay != artifact["station_delay_hours"]
+                or result.feature_schema != artifact["feature_schema"]):
+            raise ApiError("The loaded release changed. Refresh to get the current forecast.")
+        return result, None
     except ApiError as error:
         return None, error_text(error)
 

@@ -228,6 +228,7 @@ def _generate(
                 tables_dir / "fold_vs_boundary_stability.csv", index=False, float_format="%.6f"
             )
 
+        del contexts, ctx, full_preds, full_df, fitted_models, fitted_by_q
         # Optional 3h vs 6h delay sensitivity comparison
         delay_rows = []
         if include_delay_sensitivity and not smoke:
@@ -241,7 +242,7 @@ def _generate(
                 for slot in ("point", "warning"):
                     model_key = f"{prefix}_{slot}"
                     spec = specs[model_key]
-                    b6, _, full6 = explain_model_development_folds(
+                    b6, fitted6, full6 = explain_model_development_folds(
                         spec, ctx6, limits[product], seed=seed, n_jobs=n_jobs
                     )
                     check_parity(spec, 6, full6)
@@ -267,6 +268,7 @@ def _generate(
                         "meteo_group_pct_6h": float(grp6.get("meteorological", 0.0)),
                         "full_6h_clipped_count": int((full6["clipping_delta"].abs() > 1e-12).sum()),
                     })
+                    del b6, fitted6, full6
                 del ctx6
             pd.DataFrame(delay_rows).to_csv(
                 tables_dir / "delay_sensitivity_comparison.csv", index=False, float_format="%.6f"
@@ -279,6 +281,7 @@ def _generate(
         "n_jobs": n_jobs,
         "primary_delay_hours": PRIMARY_DELAY_HOURS,
         "sample_limits": limits,
+        "sampling": "Seeded within quarter, feature and group means weighted by inverse inclusion probability",
         "runtime_seconds": round(elapsed, 2),
         "models_explained": list(specs.keys()),
         "additivity_max_error": {
@@ -299,7 +302,10 @@ def run_phase9(*, output_dir=None, smoke=False, include_delay_sensitivity=True,
     full = not smoke and include_delay_sensitivity and include_boundary_check
     kind = "full" if full else ("smoke" if smoke else "partial")
     default = RESULTS_DIR if full else RESULTS_DIR.with_name("results_" + kind)
-    destination = Path(output_dir or default).resolve()
+    requested = Path(output_dir or default)
+    if requested.is_symlink() or RESULTS_DIR.is_symlink():
+        raise ValueError("Refusing a linked publication directory")
+    destination = requested.resolve()
     canonical = RESULTS_DIR.resolve()
     if destination.is_relative_to(canonical) and (not full or destination != canonical):
         raise ValueError("Reserved canonical results directory")
@@ -320,17 +326,27 @@ def run_phase9(*, output_dir=None, smoke=False, include_delay_sensitivity=True,
         required = {"tables/run_summary.json", "tables/additivity_and_clipping_audit.csv",
                     "tables/case_studies_summary.csv", "tables/case_study_contributions.csv",
                     "figures/group_comparison.png", "tables/group_comparison_summary.csv"}
-        for key in load_frozen_models():
+        required.update({"figures/daily_ridge_vs_xgb_tail.png", "figures/ridge_coefficients_daily_warning.png",
+                         "tables/ridge_encoded_coefficients_daily_warning.csv"})
+        published = set(load_frozen_models())
+        for key in published:
             required.update({f"figures/importance_bar_{key}.png", f"tables/global_importance_{key}.csv",
                              f"tables/group_importance_{key}.csv", f"figures/beeswarm_{key}.png",
                              f"figures/dependence_{key}.png"})
-        if full:
-            required.update({"tables/delay_sensitivity_comparison.csv", "tables/fold_vs_boundary_stability.csv"})
+        if include_delay_sensitivity and not smoke:
+            required.add("tables/delay_sensitivity_comparison.csv")
+        if include_boundary_check and not smoke:
+            required.add("tables/fold_vs_boundary_stability.csv")
         inventory = {p.relative_to(stage).as_posix(): digest(p) for p in stage.rglob("*")
                      if p.is_file() and p.stat().st_size}
         if not required <= inventory.keys():
             raise ValueError("Incomplete Phase 9 run")
-        receipt = {"kind": kind, "complete": True, "freeze": FREEZE, "files": inventory,
+        cases = pd.read_csv(stage / "tables/case_studies_summary.csv")
+        if (set(cases.model_key) != published or set(summary["models_explained"]) != published
+                or any(f"figures/waterfall_{r.model_key}_{r.case_label}.png" not in inventory
+                       for r in cases.itertuples())):
+            raise ValueError("Incomplete Phase 9 case studies")
+        receipt = {"kind": kind, "complete": full, "freeze": FREEZE, "files": inventory,
                    "versions": frozen["software"] | dependencies, "models": summary["models_explained"],
                    "delay_sensitivity": include_delay_sensitivity and not smoke,
                    "boundary_check": include_boundary_check and not smoke}

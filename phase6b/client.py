@@ -171,6 +171,24 @@ class ApiClient:
                     or any(not isfinite(row.value) or row.start >= row.end for row in rows)
                     or any(point["warning"]["policy"] != policy for point in payload["forecasts"])):
                 raise ValueError("Incomplete forecast or mismatched warning policy")
+            if final:
+                midnight = datetime.combine(day, datetime.min.time(), IST)
+                issue = midnight - timedelta(hours=2)
+                delay = payload["assumed_station_delay_hours"]
+                cutoff = ist_time(payload["observation_cutoff_utc"])
+                latest = payload.get("latest_observation_utc")
+                if (delay not in (3, 6) or payload["feature_schema"] != "frozen-weather-v1"
+                        or ist_time(payload["issue_time_utc"]) != issue
+                        or cutoff != issue - timedelta(hours=delay) or (latest and ist_time(latest) > cutoff)):
+                    raise ValueError("Invalid observation clock")
+                for i, row in enumerate(rows):
+                    daily = product == DAILY
+                    start = midnight + timedelta(hours=-8 if daily else i)
+                    if (row.start != start or row.end != start + timedelta(hours=24 if daily else 1)
+                            or row.threshold != (400 if daily else 250) or not isfinite(row.warning_score)
+                            or row.severe is not (row.warning_score > row.threshold)
+                            or payload["forecasts"][i]["warning"]["comparison"] != ">"):
+                        raise ValueError("Inconsistent final interval or warning")
             return Forecast(
                 rows, ist_time(payload["issue_time_utc"]), payload["model_version"], payload["model_family"],
                 payload["feature_schema"], policy, payload["assumed_station_delay_hours"], payload["unit"],

@@ -34,7 +34,8 @@ def save_model(stage, name, spec, train, delay):
         categories = {c: inputs[c].cat.categories.tolist() for c in inputs.select_dtypes("category")}
     sample = inputs.iloc[np.linspace(0, len(inputs) - 1, min(256, len(inputs)), dtype=int)].copy()
     expected = constrain(spec.product, fitted.predict(sample).astype(float))
-    entry = dict(features=list(spec.features), categories=categories, delay=delay, family=spec.family,
+    dtypes = {} if ridge else {c: str(inputs[c].cat.categories.dtype) for c in categories}
+    entry = dict(category_dtypes=dtypes, features=list(spec.features), categories=categories, delay=delay, family=spec.family,
                  weight=spec.severe_weight, threshold=spec.threshold, sha256=digest(path))
     return entry, sample, expected
 
@@ -51,6 +52,9 @@ def publish(destination, *, synthetic_frames=None):
     specs = load_frozen_models()
     manifest = dict(format=1, version=destination.name, freeze=FREEZE, runtime=runtime(),
                     origin="synthetic_test" if test else "frozen_development", models={})
+    if not test:
+        manifest.update(training_software=frozen["software"], cutoff=frozen["first_issue"],
+                        evidence=frozen["evidence_sha256"])
     destination.parent.mkdir(parents=True, exist_ok=True)
     checks = {}
     with TemporaryDirectory(dir=destination.parent) as scratch, threadpool_limits(limits=2):

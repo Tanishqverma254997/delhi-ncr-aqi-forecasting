@@ -262,6 +262,9 @@ def plot_waterfall(
     clip_note = f" | clipped={clip_p:.1f} (delta={clip_d:+.1f})" if abs(clip_d) > 1e-6 else ""
     alert_txt = "ALERT" if clip_p > spec.threshold else "No alert"
     obs_txt = "Severe" if actual > spec.threshold else "Non-severe"
+    if spec.product != DAILY:
+        obs_txt = "Above 250" if actual > spec.threshold else "At or below 250"
+        alert_txt = "Experimental PM2.5 flag" if clip_p > spec.threshold else "No experimental PM2.5 flag"
     clock = (f"bulletin {meta['target_date_ist']} 16:00" if spec.product == DAILY
              else meta["target_start_ist"][:16])
     title = (

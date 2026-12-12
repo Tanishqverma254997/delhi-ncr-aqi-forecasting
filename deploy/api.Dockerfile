@@ -48,7 +48,7 @@ RUN --mount=type=secret,id=ca --mount=type=bind,target=/src \
         phase9/config.py \
         phase9/integrity.py \
         reports/meteorology/STATION_GRID_POINTS.json \
-        /app/
+        /app/ && chmod -R a+rX /app
 
 ENV PHASE6A_PROFILE=synthetic
 USER 10001:10001

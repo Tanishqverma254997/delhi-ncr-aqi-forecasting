@@ -48,13 +48,15 @@ class Predictor:
     spec: object
     estimator: object
     categories: dict
+    category_dtypes: dict
 
     def predict(self, frame):
         if list(frame.columns) != list(self.spec.features) or frame.empty:
             raise ValueError("Wrong feature order or empty batch")
         inputs = frame.copy(deep=False)
         for name, levels in self.categories.items():
-            inputs[name] = pd.Categorical(frame[name], categories=levels)
+            inputs[name] = pd.Categorical(frame[name], categories=pd.Index(
+                levels, dtype=self.category_dtypes.get(name)))
         numeric = inputs.drop(columns=list(self.categories))
         if any(not pd.api.types.is_numeric_dtype(t) for t in numeric.dtypes) or np.isinf(
                 numeric.to_numpy(dtype=float, na_value=np.nan)).any():
@@ -86,6 +88,10 @@ def load_release(directory: Path, expected_sha: str, *, synthetic_test=False):
         raise ValueError("Incompatible model release")
     if not synthetic_test and any(frozen["software"][k] != v for k, v in runtime().items()):
         raise ValueError("Serving runtime differs from frozen training")
+    if not synthetic_test and (manifest["training_software"] != frozen["software"]
+                               or manifest["cutoff"] != frozen["first_issue"]
+                               or manifest["evidence"] != frozen["evidence_sha256"]):
+        raise ValueError("Invalid training provenance")
     models = {}
     for key, spec in load_frozen_models().items():
         for delay in (3, 6):
@@ -104,8 +110,24 @@ def load_release(directory: Path, expected_sha: str, *, synthetic_test=False):
             categories = entry["categories"]
             if set(categories) != set(spec.features) & CATEGORICAL:
                 raise ValueError("Incorrect categorical schema")
+            dtypes = entry["category_dtypes"]
+            if set(dtypes) != (set() if ridge else set(categories)):
+                raise ValueError("Missing categorical types")
+            for column, levels in categories.items():
+                index = pd.Index(levels, dtype=dtypes.get(column))
+                if index.empty or not index.is_unique or index.hasnans or index.tolist() != levels:
+                    raise ValueError("Invalid category levels")
             if ridge:
                 estimator = json.loads(payload)
+                width = len(estimator["numeric"])
+                for field in ("median", "mean", "scale", "coefficients"):
+                    count = width + (sum(map(len, categories.values())) if field == "coefficients" else 0)
+                    values = np.asarray(estimator[field], dtype=float)
+                    if (values.shape != (count,) or not np.isfinite(values).all()
+                            or (field == "scale" and (values <= 0).any())):
+                        raise ValueError("Invalid Ridge state")
+                if not np.isfinite(float(estimator["intercept"])):
+                    raise ValueError("Invalid Ridge intercept")
                 if (estimator["numeric"] != [c for c in spec.features if c not in categories]
                         or estimator["categorical"] != [c for c in spec.features if c in categories]
                         or estimator["levels"] != [categories[c] for c in estimator["categorical"]]):
@@ -115,7 +137,7 @@ def load_release(directory: Path, expected_sha: str, *, synthetic_test=False):
                 estimator.load_model(bytearray(payload))
                 if estimator.get_booster().feature_names != list(spec.features):
                     raise ValueError("XGBoost schema mismatch")
-            models[key, delay] = Predictor(spec, estimator, categories)
+            models[key, delay] = Predictor(spec, estimator, categories, dtypes)
     if len(manifest["models"]) != len(models):
         raise ValueError("Unexpected model inventory")
     return manifest, models
