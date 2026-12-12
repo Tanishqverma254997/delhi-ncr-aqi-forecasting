@@ -17,7 +17,7 @@ HOUR = timedelta(hours=1)
 Product = Literal["daily_aqi", "hourly_pm25"]
 Family = Literal["ridge", "xgboost", "weighted_xgboost"]
 ForecastFamily = Literal["ridge", "xgboost", "weighted_xgboost", "synthetic_fixture"]
-Policy = Literal["point_threshold", "classifier_threshold"]
+Policy = Literal["point_threshold", "classifier_threshold", "dedicated_regression"]
 FeatureValue = StrictInt | StrictFloat | StrictStr | None
 VERSION_PATTERN = r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
 UNITS = {DAILY: "AQI points", HOURLY: "µg/m³"}
@@ -79,7 +79,7 @@ class ForecastValue(BaseModel):
 class ForecastResponse(BaseModel):
     product: Product
     mode: Literal["historical_replay", "demonstration"]
-    input_source: Literal["phase3a_archive", "caller_supplied_synthetic"]
+    input_source: Literal["phase3a_archive", "caller_supplied_synthetic", "frozen_weather_archive"]
     model_version: str
     model_family: ForecastFamily
     feature_schema: str
@@ -88,6 +88,9 @@ class ForecastResponse(BaseModel):
     issue_time_utc: AwareDatetime
     assumed_station_delay_hours: int
     unit: str
+    observation_cutoff_utc: AwareDatetime | None = None
+    latest_observation_utc: AwareDatetime | None = None
+    warning_limitation: str | None = None
     forecasts: list[ForecastValue]
 
 

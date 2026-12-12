@@ -16,3 +16,7 @@ Branch `experiment/cloud-phase9`, starting revision `a958acb`. Each checkpoint r
 ## 2 · Phase 10A
 
 18 Phase 9 and serialization tests passed. All eight model and delay pairs round-tripped on clearly synthetic, temporary fixtures. Native UBJSON and JSON Ridge state require a separately supplied manifest digest. Real training awaits complete provenance and source releases.
+
+## 3 · FastAPI
+
+19 API, demo and artifact tests passed. Final mode selects 3h or 6h at startup, checks an external digest and projects only input columns for the requested 2025 issue. Historical replay needs the pinned archives. Live mode returns 503. Final contract tests used a temporary synthetic release and mocked reader.
