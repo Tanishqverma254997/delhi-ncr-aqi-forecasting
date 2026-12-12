@@ -20,3 +20,7 @@ Branch `experiment/cloud-phase9`, starting revision `a958acb`. Each checkpoint r
 ## 3 · FastAPI
 
 19 API, demo and artifact tests passed. Final mode selects 3h or 6h at startup, checks an external digest and projects only input columns for the requested 2025 issue. Historical replay needs the pinned archives. Live mode returns 503. Final contract tests used a temporary synthetic release and mocked reader.
+
+## 4 · Dashboard
+
+12 dashboard tests passed. Legacy development replay retains its date guard. The frozen schema uses the 2025 archive and displays observation metadata, the daily precision limitation and aggregate results. SHAP figures require a separately trusted full-run digest.

@@ -11,12 +11,13 @@ import streamlit as st
 from phase6b.charts import AQI_BANDS, aqi_category, hourly_chart, point_comparison, station_map
 from phase6b.client import DAILY, HOURLY, IST, ApiClient, ApiError, replay_window, synthetic_features
 from phase6b.evaluation import comparison
+from phase6b.evidence import historical, importance_png
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 API_URL = os.environ.get("PHASE6B_API_URL", "http://127.0.0.1:8000")
 MODE_NAMES = {"historical_replay": "Historical replay", "demonstration": "Synthetic demo", "live": "Live"}
-POLICY_NAMES = {"point_threshold": "Point threshold", "classifier_threshold": "Severe classifier"}
+POLICY_NAMES = {"dedicated_regression": "Experimental regressor", "point_threshold": "Point threshold", "classifier_threshold": "Severe classifier"}
 PRODUCT_NAMES = {DAILY: "Daily Delhi AQI", HOURLY: "Hourly station PM₂.₅"}
 SOURCE_NAMES = {"phase3a_archive": "Phase 3A archive", "caller_supplied_synthetic": "Synthetic pollution inputs"}
 CPCB = "https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvRklOQUwtUkVQT1JUX0FRSV8ucGRm#page=20"
@@ -54,7 +55,7 @@ def error_text(error):
 
 def mode_notice(mode, fixture_profile):
     descriptions = {
-        "historical_replay": "Forecasts reconstructed from archived 2024 inputs with assumed observation delays.",
+        "historical_replay": "Forecasts reconstructed from archived inputs with assumed observation delays.",
         "demonstration": "The pollution values are synthetic. Forecasts illustrate how the fitted models respond.",
         "live": "Genuine live forecasts need a verified issue-time feed.",
     }
@@ -158,6 +159,12 @@ def provenance(models, results):
                     delay_label = "Assumed station delay" if result.source == "phase3a_archive" else "Artifact station delay"
                     availability = f"{delay_label} {result.delay} h · {availability}"
                 col.caption(availability)
+                if result.cutoff:
+                    col.caption(f"Observation cutoff {result.cutoff:%d %b %H:%M} IST")
+                    if result.latest:
+                        col.caption(f"Latest PM₂.₅ {result.latest:%d %b %H:%M} IST")
+                    else:
+                        col.caption("Latest PM₂.₅ time unavailable")
             window = replay_window(model)
             if window:
                 if artifact.get("family") == "synthetic_fixture":
@@ -174,7 +181,7 @@ def product_forecast(models, product, mode, day, policy, station, demo_level):
     if mode != "live":
         window = replay_window(model)
         if not window or not window[0] <= day <= window[1]:
-            return None, "The selected date is outside this model’s 2024 replay window."
+            return None, "The selected date is outside this model’s replay window."
     if mode == "historical_replay" and not model.get("historical_replay_available"):
         return None, "The corresponding Phase 3A feature archive is unavailable."
     if product == HOURLY and station is None:
@@ -209,9 +216,17 @@ def forecasts_page():
     if mode == "historical_replay" and fixture_profile:
         st.info("Historical replay requires a trusted Phase 6A artifact and its matching local archive. Switch to Synthetic demo to explore this stack.")
         return
+    if inventory.get("profile") == "final":
+        if mode == "demonstration":
+            st.info("Start the synthetic profile to use the demonstration.")
+            return
+        st.warning("Experimental warnings · 2025 daily precision was 41.67% at 3 h and 27.27% at 6 h, "
+                   "below the 50% requirement. Unsuitable for public-health guidance.")
+        st.caption("Hourly flags use PM₂.₅ above 250 µg/m³. The daily warning uses AQI above 400. "
+                   "A separate model generates each warning, so flags may differ from the plotted estimate.")
     windows = [window for item in models.values() if (window := replay_window(item))]
     if not windows and mode != "live":
-        st.error("No artifact reports an authorized 2024 forecast window. Check Phase 6A’s model configuration.")
+        st.error("No artifact reports an available forecast window. Check Phase 6A’s model configuration.")
         return
 
     catalog = station_directory()
@@ -287,7 +302,7 @@ def metrics_table(rows, label, formats):
 
 def evaluation_page():
     st.header("Model comparison")
-    st.caption("Published 2024 walk-forward evaluation on common targets. The figures are development results.")
+    st.caption("Historical scores assume observation delays. Development comparisons use matched 2024 targets.")
     with st.container(border=True, key="surface_evaluation_filters"):
         scope, latency = st.columns(2)
         product = scope.selectbox("Forecast product", list(PRODUCT_NAMES), format_func=PRODUCT_NAMES.__getitem__)
@@ -298,6 +313,30 @@ def evaluation_page():
         st.error(f"Published evaluation tables are missing or incompatible. {error}")
         return
     unit = "AQI points" if product == DAILY else "µg/m³"
+    st.subheader("2025 historical replay")
+    try:
+        point, warning = historical(product, delay)
+        st.write(f"Mean absolute error **{float(point['mae']):.2f} {unit}** on {int(point['labeled']):,} labeled "
+                 f"targets out of {int(point['scheduled']):,} scheduled.")
+        st.write(f"Experimental warnings · precision **{float(warning['precision']):.1%}** · "
+                 f"recall **{float(warning['recall']):.1%}** · onset recall **{float(warning['onset_recall']):.1%}** "
+                 f"· {int(warning['fp']):,} false alarms")
+        if product == DAILY:
+            st.warning("Daily warnings fell below the 50% precision requirement. Only eight severe days "
+                       "across four episodes were observed. Unsuitable for public-health guidance.")
+        else:
+            st.caption("Experimental hourly threshold >250 µg/m³. Nearby station-hours are correlated.")
+    except (OSError, KeyError, ValueError):
+        st.error("Historical metrics unavailable or unverifiable.")
+    with st.expander("2024 development explanations · primary 3 h delay"):
+        role = st.radio("Model role", ["point", "warning"], horizontal=True)
+        try:
+            image = importance_png(os.environ["AQI_EXPLANATIONS"], os.environ["AQI_EXPLANATIONS_SHA256"],
+                                   product.split("_")[0] + "_" + role)
+            st.image(image, caption="Mean absolute model contributions across held-out development samples")
+        except (OSError, ValueError, KeyError, TypeError):
+            st.info("Verified SHAP results are unavailable.")
+    st.subheader("2024 development comparison")
     st.caption(f"{common:,} paired validation targets · {severe:,} observed severe targets · 2024 only")
     left, right = st.columns((1, 1.25), gap="medium")
     with left, st.container(border=True, key="surface_point_metrics"):

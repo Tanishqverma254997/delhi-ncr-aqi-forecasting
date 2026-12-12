@@ -20,7 +20,7 @@ ERROR_GUIDANCE = {
     "replay_not_found": "The archive has no rows for this selection. Choose another station or date.",
     "station_not_found": "This station is outside the loaded model’s inventory. Choose another station.",
     "insufficient_features": "The available inputs are too sparse. Try another date or station.",
-    "outside_replay_period": "Choose a date in the loaded model’s displayed 2024 replay window.",
+    "outside_replay_period": "Choose a date in the loaded model’s displayed replay window.",
     "policy_unavailable": "This artifact has no classifier. Try the point-threshold warning policy.",
     "replay_unavailable": "The backend could not load the matching Phase 3A feature archive.",
     "model_unavailable": "The backend has no usable artifact for this product. Check the Phase 6A configuration.",
@@ -58,6 +58,8 @@ class Forecast:
     delay: int
     unit: str
     source: str
+    latest: datetime | None = None
+    cutoff: datetime | None = None
 
 
 def ist_time(value):
@@ -68,12 +70,14 @@ def ist_time(value):
 
 
 def replay_window(model):
-    """Intersect the advertised artifact window with the authorized 2024 targets."""
+    """Intersect the advertised artifact window with the authorized targets for the schema."""
     if model.get("status") != "loaded":
         return None
+    final = model.get("artifact", {}).get("feature_schema") == "frozen-weather-v1"
+    year = 2025 if final else 2024
     try:
-        first = max(date.fromisoformat(model["target_start_inclusive"]), DEVELOPMENT_START)
-        last = min(date.fromisoformat(model["target_end_exclusive"]) - timedelta(days=1), DEVELOPMENT_END)
+        first = max(date.fromisoformat(model["target_start_inclusive"]), date(year, 1, 1))
+        last = min(date.fromisoformat(model["target_end_exclusive"]) - timedelta(days=1), date(year, 12, 31))
     except (KeyError, TypeError, ValueError, OverflowError):
         return None
     return (first, last) if first <= last else None
@@ -134,7 +138,10 @@ class ApiClient:
         return payload
 
     def forecast(self, product, mode, day, policy, station=None, features=None):
-        if mode != "live" and not DEVELOPMENT_START <= day <= DEVELOPMENT_END:
+        final = policy == "dedicated_regression"
+        if final and (mode != "historical_replay" or day.year != 2025):
+            raise ApiError("Final replay requires 2025 archived inputs.")
+        if not final and mode != "live" and not DEVELOPMENT_START <= day <= DEVELOPMENT_END:
             raise ApiError("Forecast replay and demonstrations are restricted to 2024 development dates.")
         body = {"mode": mode, "target_date": day.isoformat(), "warning_policy": policy}
         if station is not None:
@@ -151,6 +158,8 @@ class ApiClient:
                     or (mode in expected_source and source != expected_source[mode])
                     or (mode == "historical_replay" and source in expected_source.values())):
                 raise ValueError("Forecast identity does not match request")
+            if final and source != "frozen_weather_archive":
+                raise ValueError("Wrong archive")
             rows = tuple(ForecastRow(
                 start=ist_time(row["start_ist"]), end=ist_time(row["end_ist"]), lead=row["lead_hours"],
                 value=float(row["value"]), severe=row["warning"]["severe"],
@@ -165,7 +174,8 @@ class ApiClient:
             return Forecast(
                 rows, ist_time(payload["issue_time_utc"]), payload["model_version"], payload["model_family"],
                 payload["feature_schema"], policy, payload["assumed_station_delay_hours"], payload["unit"],
-                source,
+                source, ist_time(payload["latest_observation_utc"]) if payload.get("latest_observation_utc") else None,
+                ist_time(payload["observation_cutoff_utc"]) if payload.get("observation_cutoff_utc") else None,
             )
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
             raise ApiError("The API returned an incomplete or mismatched forecast. Refresh and try again.") from exc

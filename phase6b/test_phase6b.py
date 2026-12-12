@@ -154,3 +154,29 @@ class StreamlitTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FrozenEvidenceTests(unittest.TestCase):
+    def test_real_aggregates(self):
+        from .evidence import historical
+        point, warning = historical(DAILY, 3)
+        self.assertEqual(int(point["labeled"]), 364)
+        self.assertLess(float(warning["precision"]), 0.5)
+        self.assertEqual(int(historical(HOURLY, 6)[0]["labeled"]), 302864)
+
+    def test_separate_replay_clock(self):
+        model = dict(status="loaded", artifact={"feature_schema": "frozen-weather-v1"},
+                     target_start_inclusive="2025-01-01", target_end_exclusive="2026-01-01")
+        self.assertEqual(replay_window(model), (date(2025, 1, 1), date(2025, 12, 31)))
+        with self.assertRaises(ApiError):
+            ApiClient("http://localhost").forecast(DAILY, "historical_replay", DAY, "dedicated_regression")
+
+    def test_smoke_explanation_hidden(self):
+        import hashlib
+        from tempfile import TemporaryDirectory
+        from .evidence import importance_png
+        with TemporaryDirectory() as tmp:
+            payload = b'{"kind":"smoke"}'
+            (Path(tmp) / "manifest.json").write_bytes(payload)
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                importance_png(tmp, hashlib.sha256(payload).hexdigest(), "daily_point")
