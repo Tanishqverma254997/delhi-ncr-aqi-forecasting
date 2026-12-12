@@ -24,3 +24,7 @@ Branch `experiment/cloud-phase9`, starting revision `a958acb`. Each checkpoint r
 ## 4 · Dashboard
 
 12 dashboard tests passed. Legacy development replay retains its date guard. The frozen schema uses the 2025 archive and displays observation metadata, the daily precision limitation and aggregate results. SHAP figures require a separately trusted full-run digest.
+
+## 5 · Operational preparation
+
+Four mocked tests passed for concurrency, retry, validation and recovery. The command stages normalized files and the library accepts a pure forecast callback. Real provider adapters, receipt contracts and live scoring remain disabled pending verification.
