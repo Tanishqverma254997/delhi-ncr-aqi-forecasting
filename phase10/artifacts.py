@@ -1,23 +1,33 @@
 """Portable, non-executable model bundles. Trust the externally pinned manifest digest."""
 from dataclasses import dataclass
 import hashlib
+from importlib.metadata import version
 import json
 from pathlib import Path
+from platform import python_version
+import re
 
 import numpy as np
 import pandas as pd
-from xgboost import XGBRegressor
+import pyarrow as pa
+from xgboost import XGBRegressor, __version__ as xgboost_version
 
 from phase5.models import CATEGORICAL, constrain
-from phase6a.artifacts import runtime_versions
 from phase9.config import load_frozen_models
 from phase9.integrity import FREEZE, verify
 
 
+def validate_version(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", value):
+        raise ValueError("Invalid version")
+
+
 def runtime():
-    versions = runtime_versions()
-    return {name: versions[name] for name in
-            ("python", "numpy", "pandas", "scipy", "scikit-learn", "xgboost", "pyarrow")}
+    # The development environment does not need the Phase 6A web dependencies.
+    # Both xgboost and xgboost-cpu expose the same Python module.
+    packages = ("numpy", "pandas", "scipy", "scikit-learn", "pyarrow")
+    return {"python": python_version(), "xgboost": xgboost_version,
+            **{name: version(name) for name in packages}}
 
 
 def write_json(path, obj):
@@ -82,6 +92,7 @@ def read_pinned(path, expected):
 def load_release(directory: Path, expected_sha: str, *, synthetic_test=False):
     frozen = verify()
     manifest = json.loads(read_pinned(directory / "manifest.json", expected_sha))
+    validate_version(manifest.get("version"))
     if (manifest["format"] != 1 or manifest["freeze"] != FREEZE
             or manifest["origin"] != ("synthetic_test" if synthetic_test else "frozen_development")
             or manifest["runtime"] != runtime()):
@@ -92,8 +103,12 @@ def load_release(directory: Path, expected_sha: str, *, synthetic_test=False):
                                or manifest["cutoff"] != frozen["first_issue"]
                                or manifest["evidence"] != frozen["evidence_sha256"]):
         raise ValueError("Invalid training provenance")
+    specs = load_frozen_models()
+    inventory = {f"{key}_{delay}h" for key in specs for delay in (3, 6)}
+    if set(manifest.get("models", {})) != inventory:
+        raise ValueError("Unexpected model inventory")
     models = {}
-    for key, spec in load_frozen_models().items():
+    for key, spec in specs.items():
         for delay in (3, 6):
             name = f"{key}_{delay}h"
             entry = manifest["models"][name]
@@ -135,9 +150,17 @@ def load_release(directory: Path, expected_sha: str, *, synthetic_test=False):
             else:
                 estimator = XGBRegressor(n_jobs=2)
                 estimator.load_model(bytearray(payload))
-                if estimator.get_booster().feature_names != list(spec.features):
+                booster = estimator.get_booster()
+                if (booster.feature_names != list(spec.features)
+                        or booster.num_boosted_rounds() != spec.params["n_estimators"]):
                     raise ValueError("XGBoost schema mismatch")
+                # A self-consistent manifest can still describe the wrong fitted vocabulary.
+                embedded = booster.get_categories(export_to_arrow=True).to_arrow()
+                actual = {c: values for c, values in embedded if values is not None}
+                if set(actual) != set(categories) or any(
+                    not actual[c].equals(pa.array(pd.Index(levels, dtype=dtypes[c])))
+                    for c, levels in categories.items()
+                ):
+                    raise ValueError("XGBoost category mapping mismatch")
             models[key, delay] = Predictor(spec, estimator, categories, dtypes)
-    if len(manifest["models"]) != len(models):
-        raise ValueError("Unexpected model inventory")
     return manifest, models

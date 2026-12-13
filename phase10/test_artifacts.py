@@ -1,4 +1,5 @@
 """Synthetic fixtures exercise the full frozen schemas without reading archives."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,7 +11,7 @@ import pandas as pd
 from phase4.design import DAILY, HOURLY, TARGET
 from phase9.config import load_frozen_models
 from phase9.integrity import digest
-from .artifacts import load_release, write_json
+from .artifacts import Predictor, load_release, write_json
 from .train import publish
 
 
@@ -75,6 +76,53 @@ class Artifacts(unittest.TestCase):
             self.assertFalse(dest.exists())
             with self.assertRaisesRegex(ValueError, "Synthetic"):
                 publish(Path(tmp) / "real", synthetic_frames=fixtures())
+
+    def test_incompatible_metadata_even_with_new_checksums(self):
+        with TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "synthetic-test-incompatible"
+            publish(dest, synthetic_frames=fixtures())
+            receipt = dest / "manifest.json"
+            original = receipt.read_bytes()
+            for case, error in [("missing", "inventory"), ("version", "version"),
+                                ("levels", "category mapping"), ("dtype", "category mapping"),
+                                ("scale", "Ridge state")]:
+                with self.subTest(case=case):
+                    manifest = json.loads(original)
+                    entry = manifest["models"]["daily_point_3h"]
+                    if case == "missing":
+                        del manifest["models"]["hourly_warning_6h"]
+                    elif case == "version":
+                        del manifest["version"]
+                    elif case == "levels":
+                        entry["categories"]["bulletin_season"][0] = "unexpected"
+                    elif case == "dtype":
+                        entry["category_dtypes"]["bulletin_day_of_week"] = "int64"
+                    else:
+                        path = dest / "daily_warning_3h.json"
+                        state = json.loads(path.read_bytes())
+                        state["scale"][0] = 0
+                        write_json(path, state)
+                        manifest["models"]["daily_warning_3h"]["sha256"] = digest(path)
+                    write_json(receipt, manifest)
+                    with self.assertRaisesRegex(ValueError, error):
+                        load_release(dest, digest(receipt), synthetic_test=True)
+
+    def test_roundtrip_rejects_one_changed_prediction_outside_old_sample(self):
+        frames = fixtures()
+        frames[DAILY] = pd.concat([frames[DAILY]] * 4, ignore_index=True)
+        predict = Predictor.predict
+
+        def changed(predictor, frame):
+            result = predict(predictor, frame)
+            if predictor.spec.model_key == "daily_point":
+                result[frame.index == 2] += 1
+            return result
+
+        with TemporaryDirectory() as tmp, patch.object(Predictor, "predict", changed):
+            dest = Path(tmp) / "synthetic-test-drift"
+            with self.assertRaises(AssertionError):
+                publish(dest, synthetic_frames=frames)
+            self.assertFalse(dest.exists())
 
     def test_missing_provenance(self):
         with TemporaryDirectory() as tmp, patch("phase10.train.preflight", side_effect=FileNotFoundError):
