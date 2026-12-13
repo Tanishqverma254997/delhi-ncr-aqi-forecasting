@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -15,7 +16,7 @@ from . import run
 from .config import load_frozen_models
 from .explainers import _build_meta_rows, _numeric_and_display_arrays, select_quarter_sample_positions
 from .integrity import verify
-from .validation import require_aligned, check_parity, validated_training
+from .validation import check_explained_predictions, require_aligned, check_parity, validated_training
 
 
 class RecoveryTests(unittest.TestCase):
@@ -61,6 +62,22 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "parity"):
             check_parity(spec, 3, pd.DataFrame({"actual": [2], "clipped_prediction": [3]}))
 
+    def test_explanation_matches_original_forecast_by_position(self):
+        predictions = pd.DataFrame(dict(
+            frame_pos=[17, 4], issue_utc=["a", "b"], station_id=["Delhi"] * 2,
+            target_start_ist=["c", "d"], horizon=[18, 18], quarter=[1, 1], actual=[400, 480],
+            raw_prediction=[390, 520], clipped_prediction=[390, 500],
+        ))
+        bundle = SimpleNamespace(meta=predictions.iloc[[1]], actual=np.array([480]),
+                                 raw_predictions=np.array([520]), clipped_predictions=np.array([500]))
+        check_explained_predictions(bundle, predictions)
+        for column, changed in (("raw_prediction", 521), ("clipped_prediction", 499),
+                                ("station_id", "other"), ("actual", 481), ("frame_pos", 5)):
+            bad = predictions.copy()
+            bad.loc[1, column] = changed
+            with self.subTest(column=column), self.assertRaisesRegex(ValueError, "full-fold"):
+                check_explained_predictions(bundle, bad)
+
     def test_source_and_population(self):
         frame, _ = _synthetic_daily_weather_frame()
         frozen = verify()
@@ -88,10 +105,12 @@ class RecoveryTests(unittest.TestCase):
 
         with (TemporaryDirectory() as tmp, patch.object(run, "preflight", return_value=frozen),
               patch.object(run, "validated_training"), patch.object(run, "load_frozen_models", return_value=specs),
-              patch.object(run, "prepare_context", side_effect=context), patch.object(run, "check_parity") as parity):
+              patch.object(run, "prepare_context", side_effect=context),
+              patch.object(run, "check_parity", return_value={"delay_hours": 3}) as parity):
             dest = Path(tmp) / "synthetic-smoke"
             run.run_phase9(output_dir=dest, smoke=True)
             self.assertEqual(parity.call_count, 4)
+            self.assertEqual(len(pd.read_csv(dest / "tables/prediction_parity.csv")), 4)
             receipt = json.loads((dest / "manifest.json").read_bytes())
             self.assertEqual(receipt["kind"], "smoke")
             self.assertFalse(receipt["complete"])

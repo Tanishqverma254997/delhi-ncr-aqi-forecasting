@@ -7,7 +7,7 @@ import time
 from tempfile import TemporaryDirectory
 from importlib.metadata import version
 from .integrity import FREEZE, digest
-from .validation import check_parity, preflight, require_aligned, validated_training
+from .validation import check_explained_predictions, check_parity, preflight, require_aligned, validated_training
 
 import numpy as np
 import pandas as pd
@@ -110,6 +110,7 @@ def _generate(
     importance_tables = {}
     group_tables = []
     audit_rows = []
+    parity_rows = []
     stability_rows = []
 
     with threadpool_limits(limits=n_jobs):
@@ -121,14 +122,18 @@ def _generate(
                 raise ValueError("Primary source mismatch")
             contexts[product] = ctx
 
+            prefix = "daily" if product == DAILY else "hourly"
             for slot in ("point", "warning"):
-                model_key = f"{DAILY.split('_')[0] if product == DAILY else HOURLY.split('_')[0]}_{slot}"
+                model_key = f"{prefix}_{slot}"
                 spec = specs[model_key]
                 print(f"[phase9] Explaining {model_key} (n_limit={limits[product]})...", flush=True)
                 bundle, fitted_by_q, full_df = explain_model_development_folds(
                     spec, ctx, limits[product], seed=seed, n_jobs=n_jobs
                 )
-                check_parity(spec, 3, full_df)
+                parity_rows.append(check_parity(spec, 3, full_df))
+                check_explained_predictions(bundle, full_df)
+                if slot == "warning":
+                    require_aligned(bundles[f"{prefix}_point"].meta, bundle.meta)
                 bundles[model_key] = bundle
                 fitted_models[model_key] = fitted_by_q
                 full_preds[model_key] = full_df
@@ -181,7 +186,7 @@ def _generate(
 
         # Additivity & clipping audit table
         audit_df = pd.DataFrame(audit_rows)
-        audit_df.to_csv(tables_dir / "additivity_and_clipping_audit.csv", index=False, float_format="%.8f")
+        audit_df.to_csv(tables_dir / "additivity_and_clipping_audit.csv", index=False, float_format="%.12g")
 
         # Daily Ridge vs XGBoost upper-tail diagnostic plot
         plot_daily_ridge_vs_xgb_tail(
@@ -207,6 +212,7 @@ def _generate(
                 case_bundle, case_summary = explain_selected_cases(
                     spec, contexts[product], fitted_models[model_key], cases
                 )
+                check_explained_predictions(case_bundle, full_preds[model_key])
                 case_summary_frames.append(case_summary)
                 case_contrib_frames.append(_case_contributions_df(case_bundle, spec))
                 for idx in range(len(case_bundle.actual)):
@@ -245,7 +251,8 @@ def _generate(
                     b6, fitted6, full6 = explain_model_development_folds(
                         spec, ctx6, limits[product], seed=seed, n_jobs=n_jobs
                     )
-                    check_parity(spec, 6, full6)
+                    parity_rows.append(check_parity(spec, 6, full6))
+                    check_explained_predictions(b6, full6)
                     require_aligned(bundles[model_key].meta, b6.meta)
                     imp3 = importance_tables[model_key].set_index("feature")["mean_abs_shap"]
                     imp6 = compute_global_importance(b6).set_index("feature")["mean_abs_shap"]
@@ -258,6 +265,8 @@ def _generate(
                         "model_key": model_key,
                         "product": product,
                         "spearman_3h_vs_6h_importance": float(spearmanr(aligned["d3"], aligned["d6"]).statistic),
+                        "matched_rows": len(b6.actual),
+                        "max_abs_additivity_error_6h": b6.max_additivity_error,
                         "pm25_at_cutoff_3h_shap": float(imp3.get("pm25_at_cutoff", np.nan)),
                         "pm25_at_cutoff_6h_shap": float(imp6.get("pm25_at_cutoff", np.nan)),
                         "pm25_mean_24h_3h_shap": float(imp3.get("pm25_mean_24h", np.nan)),
@@ -271,8 +280,9 @@ def _generate(
                     del b6, fitted6, full6
                 del ctx6
             pd.DataFrame(delay_rows).to_csv(
-                tables_dir / "delay_sensitivity_comparison.csv", index=False, float_format="%.6f"
+                tables_dir / "delay_sensitivity_comparison.csv", index=False, float_format="%.10g"
             )
+        pd.DataFrame(parity_rows).to_csv(tables_dir / "prediction_parity.csv", index=False)
 
     elapsed = time.perf_counter() - t_start
     summary = {
@@ -323,7 +333,7 @@ def run_phase9(*, output_dir=None, smoke=False, include_delay_sensitivity=True,
         summary = _generate(output_dir=stage, smoke=smoke,
                             include_delay_sensitivity=include_delay_sensitivity,
                             include_boundary_check=include_boundary_check, n_jobs=n_jobs, seed=seed)
-        required = {"tables/run_summary.json", "tables/additivity_and_clipping_audit.csv",
+        required = {"tables/run_summary.json", "tables/additivity_and_clipping_audit.csv", "tables/prediction_parity.csv",
                     "tables/case_studies_summary.csv", "tables/case_study_contributions.csv",
                     "figures/group_comparison.png", "tables/group_comparison_summary.csv"}
         required.update({"figures/daily_ridge_vs_xgb_tail.png", "figures/ridge_coefficients_daily_warning.png",

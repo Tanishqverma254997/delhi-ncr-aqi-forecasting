@@ -61,11 +61,14 @@ def check_parity(spec, delay, predictions):
     alert = pred[mask] > spec.threshold
     counts = dict(scheduled=len(pred), scored=len(error), tp=sum(alert & positive),
                   fp=sum(alert & ~positive), tn=sum(~alert & ~positive), fn=sum(~alert & positive))
-    if any(expected[k] != v for k, v in counts.items()) or not np.allclose(
-        [np.mean(abs(error)), np.sqrt(np.mean(error**2))],
-        [expected.mae, expected.rmse], rtol=0, atol=1e-6
+    scores = dict(mae=np.mean(abs(error)), rmse=np.sqrt(np.mean(error**2)))
+    if any(expected[k] != v for k, v in counts.items()) or any(
+        not np.isclose(v, expected[k], rtol=0, atol=1e-6) for k, v in scores.items()
     ):
-        raise ValueError(f"Phase 7 prediction parity failed: {candidate}, delay {delay}")
+        raise ValueError(f"Phase 7 prediction parity failed: {candidate}, delay {delay}, "
+                         f"observed {counts} {scores}, expected {expected[[*counts, *scores]].to_dict()}")
+    return dict(model_key=spec.model_key, delay_hours=delay, candidate_id=candidate,
+                **counts, **scores, phase7_mae=expected.mae, phase7_rmse=expected.rmse)
 
 
 def require_aligned(left, right):
@@ -74,3 +77,19 @@ def require_aligned(left, right):
     if (left.duplicated(keys).any() or left[keys].isna().any().any()
             or not left[columns].reset_index(drop=True).equals(right[columns].reset_index(drop=True))):
         raise ValueError("Forecast identity, order or outcome mismatch")
+
+
+def check_explained_predictions(bundle, predictions):
+    """Match explanations to the original full-fold forecasts, including individual cases."""
+    positions = pd.Index(predictions.frame_pos)
+    # A single observation can illustrate more than one type of case.
+    indices = positions.get_indexer(bundle.meta.frame_pos)
+    if (indices < 0).any():
+        raise ValueError("Missing full-fold forecast")
+    selected = predictions.iloc[indices].reset_index(drop=True)
+    keys = ["issue_utc", "station_id", "target_start_ist", "horizon", "quarter", "actual"]
+    if (not bundle.meta[keys].reset_index(drop=True).equals(selected[keys])
+            or not np.array_equal(bundle.actual, selected.actual)
+            or not np.allclose(bundle.raw_predictions, selected.raw_prediction, rtol=0, atol=1e-8)
+            or not np.allclose(bundle.clipped_predictions, selected.clipped_prediction, rtol=0, atol=1e-8)):
+        raise ValueError("Explained predictions differ from full-fold forecasts")

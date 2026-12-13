@@ -254,6 +254,8 @@ class SamplingAndHoldoutSafeguardTests(unittest.TestCase):
             tmp_dir = Path(tmp)
             plot_feature_importance_bar(pt_imp, pt_spec, tmp_dir / "imp.png")
             plot_beeswarm(pt_bundle, pt_spec, tmp_dir / "bee.png")
+            plot_beeswarm(pt_bundle, pt_spec, tmp_dir / "repeat.png")
+            self.assertEqual((tmp_dir / "bee.png").read_bytes(), (tmp_dir / "repeat.png").read_bytes())
             plot_dependence_grid(pt_bundle, pt_imp, pt_spec, tmp_dir / "dep.png")
             plot_group_comparison(grp_all, tmp_dir / "grp.png")
             plot_ridge_coefficients(wn_bundle.ridge_encoded, wn_spec, tmp_dir / "coef.png")

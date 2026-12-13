@@ -13,7 +13,7 @@ from phase4.design import DAILY
 from phase5.models import CATEGORICAL
 from .validation import require_aligned
 
-from .config import GROUP_LABELS, GROUP_ORDER, PRODUCT_UNITS, FrozenModelSpec, classify_feature
+from .config import GROUP_LABELS, GROUP_ORDER, PRODUCT_UNITS, SEED, FrozenModelSpec, classify_feature
 from .explainers import AttributionBundle, make_shap_explanation
 
 GROUP_COLORS = {
@@ -100,7 +100,15 @@ def plot_beeswarm(
     _configure_style()
     exp = make_shap_explanation(bundle)
     plt.figure(figsize=(10.0, 6.8))
-    shap.plots.beeswarm(exp, max_display=max_display, show=False, plot_size=None)
+    # SHAP 0.54.1 uses NumPy's global RNG for point placement. Avoid leaking
+    # this seed to callers or coloring a sum of features by one feature's value.
+    state = np.random.get_state()
+    try:
+        np.random.seed(SEED)
+        shap.plots.beeswarm(exp, max_display=max_display, show=False, plot_size=None,
+                            group_remaining_features=False)
+    finally:
+        np.random.set_state(state)
     ax = plt.gca()
     unit = PRODUCT_UNITS[spec.product]
     ax.set_xlabel(f"SHAP attribution ({unit})")
@@ -273,7 +281,11 @@ def plot_waterfall(
     )
     fig = plt.gcf()
     fig.set_size_inches(12, 4 + 0.56 * max_display)
-    fig.subplots_adjust(top=0.79, left=0.36, right=0.91)
+    fig.subplots_adjust(top=0.87, left=0.36, right=0.91)
+    # SHAP places some negative contributions outside their arrows.
+    fig.axes[0].tick_params(axis="y", pad=60)
+    for axis in fig.axes:
+        axis.grid(False)
     fig.suptitle(title, fontsize=10, y=0.98)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out_path, dpi=160, bbox_inches="tight")
@@ -404,7 +416,8 @@ def plot_daily_ridge_vs_xgb_tail(
     ax1.set_ylabel("Predicted Daily National AQI")
     ax1.set_title("Upper-Tail Behavior (Observed AQI >= 200, 2024)")
     ax1.set_xlim(190, 515)
-    ax1.set_ylim(150, max(525.0, float(np.max(ridge_raw[mask])) + 15.0) if mask.any() else 525.0)
+    shown = np.concatenate((xgb_clip[mask], ridge_raw[mask]))
+    ax1.set_ylim(shown.min(initial=165) - 15, shown.max(initial=510) + 15)
     ax1.legend(loc="upper left", fontsize=8)
 
     # Right: Mean signed bias by observed AQI regime
@@ -426,6 +439,7 @@ def plot_daily_ridge_vs_xgb_tail(
     ax2.set_xticklabels(labels_b, fontsize=9)
     ax2.set_ylabel("Mean Bias (Predicted - Actual, AQI)")
     ax2.set_title("Mean signed error by observed AQI")
+    ax2.margins(y=0.15)
     ax2.legend(loc="lower left", fontsize=8.5)
     for i, (xb, rb) in enumerate(zip(xgb_bias, ridge_bias)):
         ax2.text(i - width / 2, xb + (-3.0 if xb < 0 else 1.5), f"{xb:+.1f}", ha="center", va="top" if xb < 0 else "bottom", fontsize=8)
