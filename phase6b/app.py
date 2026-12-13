@@ -51,16 +51,22 @@ def error_text(error):
     return str(error)
 
 
-def mode_notice(mode, fixture_profile):
+def mode_notice(mode, fixture_profile, final_delay=None):
     descriptions = {
         "historical_replay": "Forecasts reconstructed from archived inputs with assumed observation delays.",
         "demonstration": "The pollution values are synthetic. Forecasts illustrate how the fitted models respond.",
         "live": "Genuine live forecasts need a verified issue-time feed.",
     }
     if fixture_profile:
+        descriptions["historical_replay"] = "No archive is connected to the synthetic demo."
         descriptions["demonstration"] = (
             "Handwritten fixture outputs for the dashboard walkthrough. All pollution values are synthetic."
         )
+    if final_delay:
+        descriptions["historical_replay"] = (
+            f"2025 archive · {final_delay} h observation delay · Reconstructed from recorded inputs and archived weather forecasts."
+        )
+        descriptions["demonstration"] = "Synthetic inputs are disabled for the final models."
     st.html(
         f'<div class="mode-notice" role="status"><strong>{MODE_NAMES[mode]}</strong>{descriptions[mode]}</div>'
     )
@@ -93,6 +99,8 @@ def daily_card(result, error):
     display_warning("Severe warning" if row.severe else "No severe warning", row.severe)
     if result.policy == "classifier_threshold":
         st.caption(f"Classifier score {row.warning_score:.2f} · cutoff {row.threshold:.2f}")
+    elif result.policy == "dedicated_regression":
+        st.caption(f"Warning model {row.warning_score:.1f} AQI · flags above {row.threshold:g}")
     st.caption(
         f"{date_text(row.start)} {row.start:%H:%M} to {date_text(row.end)} {row.end:%H:%M} IST"
     )
@@ -113,6 +121,12 @@ def hourly_card(result, error, station):
     display_warning(f"{severe} of 24 hours carry a severe warning" if severe else "No severe hours flagged", severe)
     if result.policy == "classifier_threshold":
         st.caption(f"Warning markers use the classifier cutoff of {rows[0].threshold:.2f}.")
+    elif result.policy == "dedicated_regression":
+        history = {"pm25_at_cutoff", "pm25_mean_24h", "pm25_mean_168h"}
+        if any(history.issubset(row.missing) for row in rows):
+            st.warning("The archive lacks recent PM₂.₅ readings. These estimates rely on other inputs.")
+        if severe:
+            st.caption("Red diamonds mark hours when the separate warning model exceeds 250 µg/m³.")
 
 
 def station_card(stations, selected):
@@ -210,15 +224,18 @@ def forecasts_page():
     fixture_profile = inventory.get("profile") == "synthetic"
     mode = st.radio("Forecast mode", list(MODE_NAMES), format_func=MODE_NAMES.__getitem__, horizontal=True,
                     index=1 if fixture_profile else 0, label_visibility="collapsed", key="forecast-mode")
-    mode_notice(mode, fixture_profile)
+    final = inventory.get("profile") == "final"
+    delay = next((m["artifact"]["station_delay_hours"] for m in models.values()
+                  if m.get("status") == "loaded"), None) if final else None
+    mode_notice(mode, fixture_profile, delay)
     if mode == "live" and inventory.get("live_available") is not True:
         st.warning("Live forecasting is unavailable. The API has no verified live feature feed.")
         provenance(models, {product: (None, None) for product in PRODUCT_NAMES})
         return
     if mode == "historical_replay" and fixture_profile:
-        st.info("Historical replay requires a trusted Phase 6A artifact and its matching local archive. Switch to Synthetic demo to explore this stack.")
+        st.info("Historical replay requires a trusted model release and matching archive. Switch to Synthetic demo to explore this stack.")
         return
-    if inventory.get("profile") == "final":
+    if final:
         if mode == "demonstration":
             st.info("Start the synthetic profile to use the demonstration.")
             return
@@ -330,12 +347,16 @@ def evaluation_page():
             st.caption("Experimental hourly threshold >250 µg/m³. Nearby station-hours are correlated.")
     except (OSError, KeyError, ValueError):
         st.error("Historical metrics unavailable or unverifiable.")
-    with st.expander("2024 development explanations · primary 3 h delay"):
-        role = st.radio("Model role", ["point", "warning"], horizontal=True)
+    with st.expander("2024 SHAP explanations · primary 3 h delay"):
+        left, right = st.columns(2)
+        role = left.radio("Model role", ["point", "warning"], horizontal=True)
+        figures = {"importance_bar": "Feature importance", "beeswarm": "Beeswarm",
+                   "waterfall": "Severe case waterfall"}
+        kind = right.radio("SHAP figure", list(figures), format_func=figures.__getitem__, horizontal=True)
         try:
             image = importance_png(os.environ["AQI_EXPLANATIONS"], os.environ["AQI_EXPLANATIONS_SHA256"],
-                                   product.split("_")[0] + "_" + role)
-            st.image(image, caption="Mean absolute model contributions across held-out development samples")
+                                   product.split("_")[0] + "_" + role, kind)
+            st.image(image, width=900, caption=f"{figures[kind]} · 2024 development forecasts at 3 h delay")
         except (OSError, ValueError, KeyError, TypeError):
             st.info("Verified SHAP results are unavailable.")
     st.subheader("2024 development comparison")

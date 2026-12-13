@@ -140,7 +140,7 @@ def create_app(artifact_paths: dict[Product, Path] | None = None, *, profile: st
                 result[product] = {"status": "unavailable"}
                 continue
             if app.state.final is not None:
-                result[product] = bundle.describe(product, product in app.state.replays)
+                result[product] = bundle.describe(product, app.state.replays.get(product))
                 continue
             start, stop = bundle.manifest.replay_dates
             result[product] = {

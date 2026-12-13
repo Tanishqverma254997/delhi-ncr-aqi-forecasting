@@ -31,6 +31,12 @@ class FinalReplay:
         spec = frozen["products"][product]
         checked(self.path, spec["sources"][str(delay)][f"phase3a_{product}_parquet_sha256"])
         self.features = meta["products"][product]["feature_columns"]
+        self.station_ids = []
+        if product == HOURLY:
+            coverage = meta["products"][product]["coverage_by_station_year"]
+            self.station_ids = sorted(key.split("/")[0] for key in coverage if key.endswith("/2025"))
+            if not self.station_ids:
+                raise ValueError("Missing replay station inventory")
         weather = frozen["holdout_weather"]
         if FORBIDDEN_PREDICTORS.intersection(self.features) or len(set(self.features)) != len(self.features):
             raise ValueError("Invalid archive feature projection")
@@ -91,15 +97,15 @@ class FinalModels:
         prefix = "daily" if product == DAILY else "hourly"
         return (self.models[prefix + "_point", self.delay], self.models[prefix + "_warning", self.delay])
 
-    def describe(self, product, available):
+    def describe(self, product, replay):
         point, warning = self.pair(product)
         return dict(status="loaded", target_start_inclusive="2025-01-01", target_end_exclusive="2026-01-01",
-                    historical_replay_available=available, default_warning_policy="dedicated_regression",
+                    historical_replay_available=replay is not None, default_warning_policy="dedicated_regression",
                     warning_policies={"dedicated_regression": {"comparison": ">", "threshold": warning.spec.threshold}},
                     limitation=LIMITATIONS[product], artifact=dict(
                         version=self.manifest["version"], feature_schema="frozen-weather-v1",
                         family=point.spec.family, station_delay_hours=self.delay,
-                        station_ids=point.categories.get("station_id", []), freeze=self.manifest["freeze"],
+                        station_ids=replay.station_ids if replay else [], freeze=self.manifest["freeze"],
                         manifest_sha256=self.checksum, warning_family=warning.spec.family,
                         training=self.manifest["models"][f"{point.spec.model_key}_{self.delay}h"]["training"]))
 
@@ -114,16 +120,16 @@ class FinalModels:
             raise ForecastError(503, "replay_unavailable", "Verified weather and observations are required")
         point, warning = self.pair(product)
         station = getattr(body, "station_id", None)
-        if product == HOURLY and station not in point.categories["station_id"]:
-            raise ForecastError(404, "station_not_found", "Station outside the trained inventory")
+        if product == HOURLY and station not in replay.station_ids:
+            raise ForecastError(404, "station_not_found", "Station outside the 2025 archive")
         schedule = schedule_for(product, body.target_date)
         try:
             frame = replay.read(schedule, station)
         except (OSError, ValueError, KeyError) as exc:
             raise ForecastError(503, "replay_unavailable", "Archive unavailable or failed verification") from exc
         x = frame[list(point.spec.features)]
-        if x[["pm25_at_cutoff", "pm25_mean_24h", "pm25_mean_168h"]].isna().all(axis=1).any():
-            raise ForecastError(422, "insufficient_features", "Missing station pollution history")
+        # Phase 8 predicted every verified archive row, including sparse station histories
+        # and new station IDs. The fitted category mapping treats unseen IDs as missing.
         values = point.predict(x)
         scores = warning.predict(frame[list(warning.spec.features)])
         threshold = warning.spec.threshold

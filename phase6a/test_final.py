@@ -19,6 +19,13 @@ from .api import create_app
 
 
 class FinalAPI(unittest.TestCase):
+    def test_parity_requires_explicit_label_access(self):
+        from phase10.verify_replay import run
+        with patch("phase10.verify_replay.weather_tables") as weather:
+            with self.assertRaises(PermissionError):
+                run()
+            weather.assert_not_called()
+
     def test_no_silent_fallback(self):
         with patch.dict("os.environ", {"AQI_RELEASE": "missing", "AQI_RELEASE_SHA256": "0"*64}):
             with TestClient(create_app(profile="final")) as client:
@@ -36,10 +43,14 @@ class FinalAPI(unittest.TestCase):
             def __init__(self, product, delay):
                 self.product = product
                 self.delay = delay
+                self.station_ids = ["site_301", "site_6060"] if product == HOURLY else []
 
             def read(self, schedule, station):
                 frame = frames[self.product].iloc[:len(schedule.starts)].copy()
                 frame["pm25_latest_end_utc"] = pd.Timestamp(schedule.issue) - pd.Timedelta(hours=self.delay)
+                if station == "site_6060":
+                    frame["station_id"] = station
+                    frame[["pm25_at_cutoff", "pm25_mean_24h", "pm25_mean_168h"]] = float("nan")
                 return frame
 
         with TemporaryDirectory() as temp:
@@ -57,6 +68,14 @@ class FinalAPI(unittest.TestCase):
                     self.assertEqual(client.get("/health/ready").status_code, 200)
                     self.assertEqual(client.get("/models/provenance").json()["sha256"], sha)
                     self.assertIn("41.67%", client.get("/models").json()["models"][DAILY]["limitation"])
+                    inventory = client.get("/models").json()["models"][HOURLY]["artifact"]["station_ids"]
+                    self.assertEqual(inventory, ["site_301", "site_6060"])
+                    sparse = dict(target_date="2025-01-01", mode="historical_replay", station_id="site_6060")
+                    path = "/forecasts/hourly-pm25"
+                    response = client.post(path, json=sparse)
+                    self.assertEqual(response.status_code, 200, response.text)
+                    self.assertIn("pm25_mean_168h", response.json()["forecasts"][0]["missing_features"])
+                    self.assertEqual(client.post(path, json=sparse | {"station_id": "site_302"}).status_code, 404)
                     for product in (DAILY, HOURLY):
                         path = "/forecasts/" + product.replace("_", "-")
                         body = {"mode": "historical_replay", "target_date": "2025-01-01"}

@@ -18,7 +18,7 @@ def historical(product, delay):
     return results["point"], results["warning"]
 
 
-def importance_png(directory, receipt, key):
+def importance_png(directory, receipt, key, kind="importance_bar"):
     if key not in ("daily_point", "daily_warning", "hourly_point", "hourly_warning"):
         raise ValueError("Unknown model")
     root = Path(directory)
@@ -29,7 +29,10 @@ def importance_png(directory, receipt, key):
     if (info["kind"] != "full" or info["complete"] is not True or info["freeze"] != FREEZE
             or key not in info["models"] or not info["delay_sensitivity"] or not info["boundary_check"]):
         raise ValueError("Incomplete or incompatible explanation run")
-    name = f"figures/importance_bar_{key}.png"
+    if kind not in ("importance_bar", "beeswarm", "waterfall"):
+        raise ValueError("Unknown explanation figure")
+    suffix = "_severe" if kind == "waterfall" else ""
+    name = f"figures/{kind}_{key}{suffix}.png"
     path = root / name
     if not path.resolve().is_relative_to(root.resolve()):
         raise ValueError("Invalid figure location")

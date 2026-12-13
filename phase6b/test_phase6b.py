@@ -154,6 +154,36 @@ class StreamlitTests(unittest.TestCase):
 
 
 class FrozenEvidenceTests(unittest.TestCase):
+    def test_verified_figure_selection_and_corruption(self):
+        import hashlib
+        from tempfile import TemporaryDirectory
+        from phase9.integrity import FREEZE
+        from .evidence import importance_png
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "figures").mkdir()
+            files = {}
+            names = {"importance_bar": "importance_bar_daily_point", "beeswarm": "beeswarm_daily_point",
+                     "waterfall": "waterfall_daily_point_severe"}
+            for name in names.values():
+                path = f"figures/{name}.png"
+                data = b"\x89PNG\r\n\x1a\n" + name.encode()
+                (root / path).write_bytes(data)
+                files[path] = hashlib.sha256(data).hexdigest()
+            manifest = dict(kind="full", complete=True, freeze=FREEZE, models=["daily_point"],
+                            delay_sensitivity=True, boundary_check=True, files=files)
+            payload = json.dumps(manifest).encode()
+            (root / "manifest.json").write_bytes(payload)
+            pin = hashlib.sha256(payload).hexdigest()
+            for kind, name in names.items():
+                self.assertTrue(importance_png(tmp, pin, "daily_point", kind).endswith(name.encode()))
+            (root / "figures/beeswarm_daily_point.png").write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "graphic"):
+                importance_png(tmp, pin, "daily_point", "beeswarm")
+            with self.assertRaisesRegex(ValueError, "Untrusted"):
+                importance_png(tmp, "0"*64, "daily_point")
+
     def test_real_aggregates(self):
         from .evidence import historical
         point, warning = historical(DAILY, 3)

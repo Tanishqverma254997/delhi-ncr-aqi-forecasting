@@ -2,9 +2,9 @@
 
 A next-day air quality forecasting project for Delhi. Both products use a **22:00 IST issue time**. The daily product forecasts the next day's citywide CPCB AQI bulletin, and the station product forecasts **24 hourly PM₂.₅ concentrations per monitoring station**. FastAPI serves them to a Streamlit dashboard with station locations, severe warning flags, and published model comparisons.
 
-![Delhi air quality dashboard showing a historical replay for Anand Vihar](phase6b/screenshots/historical-replay.png)
+![Delhi air quality dashboard showing the 1 January 2025 replay for Anand Vihar at a three-hour delay](phase10/screenshots/phase10-replay-3h.png)
 
-The screenshot uses local 2024 replay artifacts. The fresh-clone demo opens in **Synthetic demo** mode. [Model comparison](phase6b/screenshots/model-comparison.png) · [Synthetic warnings](phase6b/screenshots/synthetic-demo.png) · [Mobile layout](phase6b/screenshots/mobile-replay.png)
+The screenshot uses the verified Phase 10A models and 2025 archives. The fresh-clone demo opens in **Synthetic demo** mode. [Phase 10B/C verification and setup](phase10/REPLAY.md) · [6-hour replay](phase10/screenshots/phase10-replay-6h.png) · [SHAP explanations](phase10/screenshots/phase10-shap.png) · [Synthetic demo](phase10/screenshots/phase10-synthetic.png)
 
 ## Quick start
 
@@ -28,7 +28,7 @@ docker compose down
 | Mode | What the dashboard shows |
 | --- | --- |
 | **Synthetic demo** | Handwritten response curves for illustrating the API, charts, and warning states. These outputs have no measured accuracy. |
-| **Historical replay** | Forecasts from a trusted fitted artifact and its matching local Phase 3A feature archive. The loaded artifact defines the 2024 replay window. |
+| **Historical replay** | The final profile reconstructs 2025 forecasts from local observations and archived weather forecasts. The older development profile uses 2024 windows. |
 | **Live** | An availability message until the backend has a verified issue-time feature feed. |
 
 Use the [container setup guide](docs/CONTAINERS.md) to change ports, mount trusted local replay artifacts, or run the full smoke suite.
