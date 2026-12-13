@@ -116,7 +116,7 @@ pytz==2025.2
     #   pandas
 pyyaml==6.0.4
     # via optuna
-requests==2.32.5
+requests==2.34.2
     # via -r deploy/test.in
 ruff==0.14.10
     # via -r deploy/test.in

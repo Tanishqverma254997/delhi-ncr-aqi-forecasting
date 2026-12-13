@@ -2,7 +2,7 @@
 
 ## Install and reproduce
 
-Run from the repository root. The development artifact build and prototype benchmark used Python 3.13.3. For the dataset-free container quick start, see the [README](../README.md#quick-start).
+For the current project, use the [synthetic demo](../README.md#quick-start) or [verified 2025 replay](../phase10/REPLAY.md). The instructions below preserve earlier development workflows. Run from the repository root with Python 3.13.3.
 
 ### Phase 6A model serving
 
@@ -115,10 +115,10 @@ Inference marks a past target as historical. For a **legacy rebuild in a disposa
 
 ### Experimental releases and weather census
 
-Use a separate virtual environment for the [pinned Phase 2 dependencies](../phase2/requirements.txt). From that environment:
+Use a separate virtual environment. The [Phase 2 environment record](../phase2/requirements.txt) preserves the original Requests version. For a new environment use the same numerical pins with a patched Requests release for [PYSEC-2026-2275](https://osv.dev/vulnerability/PYSEC-2026-2275).
 
 ```powershell
-python -m pip install -r phase2/requirements.txt tzdata scipy pypdfium2==5.13.0
+python -m pip install -r phase3a/requirements.txt requests==2.34.2 scipy pypdfium2==5.13.0
 python -B -m unittest discover -s historical -p "test_*.py" -v
 ```
 

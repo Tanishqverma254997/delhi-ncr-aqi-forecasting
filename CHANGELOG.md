@@ -1,6 +1,16 @@
 # Changelog
 
-Dates follow the repository milestones in IST. Phase 1 design is recorded before the timestamp reconstruction milestone. Update this file and [README.md](README.md) after each subsequent major phase.
+Dates follow the repository milestones in IST. Earlier entries describe the state at each checkpoint.
+
+## 2026-12-14 · Phases 11 and 12
+
+- Verified clean local startup, service networking, health checks and restarts for the synthetic demo and both genuine 2025 replay delays. Added [replay settings](deploy/replay.env), smoke checks and a [hosting and security assessment](docs/DEPLOYMENT.md).
+- Preserved weather grid bytes across platforms, patched the CI Requests dependency and updated the README, diagrams, runbooks and results.
+
+## 2026-12-14 · Historical evaluation, explanations and final serving
+
+- Recorded [Phase 8 historical metrics](phase8/historical_results/metrics.csv) separately from the development studies. Verified [Phase 9 explanations](phase9/REPORT.md) and corrected diagnostic plots.
+- [Serialized eight models](phase10/REPORT.md) and verified [FastAPI and Streamlit replay](phase10/REPLAY.md) against the frozen results. No live profile was enabled.
 
 ## 2026-12-08 · Phase 8A scientific audit and freeze
 

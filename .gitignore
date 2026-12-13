@@ -13,6 +13,12 @@ data/
 .netrc
 .cdsapirc
 .pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+*.local.env
+credentials.json
 .ipynb_checkpoints/
 *.joblib
 /phase7/results_multi_tier/

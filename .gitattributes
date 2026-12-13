@@ -1,5 +1,7 @@
 phase2d/delhi_holidays.csv text eol=lf
 phase3a/stations.json -text
+# The pinned weather release checks the original Windows bytes of this grid.
+reports/meteorology/STATION_GRID_POINTS.json text eol=crlf
 phase2d/samples/*.prefix -text
 phase2d/samples/*.headers -text whitespace=cr-at-eol,-blank-at-eof
 phase2d/samples/fire_pilot/*.csv text eol=lf
