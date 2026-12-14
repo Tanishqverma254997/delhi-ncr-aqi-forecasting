@@ -17,7 +17,7 @@ The example shows why there are two hourly models. The point estimate peaks at 2
 Use Docker Desktop or Docker Engine with Docker Compose v2 or later and Linux containers. The verified platform is Linux x86-64. The first build downloads the pinned base image and packages. The **synthetic demo** needs no API keys, data downloads or trained models.
 
 ```sh
-git clone --branch experiment/cloud-phase9 https://github.com/Tanishqverma254997/delhi-ncr-aqi-forecasting.git
+git clone --branch main https://github.com/Tanishqverma254997/delhi-ncr-aqi-forecasting.git
 cd delhi-ncr-aqi-forecasting
 docker compose up --build --wait --wait-timeout 120
 ```
