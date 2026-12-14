@@ -1,0 +1,4993 @@
+{
+  "frozen_v1_files_checked": 197,
+  "policy_sha256": "c8c1c760270c1cea423834893cae7a6db7d476e76cbec4d60f7f5dcc1f1b2d36",
+  "early": {
+    "policy": "c8c1c760270c1cea423834893cae7a6db7d476e76cbec4d60f7f5dcc1f1b2d36",
+    "archive_commit": "92d8e37904b1b3473dcffd71d20810895b197907",
+    "decisions": [
+      {
+        "id": "site_113",
+        "year": 2016,
+        "station": "Shadipur, Delhi - CPCB",
+        "decision": "local_start",
+        "winter": "pass",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_122",
+        "year": 2016,
+        "station": "Mandir Marg, Delhi - DPCC",
+        "decision": "local_start",
+        "winter": "pass",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_113",
+        "year": 2017,
+        "station": "Shadipur, Delhi - CPCB",
+        "decision": "local_start",
+        "winter": "pass",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_122",
+        "year": 2017,
+        "station": "Mandir Marg, Delhi - DPCC",
+        "decision": "local_start",
+        "winter": "inconclusive",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_103",
+        "year": 2017,
+        "station": "CRRI Mathura Road, Delhi - IMD",
+        "decision": "local_start",
+        "winter": "inconclusive",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_5393",
+        "year": 2017,
+        "station": "Chandni Chowk, Delhi - IITM",
+        "decision": null,
+        "winter": "no archived station-month",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_113",
+        "year": 2018,
+        "station": "Shadipur, Delhi - CPCB",
+        "decision": "local_start",
+        "winter": "pass",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_122",
+        "year": 2018,
+        "station": "Mandir Marg, Delhi - DPCC",
+        "decision": "local_start",
+        "winter": "inconclusive",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_103",
+        "year": 2018,
+        "station": "CRRI Mathura Road, Delhi - IMD",
+        "decision": "local_start",
+        "winter": "pass",
+        "winter_contradiction": false
+      },
+      {
+        "id": "site_5393",
+        "year": 2018,
+        "station": "Chandni Chowk, Delhi - IITM",
+        "decision": null,
+        "winter": "no archived station-month",
+        "winter_contradiction": false
+      }
+    ],
+    "dates": [
+      {
+        "year": 2016,
+        "id": "site_113",
+        "date": "2016-03-08",
+        "role": "selection",
+        "file": "pradushan-2016-03-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "6634e92e718492be6d76a6d32f1d2779552048e1eb2d603c5590f59731f78e06",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.010416666666666666,
+            "mae": 47.73666666666666
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.010416666666666666,
+            "mae": 47.30385416666667
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.5208333333333334,
+            "mae": 5.158229166666666
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2016,
+        "id": "site_113",
+        "date": "2016-08-27",
+        "role": "confirmation",
+        "file": "pradushan-2016-08-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "f0f317fd34b3bb2347808e71301df17a782caca31f8a8e3875756edab2ab07fb",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 95,
+            "n": 94,
+            "agree": 0.0,
+            "mae": 10.172872340425531
+          },
+          "utc_end": {
+            "paired": 95,
+            "n": 94,
+            "agree": 0.0,
+            "mae": 9.758085106382978
+          },
+          "local_start": {
+            "paired": 95,
+            "n": 94,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 94,
+            "n": 94,
+            "agree": 0.5212765957446809,
+            "mae": 1.9529787234042548
+          }
+        },
+        "reference_valid": 95,
+        "reference_hours": 23,
+        "hourly_matches": 23,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 23,
+        "built_match": 23,
+        "status": "pass"
+      },
+      {
+        "year": 2016,
+        "id": "site_113",
+        "date": "2016-01-15",
+        "role": "winter",
+        "file": "pradushan-2016-01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "f450447878a4acd6abe53fdb00f13b68484d8a92e2071619c401de98453a1518",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.052083333333333336,
+            "mae": 22.481979166666665
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.08333333333333333,
+            "mae": 21.765937500000003
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.10416666666666667,
+            "mae": 6.571041666666666
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2016,
+        "id": "site_122",
+        "date": "2016-04-18",
+        "role": "selection",
+        "file": "pradushan-2016-04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "50d3b925021b35af57a9ae27dd2785dd6ccd61ad243445375f8476a399ec9b2b",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 95,
+            "n": 95,
+            "agree": 0.0,
+            "mae": 31.952842105263162
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 95,
+            "agree": 0.0,
+            "mae": 32.17042105263158
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 95,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 95,
+            "agree": 0.5157894736842106,
+            "mae": 5.189473684210526
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2016,
+        "id": "site_122",
+        "date": "2016-10-26",
+        "role": "confirmation",
+        "file": "pradushan-2016-10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "c75a131a718042206db9acc4c23063e0d8cb9dd06a7175bdf68bec0c4cd092f0",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 51.6996875
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 50.49135416666667
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.625,
+            "mae": 4.4375
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2016,
+        "id": "site_122",
+        "date": "2016-01-15",
+        "role": "winter",
+        "file": "pradushan-2016-01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "f0e3e2bce641705003ff680e8501710b91c38b99af6f4f8285956aad4360d38f",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.010416666666666666,
+            "mae": 36.602291666666666
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.020833333333333332,
+            "mae": 35.571041666666666
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.5,
+            "mae": 5.239583333333333
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_113",
+        "date": "2017-04-05",
+        "role": "selection",
+        "file": "pradushan-2017-04-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "be689f1abc6f2940ce1c27ed0b35ec2b104916db174d39a0f7452f84149aa60d",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 93,
+            "n": 90,
+            "agree": 0.0,
+            "mae": 33.32333333333333
+          },
+          "utc_end": {
+            "paired": 93,
+            "n": 90,
+            "agree": 0.0,
+            "mae": 33.11677777777778
+          },
+          "local_start": {
+            "paired": 95,
+            "n": 90,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 94,
+            "n": 90,
+            "agree": 0.5222222222222223,
+            "mae": 3.6007777777777776
+          }
+        },
+        "reference_valid": 95,
+        "reference_hours": 23,
+        "hourly_matches": 23,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 23,
+        "built_match": 23,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_113",
+        "date": "2017-11-06",
+        "role": "confirmation",
+        "file": "pradushan-2017-11-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "95318392da8a8f1c22b3f88938eb441b49cd809c6aa5d1223046d69d0a6ce747",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 87.74062500000001
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 89.75729166666667
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.5416666666666666,
+            "mae": 9.410416666666668
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_113",
+        "date": "2017-01-15",
+        "role": "winter",
+        "file": "pradushan-2017-01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "e0d3f70f77b5194d09584de7f7726a9d8d82cd8950613f2b9461564a5fdcabcc",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 58.410312499999996
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 58.67916666666667
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.5,
+            "mae": 6.698229166666668
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_122",
+        "date": "2017-04-07",
+        "role": "selection",
+        "file": "pradushan-2017-04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "ae059544a80eb41af5f0308208c1cfd15ca1104ad09d78661397f93e8bf3b98e",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.010416666666666666,
+            "mae": 47.31791666666667
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 45.620000000000005
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.5,
+            "mae": 4.989583333333333
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_122",
+        "date": "2017-09-30",
+        "role": "confirmation",
+        "file": "pradushan-2017-09-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "51f4c93879de6d95af6f43ea482bb3a7ce6295db6defbb9d3db42d3abbb87f3b",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.010416666666666666,
+            "mae": 34.93020833333333
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 35.21145833333333
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.4895833333333333,
+            "mae": 7.1319791666666665
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_122",
+        "date": "2017-01-15",
+        "role": "winter",
+        "file": "pradushan-2017-01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "f259291ffc69b64164455b49cc8c1cbf7d8eb1b6ff2f428cbbca8877f1d88020",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 37,
+            "n": 37,
+            "agree": 0.0,
+            "mae": 45.68540540540541
+          },
+          "utc_end": {
+            "paired": 38,
+            "n": 37,
+            "agree": 0.0,
+            "mae": 49.9827027027027
+          },
+          "local_start": {
+            "paired": 59,
+            "n": 37,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 59,
+            "n": 37,
+            "agree": 0.4864864864864865,
+            "mae": 7.6845945945945955
+          }
+        },
+        "reference_valid": 59,
+        "reference_hours": 14,
+        "hourly_matches": 14,
+        "winner": "local_start",
+        "passed": false,
+        "built_hours": 14,
+        "built_match": 14,
+        "status": "inconclusive"
+      },
+      {
+        "year": 2017,
+        "id": "site_103",
+        "date": "2017-09-30",
+        "role": "selection",
+        "file": "pradushan-2017-09-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "sha256": "7265cc6a05ab3f8d6db83c58b0c5a28d0a6cd663d60ec049dd7fd4ba927526e2",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 84,
+            "n": 72,
+            "agree": 0.0,
+            "mae": 71.49041666666666
+          },
+          "utc_end": {
+            "paired": 83,
+            "n": 72,
+            "agree": 0.0,
+            "mae": 71.98402777777778
+          },
+          "local_start": {
+            "paired": 91,
+            "n": 72,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 86,
+            "n": 72,
+            "agree": 0.0,
+            "mae": 8.524166666666666
+          }
+        },
+        "reference_valid": 91,
+        "reference_hours": 19,
+        "hourly_matches": 19,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 19,
+        "built_match": 19,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_103",
+        "date": "2017-12-13",
+        "role": "confirmation",
+        "file": "pradushan-2017-12-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "sha256": "a41904954fc1f69ceab498ea6402ce2213bd6f54051a7e39d872bc4b41190b62",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 20.554062499999997
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 19.96875
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 5.537291666666666
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2017,
+        "id": "site_103",
+        "date": "2017-01-15",
+        "role": "winter",
+        "file": "pradushan-2017-01-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "sha256": "d8c6d57a0ac724f229fad420bd9318e06bc7cdec9446f19751387d4a93e4f9fc",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 0,
+            "n": 0,
+            "agree": 0,
+            "mae": null
+          },
+          "utc_end": {
+            "paired": 0,
+            "n": 0,
+            "agree": 0,
+            "mae": null
+          },
+          "local_start": {
+            "paired": 0,
+            "n": 0,
+            "agree": 0,
+            "mae": null
+          },
+          "local_end": {
+            "paired": 0,
+            "n": 0,
+            "agree": 0,
+            "mae": null
+          }
+        },
+        "reference_valid": 0,
+        "reference_hours": 0,
+        "hourly_matches": 0,
+        "winner": "utc_start",
+        "passed": false,
+        "built_hours": 0,
+        "built_match": 0,
+        "status": "inconclusive"
+      },
+      {
+        "year": 2017,
+        "id": "site_5393",
+        "date": "2017-01-15",
+        "role": "winter",
+        "status": "no archived station-month"
+      },
+      {
+        "year": 2018,
+        "id": "site_113",
+        "date": "2018-03-21",
+        "role": "selection",
+        "file": "pradushan-2018-03-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "c5760040e8c7d9e67e494d199b8515f4d393ebe696d5f6e7e25db92a0549bc26",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 40.338541666666664
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 38.8375
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.6145833333333334,
+            "mae": 3.9583333333333335
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_113",
+        "date": "2018-10-06",
+        "role": "confirmation",
+        "file": "pradushan-2018-10-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "69fff982cda138522a7f2829bf38a8a5320911095e9cb560d976e6a00df4d5a1",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 67,
+            "n": 49,
+            "agree": 0.0,
+            "mae": 27.2
+          },
+          "utc_end": {
+            "paired": 70,
+            "n": 49,
+            "agree": 0.0,
+            "mae": 28.310204081632655
+          },
+          "local_start": {
+            "paired": 84,
+            "n": 49,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 73,
+            "n": 49,
+            "agree": 0.6938775510204082,
+            "mae": 2.3204081632653066
+          }
+        },
+        "reference_valid": 84,
+        "reference_hours": 14,
+        "hourly_matches": 14,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 14,
+        "built_match": 14,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_113",
+        "date": "2018-01-15",
+        "role": "winter",
+        "file": "pradushan-2018-01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "sha256": "2324dfe4329c6cbf446ce073b373052201f00ab82c86ac55c21b0195b1ad1e0b",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 90,
+            "n": 86,
+            "agree": 0.0,
+            "mae": 100.88139534883722
+          },
+          "utc_end": {
+            "paired": 90,
+            "n": 86,
+            "agree": 0.0,
+            "mae": 99.86279069767444
+          },
+          "local_start": {
+            "paired": 93,
+            "n": 86,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 91,
+            "n": 86,
+            "agree": 0.46511627906976744,
+            "mae": 11.139534883720927
+          }
+        },
+        "reference_valid": 93,
+        "reference_hours": 22,
+        "hourly_matches": 22,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 22,
+        "built_match": 22,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_122",
+        "date": "2018-04-02",
+        "role": "selection",
+        "file": "pradushan-2018-04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "9fe788f3124e199a4b112010f037f2ee05fc5cf7a1a6f246b786ff55271729f6",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.041666666666666664,
+            "mae": 32.1875
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.020833333333333332,
+            "mae": 31.46875
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.75,
+            "mae": 4.375
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_122",
+        "date": "2018-10-04",
+        "role": "confirmation",
+        "file": "pradushan-2018-10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "254de4a43fed65e69dacc746606fe391dea153b07cae5a40f80017efda6a843c",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.041666666666666664,
+            "mae": 21.6875
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.03125,
+            "mae": 21.5625
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.7083333333333334,
+            "mae": 3.0729166666666665
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_122",
+        "date": "2018-01-15",
+        "role": "winter",
+        "file": "pradushan-2018-01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "sha256": "7c5a1a4ceda8adfefe8c132ed4f285e94525d54a0f7f54371f13ec80eab63172",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.5208333333333334,
+            "mae": 60.1353125
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.53125,
+            "mae": 57.961666666666666
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.9583333333333334,
+            "mae": 2.7708333333333335
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.9375,
+            "mae": 5.447916666666667
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 20,
+        "winner": "local_start",
+        "passed": false,
+        "built_hours": 24,
+        "built_match": 20,
+        "status": "inconclusive"
+      },
+      {
+        "year": 2018,
+        "id": "site_103",
+        "date": "2018-03-26",
+        "role": "selection",
+        "file": "pradushan-2018-03-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "sha256": "33206f792a7b00edad5aca9e9b2de4aa6b46883bf9e323c3d68d130ca3f4bb5e",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 42.81708333333333
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 43.87395833333334
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 8.890104166666667
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_103",
+        "date": "2018-09-30",
+        "role": "confirmation",
+        "file": "pradushan-2018-09-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "sha256": "c01674f00be059a091813c90d84a98df965bd3a6679fb9d06efb875926dc15ce",
+        "intervals_validated": 2880,
+        "metrics": {
+          "utc_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.10416666666666667,
+            "mae": 22.39083333333333
+          },
+          "utc_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.0,
+            "mae": 22.813229166666662
+          },
+          "local_start": {
+            "paired": 96,
+            "n": 96,
+            "agree": 1.0,
+            "mae": 0.0
+          },
+          "local_end": {
+            "paired": 96,
+            "n": 96,
+            "agree": 0.010416666666666666,
+            "mae": 6.835833333333333
+          }
+        },
+        "reference_valid": 96,
+        "reference_hours": 24,
+        "hourly_matches": 24,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 24,
+        "built_match": 24,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_103",
+        "date": "2018-01-15",
+        "role": "winter",
+        "file": "pradushan-2018-01-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "sha256": "cd80511411516808b5162d5fbbcffd108b88ffbaf6cf6a28d8cf6a97caaaa790",
+        "intervals_validated": 2976,
+        "metrics": {
+          "utc_start": {
+            "paired": 81,
+            "n": 71,
+            "agree": 0.0,
+            "mae": 46.683098591549296
+          },
+          "utc_end": {
+            "paired": 81,
+            "n": 71,
+            "agree": 0.0,
+            "mae": 48.024084507042254
+          },
+          "local_start": {
+            "paired": 89,
+            "n": 71,
+            "agree": 0.9436619718309859,
+            "mae": 0.11971830985915492
+          },
+          "local_end": {
+            "paired": 89,
+            "n": 71,
+            "agree": 0.0,
+            "mae": 8.803098591549299
+          }
+        },
+        "reference_valid": 95,
+        "reference_hours": 19,
+        "hourly_matches": 19,
+        "winner": "local_start",
+        "passed": true,
+        "built_hours": 19,
+        "built_match": 19,
+        "status": "pass"
+      },
+      {
+        "year": 2018,
+        "id": "site_5393",
+        "date": "2018-01-15",
+        "role": "winter",
+        "status": "no archived station-month"
+      }
+    ]
+  },
+  "phase2_workbooks": [
+    {
+      "year": 2016,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2016-03-08",
+      "role": "selection",
+      "sha256": "816c7593ac2a11ee85b3a59b9686a63a288b19fb60b7eb9f5a6bc80f10f9cab3",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2016,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2016-08-27",
+      "role": "confirmation",
+      "sha256": "0c80e04dc2a707726e9f1201ed02c3b7c2588dcaadcb7e5849937f5fe8e032c7",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2016,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2016-01-15",
+      "role": "winter",
+      "sha256": "ff915b9548e52e44111a7bf9394034698cc86a38264570ac4008abc56c9d1f16",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2016,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2016-04-18",
+      "role": "selection",
+      "sha256": "94c46a513712e202724fa3c36c75107571182f99f2e8057d0f6859e5f80dfaee",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2016,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2016-10-26",
+      "role": "confirmation",
+      "sha256": "2e1bf9829315b094d4d18f6cfef477902d0c4536bf6016779210df328260f6bf",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2016,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2016-01-15",
+      "role": "winter",
+      "sha256": "51cafe969eb95ddf786fff9b472fc1bb8367ede71975bf83f902a71eff5369e4",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2017-04-05",
+      "role": "selection",
+      "sha256": "7f4a5feb39d1527c12cb1cc5f65dd932e4bf2cbb4f32564f8fa4602d92234a90",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2017-11-06",
+      "role": "confirmation",
+      "sha256": "1a833881c06a15558c54f3acfc9201c5d2d72178322853fa5e878ea2367a3514",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2017-01-15",
+      "role": "winter",
+      "sha256": "6c58319db4d7e87673beb1150bc0bf78985df4347e46575cf88840dd9d65ee90",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2017-04-07",
+      "role": "selection",
+      "sha256": "cc6a5f2a60840a2669816e8b8d1716f3bb6ddee0e0202bae7c6a708fab59124e",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2017-09-30",
+      "role": "confirmation",
+      "sha256": "2201dbb1552cfede3d10e53786af1671224da6170159ab0034d321f3cf94c6ab",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2017-01-15",
+      "role": "winter",
+      "sha256": "adf2bae35c28dba3822bebd0a04ca03164109883e4742b284d522b0d4f684aea",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2017-09-30",
+      "role": "selection",
+      "sha256": "cfcb2ba118dd729be6d9068f402e2bf969126cd39907ec2b181d53416b33d149",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2017-12-13",
+      "role": "confirmation",
+      "sha256": "44714ef227e612fe54468d06f05dbfbdbf5494e1f76803c8292adb6cbd65c5e7",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2017-01-15",
+      "role": "winter",
+      "sha256": "2ca65ad9c2eceed695e08018b339685a7050e6afabfbbd07864d18a370f0e2e4",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2017,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2017-01-15",
+      "role": "winter",
+      "sha256": "cd232adc3a7c397b5f1fc0e97d18f2bb8e0882926744e1a03d99e382ea695013",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2018-03-21",
+      "role": "selection",
+      "sha256": "db656c244909c17e4d5e71bc1c2af875be3419af97a2b136d8be98b332972f80",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2018-10-06",
+      "role": "confirmation",
+      "sha256": "58e2b1024070b50fc8b5e641873be532bdda1c13de6791354e454ac8293d1b08",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2018-01-15",
+      "role": "winter",
+      "sha256": "ff8bfc813a2ced3491434ccb8e36f5320e1e82f87f3143b1b7b985c5ac059fb7",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2018-04-02",
+      "role": "selection",
+      "sha256": "811b742372bf692cf8501a6d4e07c38ab758c2b9f1f9527524d88ca0545b62bf",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2018-10-04",
+      "role": "confirmation",
+      "sha256": "df6dbbe2021a325083b73e956c57c4ea7f58a04eb0dd80d4e537635e649ca4ff",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2018-01-15",
+      "role": "winter",
+      "sha256": "92892cdc10738e7815bcceb53c3a2fd5d880aec75334cc9587c462755681b933",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2018-03-26",
+      "role": "selection",
+      "sha256": "31ff3f735eb46805f3f689f90abbd993fddecfe5a50131b702743a5e01a2d792",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2018-09-30",
+      "role": "confirmation",
+      "sha256": "64c0084b468daccd2588df9fdd1017eb5ca344659544901d35c64b04d47398e8",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2018-01-15",
+      "role": "winter",
+      "sha256": "6d89a855053d895bb90862345f52639c7aaa9a7d1b07487ccd145a2c354e1850",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2018,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2018-01-15",
+      "role": "winter",
+      "sha256": "dde09a81bf4970d4a8b1cf3c757efa7458c26670aaabd704e0a058e5370b25a3",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2022-03-26",
+      "role": "selection",
+      "sha256": "6c0319696e5ef6f11f8f9ef47295641e3e845dc3bf581bd7c017c9b9f6343cf8",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2022-10-08",
+      "role": "confirmation",
+      "sha256": "58dc186f41221a5f2771dcaf7b6974ad6a46dfd257a560dd06238804eed506ea",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2022-01-15",
+      "role": "winter",
+      "sha256": "2692d1a5ab6e30cb1dc1f4c5ade6b3db94970c8ca31b28e55301ca275c9a8f0f",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2022-03-30",
+      "role": "selection",
+      "sha256": "d8b9e50ce86cacf22ce33c34b7e2826e0e8ad3d0bd0198935e23040651b06558",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2022-10-18",
+      "role": "confirmation",
+      "sha256": "006676d5cbe39889e2b31d08ce197524af87e0ea0ebf7ac031718ffe5010df48",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2022-01-15",
+      "role": "winter",
+      "sha256": "5dff0558fd56640eff4b762673997a80e0ea77b0934c403e2b72ba62ad5d2c0d",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2022-04-02",
+      "role": "selection",
+      "sha256": "a5028a4277e58eb67491d3acaf3ddd410033459c4c12d7cf793a7fb40e7a3cc4",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2022-10-02",
+      "role": "confirmation",
+      "sha256": "b0b7e15c7c4881d9d75e0c7588137e1ea7e9a258998aa6a6bb5b1949935f62eb",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2022-01-15",
+      "role": "winter",
+      "sha256": "d6bd958582167114cbf5869ec31262c9a3e17a8f6802f490934123bc9df7a5e9",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2022-02-20",
+      "role": "selection",
+      "sha256": "1a65a4f04c678b2ed03afd4d5650705cd7cefd287a9fdb647a97cb885da60a0b",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2022-05-28",
+      "role": "confirmation",
+      "sha256": "c91b6922ac6f7f2cc75696272ad064632968d323790c8a41f3012d04fedf1043",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2022,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2022-01-15",
+      "role": "winter",
+      "sha256": "e940b604d15943599cb5a0cc91e3102cf76ed1a43797afcb8915ddaa6280b1db",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2023,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2023-01-15",
+      "role": "winter",
+      "sha256": "1d7e734d1e1ba91e7ad5e22f5dc1c4e2daa690afd04bf522da977fb4beb37d41",
+      "metrics": {
+        "utc_start": {
+          "paired": 49,
+          "n": 45,
+          "agree": 0.0,
+          "mae": 63.944444444444436
+        },
+        "utc_end": {
+          "paired": 50,
+          "n": 45,
+          "agree": 0.0,
+          "mae": 66.79333333333331
+        },
+        "local_start": {
+          "paired": 70,
+          "n": 45,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 67,
+          "n": 45,
+          "agree": 0.7555555555555555,
+          "mae": 9.615555555555556
+        }
+      },
+      "reference_valid": 70,
+      "reference_hours": 16,
+      "hourly_matches": 16,
+      "winner": "local_start",
+      "passed": false
+    },
+    {
+      "year": 2023,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2023-01-15",
+      "role": "winter",
+      "sha256": "d935ec805365729e455a0eb203d8ec7d0901a22d08612b65b4b1d4783f8f2498",
+      "metrics": {
+        "utc_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 44.635416666666664
+        },
+        "utc_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 44.8125
+        },
+        "local_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.75,
+          "mae": 6.5625
+        }
+      },
+      "reference_valid": 96,
+      "reference_hours": 24,
+      "hourly_matches": 24,
+      "winner": "local_start",
+      "passed": true
+    },
+    {
+      "year": 2023,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2023-01-15",
+      "role": "winter",
+      "sha256": "c3e37e8b91a16943bac8cb3556a99bf8326ec36d89684b48ba9a357dd4b11317",
+      "metrics": {
+        "utc_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 55.56354166666667
+        },
+        "utc_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 54.49989583333333
+        },
+        "local_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.041666666666666664,
+          "mae": 6.549270833333334
+        }
+      },
+      "reference_valid": 96,
+      "reference_hours": 24,
+      "hourly_matches": 24,
+      "winner": "local_start",
+      "passed": true
+    },
+    {
+      "year": 2023,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2023-01-15",
+      "role": "winter",
+      "sha256": "a240f24e8612f34853a773c853a7be4a6f391d7247b860fd8150feb66daf4269",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2024,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2024-01-15",
+      "role": "winter",
+      "sha256": "1a7716976070c7b5a781f21b44c42020e046295c0f23551e0973e6a1a5617b3d",
+      "metrics": {
+        "utc_start": {
+          "paired": 94,
+          "n": 92,
+          "agree": 0.0,
+          "mae": 81.4021739130435
+        },
+        "utc_end": {
+          "paired": 94,
+          "n": 92,
+          "agree": 0.0,
+          "mae": 82.42608695652176
+        },
+        "local_start": {
+          "paired": 95,
+          "n": 92,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 94,
+          "n": 92,
+          "agree": 0.5108695652173914,
+          "mae": 10.31195652173913
+        }
+      },
+      "reference_valid": 95,
+      "reference_hours": 23,
+      "hourly_matches": 23,
+      "winner": "local_start",
+      "passed": true
+    },
+    {
+      "year": 2024,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2024-01-15",
+      "role": "winter",
+      "sha256": "81520840128e216389117c6ac7bbf5fe77801ee7eb0c506e33e728a31109ac0a",
+      "metrics": {
+        "utc_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 81.39583333333333
+        },
+        "utc_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 81.65625
+        },
+        "local_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.7604166666666666,
+          "mae": 6.40625
+        }
+      },
+      "reference_valid": 96,
+      "reference_hours": 24,
+      "hourly_matches": 24,
+      "winner": "local_start",
+      "passed": true
+    },
+    {
+      "year": 2024,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2024-01-15",
+      "role": "winter",
+      "sha256": "1d08c1d0503d4ee310ffcee0ebb3461b11184e80798c8642bcae841e2a4e15d3",
+      "metrics": {
+        "utc_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 83.39572916666667
+        },
+        "utc_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 80.91010416666666
+        },
+        "local_start": {
+          "paired": 96,
+          "n": 96,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 96,
+          "n": 96,
+          "agree": 0.0,
+          "mae": 8.867083333333333
+        }
+      },
+      "reference_valid": 96,
+      "reference_hours": 24,
+      "hourly_matches": 24,
+      "winner": "local_start",
+      "passed": true
+    },
+    {
+      "year": 2024,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2024-01-15",
+      "role": "winter",
+      "sha256": "24c7423ac7d860a305bb1be59ad107ee2c36f442a18675fb66e8bbab11cd1d26",
+      "metrics": {
+        "utc_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 0,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 0,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2025,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "date": "2025-01-15",
+      "role": "winter",
+      "sha256": "3e9ddc68af9cd8e0e896814466a2297871d38587814520351fb2d9aaf93ab0c9",
+      "metrics": {
+        "utc_start": {
+          "paired": 49,
+          "n": 46,
+          "agree": 0.0,
+          "mae": 51.45
+        },
+        "utc_end": {
+          "paired": 50,
+          "n": 46,
+          "agree": 0.0,
+          "mae": 46.880434782608695
+        },
+        "local_start": {
+          "paired": 72,
+          "n": 46,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 70,
+          "n": 46,
+          "agree": 0.5,
+          "mae": 4.7217391304347816
+        }
+      },
+      "reference_valid": 72,
+      "reference_hours": 16,
+      "hourly_matches": 16,
+      "winner": "local_start",
+      "passed": false
+    },
+    {
+      "year": 2025,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "date": "2025-01-15",
+      "role": "winter",
+      "sha256": "73ef2279ac6636bbeb8fe819a88c41c8c65c923122f6555e4618c2c3d25cb3fd",
+      "metrics": {
+        "utc_start": {
+          "paired": 30,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "utc_end": {
+          "paired": 29,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_start": {
+          "paired": 58,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        },
+        "local_end": {
+          "paired": 29,
+          "n": 0,
+          "agree": 0,
+          "mae": null
+        }
+      },
+      "reference_valid": 58,
+      "reference_hours": 0,
+      "hourly_matches": 0,
+      "winner": "utc_start",
+      "passed": false
+    },
+    {
+      "year": 2025,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "date": "2025-01-15",
+      "role": "winter",
+      "sha256": "8baa9436dbe3123e6aca1c6669f26dc71b41124bdfba3abf23a33bff91a20c01",
+      "metrics": {
+        "utc_start": {
+          "paired": 85,
+          "n": 83,
+          "agree": 0.0,
+          "mae": 62.66951807228915
+        },
+        "utc_end": {
+          "paired": 85,
+          "n": 83,
+          "agree": 0.0,
+          "mae": 61.67325301204821
+        },
+        "local_start": {
+          "paired": 87,
+          "n": 83,
+          "agree": 0.9759036144578314,
+          "mae": 1.7028915662650603
+        },
+        "local_end": {
+          "paired": 87,
+          "n": 83,
+          "agree": 0.0,
+          "mae": 13.006987951807222
+        }
+      },
+      "reference_valid": 87,
+      "reference_hours": 21,
+      "hourly_matches": 20,
+      "winner": "local_start",
+      "passed": true
+    },
+    {
+      "year": 2025,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "date": "2025-01-15",
+      "role": "winter",
+      "sha256": "e5b5f0ceddbdb2dee7236944c5acc51c0aae4267d01a2e1e69e805c2a3af9e2e",
+      "metrics": {
+        "utc_start": {
+          "paired": 93,
+          "n": 90,
+          "agree": 0.0,
+          "mae": 72.38222222222223
+        },
+        "utc_end": {
+          "paired": 93,
+          "n": 90,
+          "agree": 0.0,
+          "mae": 69.32222222222222
+        },
+        "local_start": {
+          "paired": 95,
+          "n": 90,
+          "agree": 1.0,
+          "mae": 0.0
+        },
+        "local_end": {
+          "paired": 94,
+          "n": 90,
+          "agree": 0.6222222222222222,
+          "mae": 3.5100000000000002
+        }
+      },
+      "reference_valid": 95,
+      "reference_hours": 23,
+      "hourly_matches": 23,
+      "winner": "local_start",
+      "passed": true
+    }
+  ],
+  "station_sample_plan": [
+    {
+      "year": 2016,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [
+        "2016-03-08",
+        "2016-08-27"
+      ],
+      "finite": 25875,
+      "previous_mapping": null
+    },
+    {
+      "year": 2016,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [
+        "2016-04-18",
+        "2016-10-26"
+      ],
+      "finite": 23463,
+      "previous_mapping": null
+    },
+    {
+      "year": 2017,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [
+        "2017-04-05",
+        "2017-11-06"
+      ],
+      "finite": 24539,
+      "previous_mapping": null
+    },
+    {
+      "year": 2017,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [
+        "2017-04-07",
+        "2017-09-30"
+      ],
+      "finite": 31817,
+      "previous_mapping": null
+    },
+    {
+      "year": 2017,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "dates": [
+        "2017-09-30",
+        "2017-12-13"
+      ],
+      "finite": 7534,
+      "previous_mapping": null
+    },
+    {
+      "year": 2017,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "dates": [],
+      "finite": 0,
+      "previous_mapping": null
+    },
+    {
+      "year": 2018,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [
+        "2018-03-21",
+        "2018-10-06"
+      ],
+      "finite": 32337,
+      "previous_mapping": null
+    },
+    {
+      "year": 2018,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [
+        "2018-04-02",
+        "2018-10-04"
+      ],
+      "finite": 33129,
+      "previous_mapping": null
+    },
+    {
+      "year": 2018,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "dates": [
+        "2018-03-26",
+        "2018-09-30"
+      ],
+      "finite": 32467,
+      "previous_mapping": null
+    },
+    {
+      "year": 2018,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "dates": [],
+      "finite": 0,
+      "previous_mapping": null
+    },
+    {
+      "year": 2022,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [
+        "2022-03-26",
+        "2022-10-08"
+      ],
+      "finite": 32418,
+      "previous_mapping": null
+    },
+    {
+      "year": 2022,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [
+        "2022-03-30",
+        "2022-10-18"
+      ],
+      "finite": 31803,
+      "previous_mapping": null
+    },
+    {
+      "year": 2022,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "dates": [
+        "2022-04-02",
+        "2022-10-02"
+      ],
+      "finite": 33908,
+      "previous_mapping": null
+    },
+    {
+      "year": 2022,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "dates": [
+        "2022-02-20",
+        "2022-05-28"
+      ],
+      "finite": 16854,
+      "previous_mapping": null
+    },
+    {
+      "year": 2023,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [],
+      "finite": 32013,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2023,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [],
+      "finite": 31292,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2023,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "dates": [],
+      "finite": 32312,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2023,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "dates": [],
+      "finite": 8441,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2024,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [],
+      "finite": 33177,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2024,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [],
+      "finite": 27536,
+      "previous_mapping": null
+    },
+    {
+      "year": 2024,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "dates": [],
+      "finite": 27455,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2024,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "dates": [],
+      "finite": 12151,
+      "previous_mapping": null
+    },
+    {
+      "year": 2025,
+      "id": "site_113",
+      "station": "Shadipur, Delhi - CPCB",
+      "dates": [],
+      "finite": 31302,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2025,
+      "id": "site_122",
+      "station": "Mandir Marg, Delhi - DPCC",
+      "dates": [],
+      "finite": 30576,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2025,
+      "id": "site_103",
+      "station": "CRRI Mathura Road, Delhi - IMD",
+      "dates": [],
+      "finite": 33673,
+      "previous_mapping": "local_start"
+    },
+    {
+      "year": 2025,
+      "id": "site_5393",
+      "station": "Chandni Chowk, Delhi - IITM",
+      "dates": [],
+      "finite": 25604,
+      "previous_mapping": "local_start"
+    }
+  ],
+  "early_reference_archive": {
+    "commit": "92d8e37904b1b3473dcffd71d20810895b197907",
+    "annual_prefixes": [
+      [
+        "2016-complete.zip",
+        "2016-complete.csv",
+        "From Date,From Time,To Date,To Time,State Name,city,Station,WS,WD,Gust,Variance,AT,RH,SR,BP,PPAccum,Power,PM10,PM2_5,NO,NO2,NOx,CO,CO2,Ozone,BlackCarbon,Benzene,Toluene,Eth-Benzene,Xylene,CH4,NMHC,VWS,THC,NH3,SO2,Temp,MP-Xylene,RF,RackTemp,P_Xylene,O Xylene,ETH,SPM,AP,MH"
+      ],
+      [
+        "2017-complete.zip",
+        "2017-complete.csv",
+        "From Date,From Time,To Date,To Time,State Name,city,Station,WS,WD,Gust,Variance,AT,RH,SR,BP,PPAccum,Power,PM10,PM2_5,NO,NO2,NOx,CO,CO2,Ozone,BlackCarbon,Benzene,Toluene,Eth-Benzene,Xylene,CH4,NMHC,VWS,THC,NH3,SO2,Temp,MP-Xylene,RF,RackTemp,P_Xylene,O Xylene,ETH,SPM,AP,MH"
+      ],
+      [
+        "2018-complete-1.zip",
+        "2018-complete-1.csv",
+        "From Date,From Time,To Date,To Time,State Name,city,Station,WS,WD,Gust,Variance,AT,RH,SR,BP,PPAccum,Power,PM10,PM2_5,NO,NO2,NOx,CO,CO2,Ozone,BlackCarbon,Benzene,Toluene,Eth-Benzene,Xylene,CH4,NMHC,VWS,THC,NH3,SO2,Temp,MP-Xylene,RF,RackTemp,P_Xylene,O Xylene,ETH,SPM,AP,MH"
+      ],
+      [
+        "2018-complete-2.zip",
+        "2018-complete-2.csv",
+        "From Date,From Time,To Date,To Time,State Name,city,Station,WS,WD,Gust,Variance,AT,RH,SR,BP,PPAccum,Power,PM10,PM2_5,NO,NO2,NOx,CO,CO2,Ozone,BlackCarbon,Benzene,Toluene,Eth-Benzene,Xylene,CH4,NMHC,VWS,THC,NH3,SO2,Temp,MP-Xylene,RF,RackTemp,P_Xylene,O Xylene,ETH,SPM,AP,MH"
+      ]
+    ],
+    "dates": [
+      [
+        "site_113",
+        "2016-03-08",
+        [
+          "2016/03-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2016-08-27",
+        [
+          "2016/08-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2016-01-15",
+        [
+          "2016/01-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2016-04-18",
+        [
+          "2016/04-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2016-10-26",
+        [
+          "2016/10-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2016-01-15",
+        [
+          "2016/01-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2017-04-05",
+        [
+          "2017/04-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2017-11-06",
+        [
+          "2017/11-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2017-01-15",
+        [
+          "2017/01-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2017-04-07",
+        [
+          "2017/04-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2017-09-30",
+        [
+          "2017/09-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2017-01-15",
+        [
+          "2017/01-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_103",
+        "2017-09-30",
+        [
+          "2017/09-Delhi-CRRI Mathura Road, Delhi - IMD.csv"
+        ]
+      ],
+      [
+        "site_103",
+        "2017-12-13",
+        [
+          "2017/12-Delhi-CRRI Mathura Road, Delhi - IMD.csv"
+        ]
+      ],
+      [
+        "site_103",
+        "2017-01-15",
+        [
+          "2017/01-Delhi-CRRI Mathura Road, Delhi - IMD.csv"
+        ]
+      ],
+      [
+        "site_5393",
+        "2017-01-15",
+        []
+      ],
+      [
+        "site_113",
+        "2018-03-21",
+        [
+          "2018/03-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2018-10-06",
+        [
+          "2018/10-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_113",
+        "2018-01-15",
+        [
+          "2018/01-Delhi-Shadipur, Delhi - CPCB.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2018-04-02",
+        [
+          "2018/04-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2018-10-04",
+        [
+          "2018/10-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_122",
+        "2018-01-15",
+        [
+          "2018/01-Delhi-Mandir Marg, Delhi - DPCC.csv"
+        ]
+      ],
+      [
+        "site_103",
+        "2018-03-26",
+        [
+          "2018/03-Delhi-CRRI Mathura Road, Delhi - IMD.csv"
+        ]
+      ],
+      [
+        "site_103",
+        "2018-09-30",
+        [
+          "2018/09-Delhi-CRRI Mathura Road, Delhi - IMD.csv"
+        ]
+      ],
+      [
+        "site_103",
+        "2018-01-15",
+        [
+          "2018/01-Delhi-CRRI Mathura Road, Delhi - IMD.csv"
+        ]
+      ],
+      [
+        "site_5393",
+        "2018-01-15",
+        []
+      ]
+    ],
+    "files": [
+      {
+        "path": "2016/01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2016-01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 519259,
+        "sha256": "f0e3e2bce641705003ff680e8501710b91c38b99af6f4f8285956aad4360d38f"
+      },
+      {
+        "path": "2016/01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2016-01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 576169,
+        "sha256": "f450447878a4acd6abe53fdb00f13b68484d8a92e2071619c401de98453a1518"
+      },
+      {
+        "path": "2016/03-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2016-03-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 592835,
+        "sha256": "6634e92e718492be6d76a6d32f1d2779552048e1eb2d603c5590f59731f78e06"
+      },
+      {
+        "path": "2016/04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2016-04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 462834,
+        "sha256": "50d3b925021b35af57a9ae27dd2785dd6ccd61ad243445375f8476a399ec9b2b"
+      },
+      {
+        "path": "2016/08-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2016-08-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 518575,
+        "sha256": "f0f317fd34b3bb2347808e71301df17a782caca31f8a8e3875756edab2ab07fb"
+      },
+      {
+        "path": "2016/10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2016-10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 560722,
+        "sha256": "c75a131a718042206db9acc4c23063e0d8cb9dd06a7175bdf68bec0c4cd092f0"
+      },
+      {
+        "path": "2017/01-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "file": "pradushan-2017-01-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "bytes": 351659,
+        "sha256": "d8c6d57a0ac724f229fad420bd9318e06bc7cdec9446f19751387d4a93e4f9fc"
+      },
+      {
+        "path": "2017/01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2017-01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 514035,
+        "sha256": "f259291ffc69b64164455b49cc8c1cbf7d8eb1b6ff2f428cbbca8877f1d88020"
+      },
+      {
+        "path": "2017/01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2017-01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 550400,
+        "sha256": "e0d3f70f77b5194d09584de7f7726a9d8d82cd8950613f2b9461564a5fdcabcc"
+      },
+      {
+        "path": "2017/04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2017-04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 523760,
+        "sha256": "ae059544a80eb41af5f0308208c1cfd15ca1104ad09d78661397f93e8bf3b98e"
+      },
+      {
+        "path": "2017/04-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2017-04-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 534500,
+        "sha256": "be689f1abc6f2940ce1c27ed0b35ec2b104916db174d39a0f7452f84149aa60d"
+      },
+      {
+        "path": "2017/09-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "file": "pradushan-2017-09-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "bytes": 443189,
+        "sha256": "7265cc6a05ab3f8d6db83c58b0c5a28d0a6cd663d60ec049dd7fd4ba927526e2"
+      },
+      {
+        "path": "2017/09-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2017-09-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 544555,
+        "sha256": "51f4c93879de6d95af6f43ea482bb3a7ce6295db6defbb9d3db42d3abbb87f3b"
+      },
+      {
+        "path": "2017/11-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2017-11-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 573901,
+        "sha256": "95318392da8a8f1c22b3f88938eb441b49cd809c6aa5d1223046d69d0a6ce747"
+      },
+      {
+        "path": "2017/12-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "file": "pradushan-2017-12-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "bytes": 535510,
+        "sha256": "a41904954fc1f69ceab498ea6402ce2213bd6f54051a7e39d872bc4b41190b62"
+      },
+      {
+        "path": "2018/01-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "file": "pradushan-2018-01-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "bytes": 531259,
+        "sha256": "cd80511411516808b5162d5fbbcffd108b88ffbaf6cf6a28d8cf6a97caaaa790"
+      },
+      {
+        "path": "2018/01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2018-01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 549303,
+        "sha256": "7c5a1a4ceda8adfefe8c132ed4f285e94525d54a0f7f54371f13ec80eab63172"
+      },
+      {
+        "path": "2018/01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2018-01-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 579195,
+        "sha256": "2324dfe4329c6cbf446ce073b373052201f00ab82c86ac55c21b0195b1ad1e0b"
+      },
+      {
+        "path": "2018/03-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "file": "pradushan-2018-03-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "bytes": 479197,
+        "sha256": "33206f792a7b00edad5aca9e9b2de4aa6b46883bf9e323c3d68d130ca3f4bb5e"
+      },
+      {
+        "path": "2018/03-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2018-03-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 573621,
+        "sha256": "c5760040e8c7d9e67e494d199b8515f4d393ebe696d5f6e7e25db92a0549bc26"
+      },
+      {
+        "path": "2018/04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2018-04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 544563,
+        "sha256": "9fe788f3124e199a4b112010f037f2ee05fc5cf7a1a6f246b786ff55271729f6"
+      },
+      {
+        "path": "2018/09-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "file": "pradushan-2018-09-Delhi-CRRI Mathura Road, Delhi - IMD.csv",
+        "bytes": 468259,
+        "sha256": "c01674f00be059a091813c90d84a98df965bd3a6679fb9d06efb875926dc15ce"
+      },
+      {
+        "path": "2018/10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "file": "pradushan-2018-10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+        "bytes": 533602,
+        "sha256": "254de4a43fed65e69dacc746606fe391dea153b07cae5a40f80017efda6a843c"
+      },
+      {
+        "path": "2018/10-Delhi-Shadipur, Delhi - CPCB.csv",
+        "file": "pradushan-2018-10-Delhi-Shadipur, Delhi - CPCB.csv",
+        "bytes": 568050,
+        "sha256": "69fff982cda138522a7f2829bf38a8a5320911095e9cb560d976e6a00df4d5a1"
+      }
+    ]
+  },
+  "early_single_clock": [
+    {
+      "id": "site_113",
+      "year": 2016,
+      "day": "2016-03-08",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 27896,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.02593750000000128
+    },
+    {
+      "id": "site_113",
+      "year": 2016,
+      "day": "2016-08-27",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 27896,
+      "n": 95,
+      "agree": 95,
+      "mae": 0.027368421052632118
+    },
+    {
+      "id": "site_113",
+      "year": 2016,
+      "day": "2016-01-15",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 27896,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.025833333333332487
+    },
+    {
+      "id": "site_122",
+      "year": 2016,
+      "day": "2016-04-18",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 23591,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.0034374999999999822
+    },
+    {
+      "id": "site_122",
+      "year": 2016,
+      "day": "2016-10-26",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 23591,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.0025000000000000946
+    },
+    {
+      "id": "site_122",
+      "year": 2016,
+      "day": "2016-01-15",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 23591,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.004375000000000166
+    },
+    {
+      "id": "site_113",
+      "year": 2017,
+      "day": "2017-04-05",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 24494,
+      "n": 95,
+      "agree": 95,
+      "mae": 0.025157894736842
+    },
+    {
+      "id": "site_113",
+      "year": 2017,
+      "day": "2017-11-06",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 24494,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.0
+    },
+    {
+      "id": "site_113",
+      "year": 2017,
+      "day": "2017-01-15",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 24494,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.024479166666668384
+    },
+    {
+      "id": "site_122",
+      "year": 2017,
+      "day": "2017-04-07",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 31841,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.004062500000000154
+    },
+    {
+      "id": "site_122",
+      "year": 2017,
+      "day": "2017-09-30",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 31841,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.004062500000000154
+    },
+    {
+      "id": "site_122",
+      "year": 2017,
+      "day": "2017-01-15",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 31841,
+      "n": 59,
+      "agree": 59,
+      "mae": 0.004576271186440851
+    },
+    {
+      "id": "site_103",
+      "year": 2017,
+      "day": "2017-09-30",
+      "research_name": "CRRI Mathura Road",
+      "matched_rows_in_year": 9665,
+      "n": 91,
+      "agree": 91,
+      "mae": 0.022967032967032536
+    },
+    {
+      "id": "site_103",
+      "year": 2017,
+      "day": "2017-12-13",
+      "research_name": "CRRI Mathura Road",
+      "matched_rows_in_year": 9665,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.023645833333334032
+    },
+    {
+      "id": "site_103",
+      "year": 2017,
+      "day": "2017-01-15",
+      "research_name": "CRRI Mathura Road",
+      "matched_rows_in_year": 9665,
+      "n": 0,
+      "agree": 0,
+      "mae": null
+    },
+    {
+      "id": "site_5393",
+      "year": 2017,
+      "day": "2017-01-15",
+      "research_name": "Chandni Chowk",
+      "matched_rows_in_year": 0,
+      "n": 0,
+      "agree": 0,
+      "mae": null
+    },
+    {
+      "id": "site_113",
+      "year": 2018,
+      "day": "2018-03-21",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 32354,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.0
+    },
+    {
+      "id": "site_113",
+      "year": 2018,
+      "day": "2018-10-06",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 32354,
+      "n": 84,
+      "agree": 84,
+      "mae": 0.0
+    },
+    {
+      "id": "site_113",
+      "year": 2018,
+      "day": "2018-01-15",
+      "research_name": "Shadipur",
+      "matched_rows_in_year": 32354,
+      "n": 93,
+      "agree": 93,
+      "mae": 0.0
+    },
+    {
+      "id": "site_122",
+      "year": 2018,
+      "day": "2018-04-02",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 33137,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.0
+    },
+    {
+      "id": "site_122",
+      "year": 2018,
+      "day": "2018-10-04",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 33137,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.0
+    },
+    {
+      "id": "site_122",
+      "year": 2018,
+      "day": "2018-01-15",
+      "research_name": "Mandir Marg",
+      "matched_rows_in_year": 33137,
+      "n": 96,
+      "agree": 92,
+      "mae": 2.7708333333333335
+    },
+    {
+      "id": "site_103",
+      "year": 2018,
+      "day": "2018-03-26",
+      "research_name": "CRRI Mathura Road",
+      "matched_rows_in_year": 32559,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.026354166666665717
+    },
+    {
+      "id": "site_103",
+      "year": 2018,
+      "day": "2018-09-30",
+      "research_name": "CRRI Mathura Road",
+      "matched_rows_in_year": 32559,
+      "n": 96,
+      "agree": 96,
+      "mae": 0.026874999999999687
+    },
+    {
+      "id": "site_103",
+      "year": 2018,
+      "day": "2018-01-15",
+      "research_name": "CRRI Mathura Road",
+      "matched_rows_in_year": 32559,
+      "n": 89,
+      "agree": 85,
+      "mae": 0.11730337078651787
+    },
+    {
+      "id": "site_5393",
+      "year": 2018,
+      "day": "2018-01-15",
+      "research_name": "Chandni Chowk",
+      "matched_rows_in_year": 0,
+      "n": 0,
+      "agree": 0,
+      "mae": null
+    }
+  ],
+  "official_hourly_by_station": [
+    {
+      "id": "site_103",
+      "name": "CRRI Mathura Road, Delhi - IMD",
+      "archive_path": "/Raw_data/1Hr/2022/site_103_1Hr.csv",
+      "file": "site_103-2022-official-hour.csv",
+      "sha256": "264eb79b2d65290731597ac379351d217ad0156ecbdc122aff63d8004a18b33d",
+      "units": [
+        "Timestamp",
+        "PM2.5 (\u00b5g/m\u00b3)",
+        "PM10 (\u00b5g/m\u00b3)",
+        "NO (\u00b5g/m\u00b3)",
+        "NO2 (\u00b5g/m\u00b3)",
+        "NOx (ppb)",
+        "NH3 (\u00b5g/m\u00b3)",
+        "SO2 (\u00b5g/m\u00b3)",
+        "CO (mg/m\u00b3)",
+        "Ozone (\u00b5g/m\u00b3)",
+        "Benzene (\u00b5g/m\u00b3)",
+        "Toluene (\u00b5g/m\u00b3)",
+        "Xylene (\u00b5g/m\u00b3)",
+        "O Xylene (\u00b5g/m\u00b3)",
+        "Eth-Benzene (\u00b5g/m\u00b3)",
+        "MP-Xylene (\u00b5g/m\u00b3)",
+        "AT (\u00b0C)",
+        "RH (%)",
+        "WS (m/s)",
+        "WD (deg)",
+        "RF (mm)",
+        "TOT-RF (mm)",
+        "SR (W/mt2)",
+        "BP (mmHg)",
+        "VWS (m/s)"
+      ],
+      "results": [
+        {
+          "date": "2022-04-02",
+          "n": 24,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 24,
+            "local_end": 0
+          },
+          "mae": {
+            "utc_start": 68.90520833333333,
+            "utc_end": 66.06906249999999,
+            "local_start": 0.0022916666666690233,
+            "local_end": 3.9628124999999996
+          }
+        },
+        {
+          "date": "2022-10-02",
+          "n": 24,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 24,
+            "local_end": 0
+          },
+          "mae": {
+            "utc_start": 28.698333333333338,
+            "utc_end": 27.046458333333334,
+            "local_start": 0.002291666666667395,
+            "local_end": 2.969062500000001
+          }
+        }
+      ]
+    },
+    {
+      "id": "site_113",
+      "name": "Shadipur, Delhi - CPCB",
+      "archive_path": "/Raw_data/1Hr/2022/site_113_1Hr.csv",
+      "file": "site_113-2022-official-hour.csv",
+      "sha256": "2fed5b8057ce1992a0d135f9012d99e24a065f24d425504ab801c567d4f85d12",
+      "units": [
+        "Timestamp",
+        "PM2.5 (\u00b5g/m\u00b3)",
+        "PM10 (\u00b5g/m\u00b3)",
+        "NO (\u00b5g/m\u00b3)",
+        "NO2 (\u00b5g/m\u00b3)",
+        "NOx (ppb)",
+        "NH3 (\u00b5g/m\u00b3)",
+        "SO2 (\u00b5g/m\u00b3)",
+        "CO (mg/m\u00b3)",
+        "Ozone (\u00b5g/m\u00b3)",
+        "Benzene (\u00b5g/m\u00b3)",
+        "Toluene (\u00b5g/m\u00b3)",
+        "Xylene (\u00b5g/m\u00b3)",
+        "O Xylene (\u00b5g/m\u00b3)",
+        "Eth-Benzene (\u00b5g/m\u00b3)",
+        "MP-Xylene (\u00b5g/m\u00b3)",
+        "AT (\u00b0C)",
+        "RH (%)",
+        "WS (m/s)",
+        "WD (deg)",
+        "RF (mm)",
+        "TOT-RF (mm)",
+        "SR (W/mt2)",
+        "BP (mmHg)",
+        "VWS (m/s)"
+      ],
+      "results": [
+        {
+          "date": "2022-03-26",
+          "n": 21,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 21,
+            "local_end": 0
+          },
+          "mae": {
+            "utc_start": 20.009047619047617,
+            "utc_end": 19.72738095238095,
+            "local_start": 0.002142857142856886,
+            "local_end": 5.023809523809523
+          }
+        },
+        {
+          "date": "2022-10-08",
+          "n": 22,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 22,
+            "local_end": 2
+          },
+          "mae": {
+            "utc_start": 9.876818181818182,
+            "utc_end": 9.711590909090908,
+            "local_start": 0.0022727272727272245,
+            "local_end": 1.2870454545454548
+          }
+        }
+      ]
+    },
+    {
+      "id": "site_122",
+      "name": "Mandir Marg, Delhi - DPCC",
+      "archive_path": "/Raw_data/1Hr/2022/site_122_1Hr.csv",
+      "file": "site_122-2022-official-hour.csv",
+      "sha256": "952e3c981b9a80793b29a9d00df9c363650491225d23bc71389b01413a5004b5",
+      "units": [
+        "Timestamp",
+        "PM2.5 (\u00b5g/m\u00b3)",
+        "PM10 (\u00b5g/m\u00b3)",
+        "NO (\u00b5g/m\u00b3)",
+        "NO2 (\u00b5g/m\u00b3)",
+        "NOx (ppb)",
+        "NH3 (\u00b5g/m\u00b3)",
+        "SO2 (\u00b5g/m\u00b3)",
+        "CO (mg/m\u00b3)",
+        "Ozone (\u00b5g/m\u00b3)",
+        "Benzene (\u00b5g/m\u00b3)",
+        "Toluene (\u00b5g/m\u00b3)",
+        "Xylene (\u00b5g/m\u00b3)",
+        "O Xylene (\u00b5g/m\u00b3)",
+        "Eth-Benzene (\u00b5g/m\u00b3)",
+        "MP-Xylene (\u00b5g/m\u00b3)",
+        "AT (\u00b0C)",
+        "RH (%)",
+        "WS (m/s)",
+        "WD (deg)",
+        "RF (mm)",
+        "TOT-RF (mm)",
+        "SR (W/mt2)",
+        "BP (mmHg)",
+        "VWS (m/s)"
+      ],
+      "results": [
+        {
+          "date": "2022-03-30",
+          "n": 24,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 24,
+            "local_end": 0
+          },
+          "mae": {
+            "utc_start": 40.854166666666664,
+            "utc_end": 40.572916666666664,
+            "local_start": 0.0,
+            "local_end": 4.010416666666667
+          }
+        },
+        {
+          "date": "2022-10-18",
+          "n": 24,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 24,
+            "local_end": 1
+          },
+          "mae": {
+            "utc_start": 18.25,
+            "utc_end": 18.5625,
+            "local_start": 0.0,
+            "local_end": 2.6666666666666665
+          }
+        }
+      ]
+    },
+    {
+      "id": "site_5393",
+      "name": "Chandni Chowk, Delhi - IITM",
+      "archive_path": "/Raw_data/1Hr/2022/site_5393_1Hr.csv",
+      "file": "site_5393-2022-official-hour.csv",
+      "sha256": "bd811d3ba0511574b0553f654296ecdc760f52aa2fb41a365282db276e2bf3b1",
+      "units": [
+        "Timestamp",
+        "PM2.5 (\u00b5g/m\u00b3)",
+        "PM10 (\u00b5g/m\u00b3)",
+        "NO (\u00b5g/m\u00b3)",
+        "NO2 (\u00b5g/m\u00b3)",
+        "NOx (ppb)",
+        "NH3 (\u00b5g/m\u00b3)",
+        "SO2 (\u00b5g/m\u00b3)",
+        "CO (mg/m\u00b3)",
+        "Ozone (\u00b5g/m\u00b3)",
+        "Benzene (\u00b5g/m\u00b3)",
+        "Toluene (\u00b5g/m\u00b3)",
+        "Xylene (\u00b5g/m\u00b3)",
+        "O Xylene (\u00b5g/m\u00b3)",
+        "Eth-Benzene (\u00b5g/m\u00b3)",
+        "MP-Xylene (\u00b5g/m\u00b3)",
+        "AT (\u00b0C)",
+        "RH (%)",
+        "WS (m/s)",
+        "WD (deg)",
+        "RF (mm)",
+        "TOT-RF (mm)",
+        "SR (W/mt2)",
+        "BP (mmHg)",
+        "VWS (m/s)"
+      ],
+      "results": [
+        {
+          "date": "2022-02-20",
+          "n": 19,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 19,
+            "local_end": 0
+          },
+          "mae": {
+            "utc_start": 21.313157894736843,
+            "utc_end": 20.507105263157893,
+            "local_start": 0.002894736842104126,
+            "local_end": 7.184473684210526
+          }
+        },
+        {
+          "date": "2022-05-28",
+          "n": 19,
+          "within": {
+            "utc_start": 0,
+            "utc_end": 0,
+            "local_start": 19,
+            "local_end": 0
+          },
+          "mae": {
+            "utc_start": 25.169736842105262,
+            "utc_end": 24.271052631578947,
+            "local_start": 0.002631578947372011,
+            "local_end": 5.346052631578944
+          }
+        }
+      ]
+    }
+  ],
+  "official_hourly_pooled": {
+    "utc_start": 0,
+    "utc_end": 0,
+    "local_start": 177,
+    "local_end": 3,
+    "total": 177
+  },
+  "bulletin_samples": [
+    {
+      "file": "2016-03-02.pdf",
+      "date": "2016-03-02",
+      "page": 1,
+      "header": "Air Quality Index on Mar 02, 2016 @ 04:00 PM (Average of past 24 hours) City Air Quality Index Value Prominent",
+      "aqi": 334,
+      "sha256": "fbd4ed86e5f08355be4f2446302da5463296bb6a25c5b711f503403a321aa1fc",
+      "compiled_aqi": 334
+    },
+    {
+      "file": "2017-03-02.pdf",
+      "date": "2017-03-02",
+      "page": 1,
+      "header": "Air Quality Index on Mar 02, 2017 @ 04:00 PM (Average of past 24 hours) City Air Quality Index Value Prominent",
+      "aqi": 259,
+      "sha256": "c2d4d6b10591b17fd269a3517268329d6dd08189e41fa7e6cb92e835268124b0",
+      "compiled_aqi": 259
+    },
+    {
+      "file": "2018-03-02.pdf",
+      "date": "2018-03-02",
+      "page": 2,
+      "header": "Air Quality Index on Mar 02, 2018 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 245,
+      "sha256": "323f1fe91d294a97603289607f1e4d10dff0fb912e3ebd049d2a2faa66227a03",
+      "compiled_aqi": 245
+    },
+    {
+      "file": "2019-03-02.pdf",
+      "date": "2019-03-02",
+      "page": 2,
+      "header": "Air Quality Index on Mar 02, 2019 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 217,
+      "sha256": "4672fea17269601c29520b7c730e0329e077e6c8baef2bea21c2b2affe7c2468",
+      "compiled_aqi": 217
+    },
+    {
+      "file": "2020-03-02.pdf",
+      "date": "2020-03-02",
+      "page": 2,
+      "header": "Air Quality Index on Mar 02, 2020 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 205,
+      "sha256": "991246c47fb164a4647478410de55c74857d1d3c3c9989ad0cc8910d78a55149",
+      "compiled_aqi": 205
+    },
+    {
+      "file": "2021-03-02.pdf",
+      "date": "2021-03-02",
+      "page": 3,
+      "header": "Air Quality Index on Mar 02, 2021 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 175,
+      "sha256": "4293a40eee24217711d5bfa928175ebbbad25ccb57f058ca506d05ff82af369a",
+      "compiled_aqi": 175
+    },
+    {
+      "file": "2022-03-02.pdf",
+      "date": "2022-03-02",
+      "page": 4,
+      "header": "Air Quality Index on Mar 02, 2022 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 225,
+      "sha256": "391e086b5004de9fc2c63393334075a444d0125ce2ab3535ba14eb353cf87f7f",
+      "compiled_aqi": 225
+    },
+    {
+      "file": "2023-03-02.pdf",
+      "date": "2023-03-02",
+      "page": 5,
+      "header": "Air Quality Index on Mar 02, 2023 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 226,
+      "sha256": "4f2c422642490af9488e501973b9abd0f69bb68d0b75a261022c4fd983e843b3",
+      "compiled_aqi": 226
+    },
+    {
+      "file": "2024-03-02.pdf",
+      "date": "2024-03-02",
+      "page": 4,
+      "header": "Air Quality Index on Mar 02, 2024 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 117,
+      "sha256": "fe5974974fc7f843546a0716763df59dffd906e00bc2c913f2dee41b5fbf4251",
+      "compiled_aqi": 117
+    },
+    {
+      "file": "2025-03-02.pdf",
+      "date": "2025-03-02",
+      "page": 4,
+      "header": "Air Quality Index on Mar 02, 2025 @ 4 PM (Average of past 24 hours) S.No City Air Quality Index Value Prominen",
+      "aqi": 125,
+      "sha256": "ef8607df972966779cc4b07cb2222932493a55d0771e0298b3dd95088bef2118",
+      "compiled_aqi": 125
+    }
+  ],
+  "gap_decisions": [
+    {
+      "date": "2016-03-09",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-03-09.pdf",
+      "hash": "7f9e270a4d547a12d66521f932dd6a7465f0168c63bda94c2d9453dbb2a53422",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-03-11",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-03-11.pdf",
+      "hash": "dd6033da8cfd9b1231c294c9e4714a8d1ac836fdce85761856bb8a5af116dc8f",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-03-13",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-03-13.pdf",
+      "hash": "bb77795cab0f46663ede48f5ff0fb3ead9e3b65b36800024ee7e1f21ab769030",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-03-14",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-03-14.pdf",
+      "hash": "90dd4dff84e859375b75a35838001a6cf772c9311ffb886a96e2732bf69bacd5",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-06-06",
+      "status": "national original unresolved",
+      "file": null,
+      "hash": null,
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-07-04",
+      "status": "official date-linked outage notice",
+      "file": "2016-07-04.pdf",
+      "hash": "154542f01dea16c82d8644485fea1b2e3b2f18024a8cf5cd1a859df2947a1cea",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-07-21",
+      "status": "official date-linked outage notice",
+      "file": "2016-07-21.pdf",
+      "hash": "503670d8234ae6a7b27623f76f8852a1a13d7ea22ccf6a910412cc05a4b2dcfa",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-07-22",
+      "status": "official date-linked outage notice",
+      "file": "2016-07-22.pdf",
+      "hash": "ce1d24170dd3958501f16eeefc8060ba0a86de0c8fb8519200ea257455888b97",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-07-23",
+      "status": "official date-linked outage notice",
+      "file": "2016-07-23.pdf",
+      "hash": "12c654a1d6a3a7b2f1d96d2d2d4ca6e167fb285bb58f3a5a0bf9af0474a5ebd9",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-07-24",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-07-24.pdf",
+      "hash": "91a2142fbede9ac04fad1c10681dad618b7760cb653d1a08f1c13395dc873671",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-07-25",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-07-25.pdf",
+      "hash": "76b4bcc8c1cae4ae2a573b853d634071fefc39d3119aa5081562a947d324d254",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2016-08-04",
+      "status": "delhi unavailable in national bulletin",
+      "file": "2016-08-04.pdf",
+      "hash": "d75b214294b0bfac0821fdd092e3e02e46af0f1f5bb0d618d1fec566cfe3035c",
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2017-06-18",
+      "status": "national original unresolved",
+      "file": null,
+      "hash": null,
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2017-10-14",
+      "status": "national original unresolved",
+      "file": null,
+      "hash": null,
+      "national_aqi": null,
+      "regional_aqi": null
+    },
+    {
+      "date": "2025-01-01",
+      "status": "official regional 4 PM corroboration only",
+      "file": "2025-01-01-regional.pdf",
+      "hash": "b95093f7ced534ce58cd237b27081e1fc0c0859ac741541f7ca054c4e0166767",
+      "national_aqi": null,
+      "regional_aqi": 328
+    }
+  ],
+  "archive_date_search": [
+    {
+      "day": "2016-03-02",
+      "status": 200,
+      "final_url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160302.pdf",
+      "size": 11194,
+      "hash": "fbd4ed86e5f08355be4f2446302da5463296bb6a25c5b711f503403a321aa1fc",
+      "links": []
+    },
+    {
+      "day": "2016-06-06",
+      "status": 200,
+      "final_url": "https://cpcb.gov.in/pdf.php",
+      "size": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "links": []
+    },
+    {
+      "day": "2017-06-18",
+      "status": 200,
+      "final_url": "https://cpcb.gov.in/pdf.php",
+      "size": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "links": []
+    },
+    {
+      "day": "2017-10-14",
+      "status": 200,
+      "final_url": "https://cpcb.gov.in/pdf.php",
+      "size": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "links": []
+    },
+    {
+      "day": "2025-01-01",
+      "status": 200,
+      "final_url": "https://cpcb.gov.in/pdf.php",
+      "size": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "links": []
+    }
+  ],
+  "retrieval": [
+    {
+      "name": "2016-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160302.pdf",
+      "status": 200,
+      "bytes": 11194,
+      "sha256": "fbd4ed86e5f08355be4f2446302da5463296bb6a25c5b711f503403a321aa1fc"
+    },
+    {
+      "name": "2016-03-09.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160309.pdf",
+      "status": 200,
+      "bytes": 8921,
+      "sha256": "7f9e270a4d547a12d66521f932dd6a7465f0168c63bda94c2d9453dbb2a53422"
+    },
+    {
+      "name": "2016-03-09-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-09032016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-09032016.pdf"
+    },
+    {
+      "name": "2016-03-11.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160311.pdf",
+      "status": 200,
+      "bytes": 8963,
+      "sha256": "dd6033da8cfd9b1231c294c9e4714a8d1ac836fdce85761856bb8a5af116dc8f"
+    },
+    {
+      "name": "2016-03-11-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-11032016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-11032016.pdf"
+    },
+    {
+      "name": "2016-03-13.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160313.pdf",
+      "status": 200,
+      "bytes": 8517,
+      "sha256": "bb77795cab0f46663ede48f5ff0fb3ead9e3b65b36800024ee7e1f21ab769030"
+    },
+    {
+      "name": "2016-03-13-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-13032016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-13032016.pdf"
+    },
+    {
+      "name": "2016-03-14.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160314.pdf",
+      "status": 200,
+      "bytes": 9170,
+      "sha256": "90dd4dff84e859375b75a35838001a6cf772c9311ffb886a96e2732bf69bacd5"
+    },
+    {
+      "name": "2016-03-14-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-14032016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-14032016.pdf"
+    },
+    {
+      "name": "2016-06-06.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160606.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160606.pdf"
+    },
+    {
+      "name": "2016-06-06-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-06062016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-06062016.pdf"
+    },
+    {
+      "name": "2016-07-04.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160704.pdf",
+      "status": 200,
+      "bytes": 45031,
+      "sha256": "154542f01dea16c82d8644485fea1b2e3b2f18024a8cf5cd1a859df2947a1cea"
+    },
+    {
+      "name": "2016-07-04-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-04072016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-04072016.pdf"
+    },
+    {
+      "name": "2016-07-21.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160721.pdf",
+      "status": 200,
+      "bytes": 61149,
+      "sha256": "503670d8234ae6a7b27623f76f8852a1a13d7ea22ccf6a910412cc05a4b2dcfa"
+    },
+    {
+      "name": "2016-07-21-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-21072016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-21072016.pdf"
+    },
+    {
+      "name": "2016-07-22.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160722.pdf",
+      "status": 200,
+      "bytes": 45031,
+      "sha256": "ce1d24170dd3958501f16eeefc8060ba0a86de0c8fb8519200ea257455888b97"
+    },
+    {
+      "name": "2016-07-22-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-22072016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-22072016.pdf"
+    },
+    {
+      "name": "2016-07-23.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160723.pdf",
+      "status": 200,
+      "bytes": 959,
+      "sha256": "12c654a1d6a3a7b2f1d96d2d2d4ca6e167fb285bb58f3a5a0bf9af0474a5ebd9"
+    },
+    {
+      "name": "2016-07-23-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-23072016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-23072016.pdf"
+    },
+    {
+      "name": "2016-07-24.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160724.pdf",
+      "status": 200,
+      "bytes": 7724,
+      "sha256": "91a2142fbede9ac04fad1c10681dad618b7760cb653d1a08f1c13395dc873671"
+    },
+    {
+      "name": "2016-07-24-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-24072016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-24072016.pdf"
+    },
+    {
+      "name": "2016-07-25.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160725.pdf",
+      "status": 200,
+      "bytes": 8169,
+      "sha256": "76b4bcc8c1cae4ae2a573b853d634071fefc39d3119aa5081562a947d324d254"
+    },
+    {
+      "name": "2016-07-25-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-25072016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-25072016.pdf"
+    },
+    {
+      "name": "2016-08-04.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20160804.pdf",
+      "status": 200,
+      "bytes": 8295,
+      "sha256": "d75b214294b0bfac0821fdd092e3e02e46af0f1f5bb0d618d1fec566cfe3035c"
+    },
+    {
+      "name": "2016-08-04-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-04082016.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-04082016.pdf"
+    },
+    {
+      "name": "2017-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20170302.pdf",
+      "status": 200,
+      "bytes": 14669,
+      "sha256": "c2d4d6b10591b17fd269a3517268329d6dd08189e41fa7e6cb92e835268124b0"
+    },
+    {
+      "name": "2017-06-18.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20170618.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20170618.pdf"
+    },
+    {
+      "name": "2017-06-18-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-18062017.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-18062017.pdf"
+    },
+    {
+      "name": "2017-10-14.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20171014.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20171014.pdf"
+    },
+    {
+      "name": "2017-10-14-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-14102017.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/uploads/AQM/AQ-NCR-14102017.pdf"
+    },
+    {
+      "name": "2018-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20180302.pdf",
+      "status": 200,
+      "bytes": 28698,
+      "sha256": "323f1fe91d294a97603289607f1e4d10dff0fb912e3ebd049d2a2faa66227a03"
+    },
+    {
+      "name": "2019-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20190302.pdf",
+      "status": 200,
+      "bytes": 38638,
+      "sha256": "4672fea17269601c29520b7c730e0329e077e6c8baef2bea21c2b2affe7c2468"
+    },
+    {
+      "name": "2020-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20200302.pdf",
+      "status": 200,
+      "bytes": 42541,
+      "sha256": "991246c47fb164a4647478410de55c74857d1d3c3c9989ad0cc8910d78a55149"
+    },
+    {
+      "name": "2021-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20210302.pdf",
+      "status": 200,
+      "bytes": 51121,
+      "sha256": "4293a40eee24217711d5bfa928175ebbbad25ccb57f058ca506d05ff82af369a"
+    },
+    {
+      "name": "2022-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20220302.pdf",
+      "status": 200,
+      "bytes": 58744,
+      "sha256": "391e086b5004de9fc2c63393334075a444d0125ce2ab3535ba14eb353cf87f7f"
+    },
+    {
+      "name": "2023-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20230302.pdf",
+      "status": 200,
+      "bytes": 73434,
+      "sha256": "4f2c422642490af9488e501973b9abd0f69bb68d0b75a261022c4fd983e843b3"
+    },
+    {
+      "name": "2024-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20240302.pdf",
+      "status": 200,
+      "bytes": 55220,
+      "sha256": "fe5974974fc7f843546a0716763df59dffd906e00bc2c913f2dee41b5fbf4251"
+    },
+    {
+      "name": "2025-01-01.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20250101.pdf",
+      "status": 404,
+      "issue": "404 Client Error: Not Found for url: https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20250101.pdf"
+    },
+    {
+      "name": "2025-01-01-regional.pdf",
+      "url": "https://cpcb.gov.in/uploads/AQM/AQ-NCR-01012025.pdf",
+      "status": 200,
+      "bytes": 774995,
+      "sha256": "b95093f7ced534ce58cd237b27081e1fc0c0859ac741541f7ca054c4e0166767"
+    },
+    {
+      "name": "2025-03-02.pdf",
+      "url": "https://cpcb.gov.in/upload/Downloads/AQI_Bulletin_20250302.pdf",
+      "status": 200,
+      "bytes": 51756,
+      "sha256": "ef8607df972966779cc4b07cb2222932493a55d0771e0298b3dd95088bef2118"
+    },
+    {
+      "name": "cpcb-air-quality-2016.parquet",
+      "url": "https://github.com/Vonter/india-cpcb-aqi/releases/download/2016/cpcb-air-quality-2016.parquet",
+      "status": 200,
+      "bytes": 49409311,
+      "sha256": "b2b55d7bfb4efa6338e46386b50bbde88a1a8c15fc45eb1bbf84f12cfb516a45"
+    },
+    {
+      "name": "cpcb-air-quality-2017.parquet",
+      "url": "https://github.com/Vonter/india-cpcb-aqi/releases/download/2017/cpcb-air-quality-2017.parquet",
+      "status": 200,
+      "bytes": 106626141,
+      "sha256": "50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d"
+    },
+    {
+      "name": "cpcb-air-quality-2018.parquet",
+      "url": "https://github.com/Vonter/india-cpcb-aqi/releases/download/2018/cpcb-air-quality-2018.parquet",
+      "status": 200,
+      "bytes": 190158032,
+      "sha256": "dbfc4c576af092166fc904c181b51e36bc8f5f63b9050d99a47346a1932f6aa5"
+    },
+    {
+      "name": "early-reference.rar",
+      "url": "https://data.mendeley.com/public-files/datasets/snp7sbkb36/files/54e4f9e8-eadd-49dd-a535-319b1744bdee/file_downloaded",
+      "status": 200,
+      "bytes": 9953987,
+      "sha256": "945d1ac96ff5a114f45cf76988640928b41795046002def8a1a9e7215cf62fed"
+    },
+    {
+      "name": "labels.parquet",
+      "url": "https://raw.githubusercontent.com/urbanemissionsinfo/AQI_bulletins/7795b59c3db79045fe36e52494a95c52713863a3/data/Processed/aqi-bulletins.parquet",
+      "status": 200,
+      "bytes": 1907548,
+      "sha256": "6e31822c2eb033d8e507f044e84d2d68b81c1ea0f321c4eefc4bafb2317d78f8"
+    }
+  ],
+  "additional_sources": [
+    [
+      "archive_index",
+      "https://cpcb.gov.in/AQI_Bulletin.php",
+      "archive_index.html",
+      313157,
+      "4b1733af32d25739c5ed6384d7946c4a0ddab2f7b84c0a93168c8d440ea68cbe"
+    ],
+    [
+      "archive_index2",
+      "https://cpcb.gov.in/aqi-bulletin/",
+      "archive_index2.html",
+      313987,
+      "b0a11b2ad541c3c487675828b0f55677dec809576b75f2a2f3a0b7e837d1681a"
+    ],
+    [
+      "zenodo",
+      "https://zenodo.org/records/7595761/files/cpcb_delhi_data_2006-2018-raw-cleaned.rar",
+      "zenodo.rar",
+      15204086,
+      "e6714e1b5d01a1157e8d471d3d355d0ca874ad68b63491c099dd24b4f704e4d4"
+    ],
+    [
+      "agency-audit",
+      "https://health.delhi.gov.in/sites/default/files/Health/circulars-orders/air_pollution_monitoring_and_management.pdf",
+      "agency-audit.pdf",
+      1606487,
+      "d838629c7913d96bfb4c5e2ab2548f1788245381555b284bcdc836b9945961d1"
+    ],
+    [
+      "assembly",
+      "https://delhiassembly.delhi.gov.in/sites/default/files/2026-04/pollutionn.pdf",
+      "assembly.pdf",
+      4738254,
+      "eeb47d277058c1ba27be12431dcfe667f5bc29b34e3c6eb0abb7b871ccbb895c"
+    ],
+    [
+      "directory",
+      "https://raw.githubusercontent.com/Vonter/india-cpcb-aqi/main/stations.json",
+      "404 Client Error: Not Found for url: https://raw.githubusercontent.com/Vonter/india-cpcb-aqi/main/stations.json"
+    ]
+  ],
+  "cache_file_counts_and_bytes": {
+    ".html": [
+      12,
+      627234
+    ],
+    ".pdf": [
+      26,
+      7809775
+    ],
+    ".json": [
+      12,
+      101894
+    ],
+    ".parquet": [
+      4,
+      348101032
+    ],
+    ".rar": [
+      2,
+      25158073
+    ],
+    ".csv": [
+      28,
+      17179943
+    ],
+    ".xlsx": [
+      50,
+      280300
+    ]
+  },
+  "cache_sha256": {
+    "2016-03-02-form.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2016-03-02-official-search.pdf": "fbd4ed86e5f08355be4f2446302da5463296bb6a25c5b711f503403a321aa1fc",
+    "2016-03-02-search.html": "3b9cf60c0054ea86088ccf3fa9b831eba419d0ea2d653fecb13ebcb68154afd1",
+    "2016-03-02.pdf": "fbd4ed86e5f08355be4f2446302da5463296bb6a25c5b711f503403a321aa1fc",
+    "2016-03-09.pdf": "7f9e270a4d547a12d66521f932dd6a7465f0168c63bda94c2d9453dbb2a53422",
+    "2016-03-11.pdf": "dd6033da8cfd9b1231c294c9e4714a8d1ac836fdce85761856bb8a5af116dc8f",
+    "2016-03-13.pdf": "bb77795cab0f46663ede48f5ff0fb3ead9e3b65b36800024ee7e1f21ab769030",
+    "2016-03-14.pdf": "90dd4dff84e859375b75a35838001a6cf772c9311ffb886a96e2732bf69bacd5",
+    "2016-06-06-form.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2016-06-06-search.html": "3b9cf60c0054ea86088ccf3fa9b831eba419d0ea2d653fecb13ebcb68154afd1",
+    "2016-07-04.pdf": "154542f01dea16c82d8644485fea1b2e3b2f18024a8cf5cd1a859df2947a1cea",
+    "2016-07-21.pdf": "503670d8234ae6a7b27623f76f8852a1a13d7ea22ccf6a910412cc05a4b2dcfa",
+    "2016-07-22.pdf": "ce1d24170dd3958501f16eeefc8060ba0a86de0c8fb8519200ea257455888b97",
+    "2016-07-23.pdf": "12c654a1d6a3a7b2f1d96d2d2d4ca6e167fb285bb58f3a5a0bf9af0474a5ebd9",
+    "2016-07-24.pdf": "91a2142fbede9ac04fad1c10681dad618b7760cb653d1a08f1c13395dc873671",
+    "2016-07-25.pdf": "76b4bcc8c1cae4ae2a573b853d634071fefc39d3119aa5081562a947d324d254",
+    "2016-08-04.pdf": "d75b214294b0bfac0821fdd092e3e02e46af0f1f5bb0d618d1fec566cfe3035c",
+    "2017-03-02.pdf": "c2d4d6b10591b17fd269a3517268329d6dd08189e41fa7e6cb92e835268124b0",
+    "2017-06-18-form.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2017-06-18-search.html": "3b9cf60c0054ea86088ccf3fa9b831eba419d0ea2d653fecb13ebcb68154afd1",
+    "2017-10-14-form.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2017-10-14-search.html": "3b9cf60c0054ea86088ccf3fa9b831eba419d0ea2d653fecb13ebcb68154afd1",
+    "2018-03-02.pdf": "323f1fe91d294a97603289607f1e4d10dff0fb912e3ebd049d2a2faa66227a03",
+    "2019-03-02.pdf": "4672fea17269601c29520b7c730e0329e077e6c8baef2bea21c2b2affe7c2468",
+    "2020-03-02.pdf": "991246c47fb164a4647478410de55c74857d1d3c3c9989ad0cc8910d78a55149",
+    "2021-03-02.pdf": "4293a40eee24217711d5bfa928175ebbbad25ccb57f058ca506d05ff82af369a",
+    "2022-03-02.pdf": "391e086b5004de9fc2c63393334075a444d0125ce2ab3535ba14eb353cf87f7f",
+    "2023-03-02.pdf": "4f2c422642490af9488e501973b9abd0f69bb68d0b75a261022c4fd983e843b3",
+    "2024-03-02.pdf": "fe5974974fc7f843546a0716763df59dffd906e00bc2c913f2dee41b5fbf4251",
+    "2025-01-01-form.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2025-01-01-regional.pdf": "b95093f7ced534ce58cd237b27081e1fc0c0859ac741541f7ca054c4e0166767",
+    "2025-01-01-search.html": "3b9cf60c0054ea86088ccf3fa9b831eba419d0ea2d653fecb13ebcb68154afd1",
+    "2025-03-02.pdf": "ef8607df972966779cc4b07cb2222932493a55d0771e0298b3dd95088bef2118",
+    "agency-audit.pdf": "d838629c7913d96bfb4c5e2ab2548f1788245381555b284bcdc836b9945961d1",
+    "archive-search.json": "9a18aa66bac82a738c4c2a39077ed0b92873155c25d5df74435f88736f3ecfcf",
+    "archive_index.html": "4b1733af32d25739c5ed6384d7946c4a0ddab2f7b84c0a93168c8d440ea68cbe",
+    "archive_index2.html": "b0a11b2ad541c3c487675828b0f55677dec809576b75f2a2f3a0b7e837d1681a",
+    "assembly.pdf": "eeb47d277058c1ba27be12431dcfe667f5bc29b34e3c6eb0abb7b871ccbb895c",
+    "cpcb-air-quality-2016.parquet": "b2b55d7bfb4efa6338e46386b50bbde88a1a8c15fc45eb1bbf84f12cfb516a45",
+    "cpcb-air-quality-2017.parquet": "50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "cpcb-air-quality-2018.parquet": "dbfc4c576af092166fc904c181b51e36bc8f5f63b9050d99a47346a1932f6aa5",
+    "early-reference.rar": "945d1ac96ff5a114f45cf76988640928b41795046002def8a1a9e7215cf62fed",
+    "early-wall-clock.json": "061ae32a5e70430dbcdec32bae715abe0de238911f8b5475bdd60bcb66adc917",
+    "form-evidence.json": "de637d2b112c1ab659848fcd0e687af174ba90554ca3c66e67f52baec3f48828",
+    "hourly-sensitivity.json": "162ab7c0da5cca4a22b69b16c27b6f901bb986e52a23d45ea8bc289d300830e7",
+    "labels.parquet": "6e31822c2eb033d8e507f044e84d2d68b81c1ea0f321c4eefc4bafb2317d78f8",
+    "lookup.json": "ae13e6775344e623a8d2dc0dc48c2121fe1ae5d433f086aad6bb9890d129b7dc",
+    "national-stations.pdf": "72bd87631dffac40b29ebf111bae8fe5f773943734073b93007d18810f055513",
+    "old-archive-catalogue.json": "18e70a4ac60fe4286a4a1c1ee2343408f741253cbd3f83b2ecf9e11a86d4607b",
+    "pradushan-2016-01-Delhi-Mandir Marg, Delhi - DPCC.csv": "f0e3e2bce641705003ff680e8501710b91c38b99af6f4f8285956aad4360d38f",
+    "pradushan-2016-01-Delhi-Shadipur, Delhi - CPCB.csv": "f450447878a4acd6abe53fdb00f13b68484d8a92e2071619c401de98453a1518",
+    "pradushan-2016-03-Delhi-Shadipur, Delhi - CPCB.csv": "6634e92e718492be6d76a6d32f1d2779552048e1eb2d603c5590f59731f78e06",
+    "pradushan-2016-04-Delhi-Mandir Marg, Delhi - DPCC.csv": "50d3b925021b35af57a9ae27dd2785dd6ccd61ad243445375f8476a399ec9b2b",
+    "pradushan-2016-08-Delhi-Shadipur, Delhi - CPCB.csv": "f0f317fd34b3bb2347808e71301df17a782caca31f8a8e3875756edab2ab07fb",
+    "pradushan-2016-10-Delhi-Mandir Marg, Delhi - DPCC.csv": "c75a131a718042206db9acc4c23063e0d8cb9dd06a7175bdf68bec0c4cd092f0",
+    "pradushan-2017-01-Delhi-CRRI Mathura Road, Delhi - IMD.csv": "d8c6d57a0ac724f229fad420bd9318e06bc7cdec9446f19751387d4a93e4f9fc",
+    "pradushan-2017-01-Delhi-Mandir Marg, Delhi - DPCC.csv": "f259291ffc69b64164455b49cc8c1cbf7d8eb1b6ff2f428cbbca8877f1d88020",
+    "pradushan-2017-01-Delhi-Shadipur, Delhi - CPCB.csv": "e0d3f70f77b5194d09584de7f7726a9d8d82cd8950613f2b9461564a5fdcabcc",
+    "pradushan-2017-04-Delhi-Mandir Marg, Delhi - DPCC.csv": "ae059544a80eb41af5f0308208c1cfd15ca1104ad09d78661397f93e8bf3b98e",
+    "pradushan-2017-04-Delhi-Shadipur, Delhi - CPCB.csv": "be689f1abc6f2940ce1c27ed0b35ec2b104916db174d39a0f7452f84149aa60d",
+    "pradushan-2017-09-Delhi-CRRI Mathura Road, Delhi - IMD.csv": "7265cc6a05ab3f8d6db83c58b0c5a28d0a6cd663d60ec049dd7fd4ba927526e2",
+    "pradushan-2017-09-Delhi-Mandir Marg, Delhi - DPCC.csv": "51f4c93879de6d95af6f43ea482bb3a7ce6295db6defbb9d3db42d3abbb87f3b",
+    "pradushan-2017-11-Delhi-Shadipur, Delhi - CPCB.csv": "95318392da8a8f1c22b3f88938eb441b49cd809c6aa5d1223046d69d0a6ce747",
+    "pradushan-2017-12-Delhi-CRRI Mathura Road, Delhi - IMD.csv": "a41904954fc1f69ceab498ea6402ce2213bd6f54051a7e39d872bc4b41190b62",
+    "pradushan-2018-01-Delhi-CRRI Mathura Road, Delhi - IMD.csv": "cd80511411516808b5162d5fbbcffd108b88ffbaf6cf6a28d8cf6a97caaaa790",
+    "pradushan-2018-01-Delhi-Mandir Marg, Delhi - DPCC.csv": "7c5a1a4ceda8adfefe8c132ed4f285e94525d54a0f7f54371f13ec80eab63172",
+    "pradushan-2018-01-Delhi-Shadipur, Delhi - CPCB.csv": "2324dfe4329c6cbf446ce073b373052201f00ab82c86ac55c21b0195b1ad1e0b",
+    "pradushan-2018-03-Delhi-CRRI Mathura Road, Delhi - IMD.csv": "33206f792a7b00edad5aca9e9b2de4aa6b46883bf9e323c3d68d130ca3f4bb5e",
+    "pradushan-2018-03-Delhi-Shadipur, Delhi - CPCB.csv": "c5760040e8c7d9e67e494d199b8515f4d393ebe696d5f6e7e25db92a0549bc26",
+    "pradushan-2018-04-Delhi-Mandir Marg, Delhi - DPCC.csv": "9fe788f3124e199a4b112010f037f2ee05fc5cf7a1a6f246b786ff55271729f6",
+    "pradushan-2018-09-Delhi-CRRI Mathura Road, Delhi - IMD.csv": "c01674f00be059a091813c90d84a98df965bd3a6679fb9d06efb875926dc15ce",
+    "pradushan-2018-10-Delhi-Mandir Marg, Delhi - DPCC.csv": "254de4a43fed65e69dacc746606fe391dea153b07cae5a40f80017efda6a843c",
+    "pradushan-2018-10-Delhi-Shadipur, Delhi - CPCB.csv": "69fff982cda138522a7f2829bf38a8a5320911095e9cb560d976e6a00df4d5a1",
+    "research-2022-inventory.json": "b5ed5d02b5ea7b8f7bc970d932fd9f979598518288090932b3b7ee21803e659e",
+    "research-2022-members.json": "00b06fbe61d6b181f08604333a2cc532d59c31cb21804938ffff224797b86976",
+    "retrieval.json": "c49a7fabb71798a3ac87f01ae559f6761e4f4c7d2523e93b9da94ef46d269312",
+    "search-results.json": "57f60799e8737ba5cfa56bc37aedaf743816d803e78fd8181cbbc3d25e292f4d",
+    "site_103-2022-official-hour.csv": "264eb79b2d65290731597ac379351d217ad0156ecbdc122aff63d8004a18b33d",
+    "site_103_2017-01-15.xlsx": "2ca65ad9c2eceed695e08018b339685a7050e6afabfbbd07864d18a370f0e2e4",
+    "site_103_2017-09-30.xlsx": "cfcb2ba118dd729be6d9068f402e2bf969126cd39907ec2b181d53416b33d149",
+    "site_103_2017-12-13.xlsx": "44714ef227e612fe54468d06f05dbfbdbf5494e1f76803c8292adb6cbd65c5e7",
+    "site_103_2018-01-15.xlsx": "6d89a855053d895bb90862345f52639c7aaa9a7d1b07487ccd145a2c354e1850",
+    "site_103_2018-03-26.xlsx": "31ff3f735eb46805f3f689f90abbd993fddecfe5a50131b702743a5e01a2d792",
+    "site_103_2018-09-30.xlsx": "64c0084b468daccd2588df9fdd1017eb5ca344659544901d35c64b04d47398e8",
+    "site_103_2022-01-15.xlsx": "d6bd958582167114cbf5869ec31262c9a3e17a8f6802f490934123bc9df7a5e9",
+    "site_103_2022-04-02.xlsx": "a5028a4277e58eb67491d3acaf3ddd410033459c4c12d7cf793a7fb40e7a3cc4",
+    "site_103_2022-10-02.xlsx": "b0b7e15c7c4881d9d75e0c7588137e1ea7e9a258998aa6a6bb5b1949935f62eb",
+    "site_103_2023-01-15.xlsx": "c3e37e8b91a16943bac8cb3556a99bf8326ec36d89684b48ba9a357dd4b11317",
+    "site_103_2024-01-15.xlsx": "1d08c1d0503d4ee310ffcee0ebb3461b11184e80798c8642bcae841e2a4e15d3",
+    "site_103_2025-01-15.xlsx": "8baa9436dbe3123e6aca1c6669f26dc71b41124bdfba3abf23a33bff91a20c01",
+    "site_113-2022-official-hour.csv": "2fed5b8057ce1992a0d135f9012d99e24a065f24d425504ab801c567d4f85d12",
+    "site_113_2016-01-15.xlsx": "ff915b9548e52e44111a7bf9394034698cc86a38264570ac4008abc56c9d1f16",
+    "site_113_2016-03-08.xlsx": "816c7593ac2a11ee85b3a59b9686a63a288b19fb60b7eb9f5a6bc80f10f9cab3",
+    "site_113_2016-08-27.xlsx": "0c80e04dc2a707726e9f1201ed02c3b7c2588dcaadcb7e5849937f5fe8e032c7",
+    "site_113_2017-01-15.xlsx": "6c58319db4d7e87673beb1150bc0bf78985df4347e46575cf88840dd9d65ee90",
+    "site_113_2017-04-05.xlsx": "7f4a5feb39d1527c12cb1cc5f65dd932e4bf2cbb4f32564f8fa4602d92234a90",
+    "site_113_2017-11-06.xlsx": "1a833881c06a15558c54f3acfc9201c5d2d72178322853fa5e878ea2367a3514",
+    "site_113_2018-01-15.xlsx": "ff8bfc813a2ced3491434ccb8e36f5320e1e82f87f3143b1b7b985c5ac059fb7",
+    "site_113_2018-03-21.xlsx": "db656c244909c17e4d5e71bc1c2af875be3419af97a2b136d8be98b332972f80",
+    "site_113_2018-10-06.xlsx": "58e2b1024070b50fc8b5e641873be532bdda1c13de6791354e454ac8293d1b08",
+    "site_113_2022-01-15.xlsx": "2692d1a5ab6e30cb1dc1f4c5ade6b3db94970c8ca31b28e55301ca275c9a8f0f",
+    "site_113_2022-03-26.xlsx": "6c0319696e5ef6f11f8f9ef47295641e3e845dc3bf581bd7c017c9b9f6343cf8",
+    "site_113_2022-10-08.xlsx": "58dc186f41221a5f2771dcaf7b6974ad6a46dfd257a560dd06238804eed506ea",
+    "site_113_2023-01-15.xlsx": "1d7e734d1e1ba91e7ad5e22f5dc1c4e2daa690afd04bf522da977fb4beb37d41",
+    "site_113_2024-01-15.xlsx": "1a7716976070c7b5a781f21b44c42020e046295c0f23551e0973e6a1a5617b3d",
+    "site_113_2025-01-15.xlsx": "3e9ddc68af9cd8e0e896814466a2297871d38587814520351fb2d9aaf93ab0c9",
+    "site_122-2022-official-hour.csv": "952e3c981b9a80793b29a9d00df9c363650491225d23bc71389b01413a5004b5",
+    "site_122_2016-01-15.xlsx": "51cafe969eb95ddf786fff9b472fc1bb8367ede71975bf83f902a71eff5369e4",
+    "site_122_2016-04-18.xlsx": "94c46a513712e202724fa3c36c75107571182f99f2e8057d0f6859e5f80dfaee",
+    "site_122_2016-10-26.xlsx": "2e1bf9829315b094d4d18f6cfef477902d0c4536bf6016779210df328260f6bf",
+    "site_122_2017-01-15.xlsx": "adf2bae35c28dba3822bebd0a04ca03164109883e4742b284d522b0d4f684aea",
+    "site_122_2017-04-07.xlsx": "cc6a5f2a60840a2669816e8b8d1716f3bb6ddee0e0202bae7c6a708fab59124e",
+    "site_122_2017-09-30.xlsx": "2201dbb1552cfede3d10e53786af1671224da6170159ab0034d321f3cf94c6ab",
+    "site_122_2018-01-15.xlsx": "92892cdc10738e7815bcceb53c3a2fd5d880aec75334cc9587c462755681b933",
+    "site_122_2018-04-02.xlsx": "811b742372bf692cf8501a6d4e07c38ab758c2b9f1f9527524d88ca0545b62bf",
+    "site_122_2018-10-04.xlsx": "df6dbbe2021a325083b73e956c57c4ea7f58a04eb0dd80d4e537635e649ca4ff",
+    "site_122_2022-01-15.xlsx": "5dff0558fd56640eff4b762673997a80e0ea77b0934c403e2b72ba62ad5d2c0d",
+    "site_122_2022-03-30.xlsx": "d8b9e50ce86cacf22ce33c34b7e2826e0e8ad3d0bd0198935e23040651b06558",
+    "site_122_2022-10-18.xlsx": "006676d5cbe39889e2b31d08ce197524af87e0ea0ebf7ac031718ffe5010df48",
+    "site_122_2023-01-15.xlsx": "d935ec805365729e455a0eb203d8ec7d0901a22d08612b65b4b1d4783f8f2498",
+    "site_122_2024-01-15.xlsx": "81520840128e216389117c6ac7bbf5fe77801ee7eb0c506e33e728a31109ac0a",
+    "site_122_2025-01-15.xlsx": "73ef2279ac6636bbeb8fe819a88c41c8c65c923122f6555e4618c2c3d25cb3fd",
+    "site_5393-2022-official-hour.csv": "bd811d3ba0511574b0553f654296ecdc760f52aa2fb41a365282db276e2bf3b1",
+    "site_5393_2017-01-15.xlsx": "cd232adc3a7c397b5f1fc0e97d18f2bb8e0882926744e1a03d99e382ea695013",
+    "site_5393_2018-01-15.xlsx": "dde09a81bf4970d4a8b1cf3c757efa7458c26670aaabd704e0a058e5370b25a3",
+    "site_5393_2022-01-15.xlsx": "e940b604d15943599cb5a0cc91e3102cf76ed1a43797afcb8915ddaa6280b1db",
+    "site_5393_2022-02-20.xlsx": "1a65a4f04c678b2ed03afd4d5650705cd7cefd287a9fdb647a97cb885da60a0b",
+    "site_5393_2022-05-28.xlsx": "c91b6922ac6f7f2cc75696272ad064632968d323790c8a41f3012d04fedf1043",
+    "site_5393_2023-01-15.xlsx": "a240f24e8612f34853a773c853a7be4a6f391d7247b860fd8150feb66daf4269",
+    "site_5393_2024-01-15.xlsx": "24c7423ac7d860a305bb1be59ad107ee2c36f442a18675fb66e8bbab11cd1d26",
+    "site_5393_2025-01-15.xlsx": "e5b5f0ceddbdb2dee7236944c5acc51c0aae4267d01a2e1e69e805c2a3af9e2e",
+    "station-evidence.json": "0a94dabaaba7cf400f7cf8b19811a0bbda0da97f0f0120cf5827e1366e05a9c6",
+    "station-sample-plan.json": "010006abff975de22bcd506272b2caafa665f9009d94868b5be525fa580a1932",
+    "zenodo.rar": "e6714e1b5d01a1157e8d471d3d355d0ca874ad68b63491c099dd24b4f704e4d4"
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "file": ".\\data\\aqi_history.db",
+    "sha256": "4446008a04dad0de65e86670c5da31967a8c547e04d08d43b3cd604a0a8d6a7c"
+  },
+  {
+    "file": ".\\data\\cpcb-air-quality-2022.parquet",
+    "sha256": "cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753"
+  },
+  {
+    "file": ".\\data\\cpcb-air-quality-2023.parquet",
+    "sha256": "10337ebc2efa45e3ec9739ba3fd01063ce95337e9341621ca010359316eaa348"
+  },
+  {
+    "file": ".\\data\\cpcb-air-quality-2024.parquet",
+    "sha256": "9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75"
+  },
+  {
+    "file": ".\\data\\cpcb-air-quality-2025.parquet",
+    "sha256": "355c55ac3d1702c0094af4d8487fb577f3bbc391769167eb1fa6450c216fdd4e"
+  },
+  {
+    "file": ".\\data\\forecast_2026-11-27_IST.csv",
+    "sha256": "1d2a7805f72358115c03036a9562b9439d9e5469179196f8ebb7aa6497fcfc16"
+  },
+  {
+    "file": ".\\models\\best_alert_poor.joblib",
+    "sha256": "75eef6605cdb21af91cfce67f69cd7266e0c558cb88ce7ca46afd3ebbc53b01b"
+  },
+  {
+    "file": ".\\models\\best_alert_severe.joblib",
+    "sha256": "b94650cec512e6d3dc2ae8732d2e83befda5c9f4ab16ca1784b42a0b5c21d68c"
+  },
+  {
+    "file": ".\\models\\best_alert_verypoor.joblib",
+    "sha256": "b4fa1ae1b3c6214910490ab70f157c295c463e1c0fd3912368cc7642cc4141ac"
+  },
+  {
+    "file": ".\\models\\best_aqi_model.joblib",
+    "sha256": "bef0373a841978a3c4bcd7cd5a97ebde38f948b644bf24596866c160ca19f651"
+  },
+  {
+    "file": ".\\models\\best_poor_alert_model.joblib",
+    "sha256": "75eef6605cdb21af91cfce67f69cd7266e0c558cb88ce7ca46afd3ebbc53b01b"
+  },
+  {
+    "file": ".\\models\\forecast_bundle.joblib",
+    "sha256": "53e6bd0712cf8998d157a3be63fdea85ca9e1ffcad3e91a1690f27457042d442"
+  },
+  {
+    "file": ".\\models\\random_forest_aqi.joblib",
+    "sha256": "ecefd837e5cc4138705fa04c44e514229d373a0d8694078d9325465716e20cde"
+  },
+  {
+    "file": ".\\models\\xgboost_aqi.joblib",
+    "sha256": "cb588810f5493cb99a4684c99da0390750b979545973e39b072c0226c11d1eaa"
+  }
+]

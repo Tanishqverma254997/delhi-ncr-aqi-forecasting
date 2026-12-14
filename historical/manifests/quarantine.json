@@ -1,0 +1,1933 @@
+[
+  {
+    "annual_source_sha256": "sha256:b2b55d7bfb4efa6338e46386b50bbde88a1a8c15fc45eb1bbf84f12cfb516a45",
+    "days": [
+      "2016-03-12",
+      "2016-09-15"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "year": 2016
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [
+      "2017-11-12",
+      "2017-12-18"
+    ],
+    "id": "site_108",
+    "name": "Aya Nagar, Delhi - IMD",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [
+      "2017-02-06",
+      "2017-05-01"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [
+      "2017-03-07",
+      "2017-08-27"
+    ],
+    "id": "site_118",
+    "name": "DTU, Delhi - CPCB",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [
+      "2017-01-10",
+      "2017-02-15"
+    ],
+    "id": "site_119",
+    "name": "Sirifort, Delhi - CPCB",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1420",
+    "name": "Ashok Vihar, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1421",
+    "name": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1422",
+    "name": "Dwarka-Sector 8, Delhi - DPCC ",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1423",
+    "name": "Jahangirpuri, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1424",
+    "name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1425",
+    "name": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1426",
+    "name": "Narela, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1427",
+    "name": "Najafgarh, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1428",
+    "name": "Okhla Phase-2, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1429",
+    "name": "Nehru Nagar, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1430",
+    "name": "Rohini, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1431",
+    "name": "Patparganj, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1432",
+    "name": "Sonia Vihar, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1434",
+    "name": "Wazirpur, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1435",
+    "name": "Vivek Vihar, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1560",
+    "name": "Bawana, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1561",
+    "name": "Mundka, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1562",
+    "name": "Sri Aurobindo Marg, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_1563",
+    "name": "Pusa, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_5024",
+    "name": "Alipur, Delhi - DPCC",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:50bc4ae7a71c29d0f064532285f43b69132834f6dc244cb8279a0b2c59a2182d",
+    "days": [],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "year": 2017
+  },
+  {
+    "annual_source_sha256": "sha256:dbfc4c576af092166fc904c181b51e36bc8f5f63b9050d99a47346a1932f6aa5",
+    "days": [],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "year": 2018
+  },
+  {
+    "annual_source_sha256": "sha256:dbfc4c576af092166fc904c181b51e36bc8f5f63b9050d99a47346a1932f6aa5",
+    "days": [],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "year": 2018
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-05",
+      "2019-10-07"
+    ],
+    "id": "site_103",
+    "name": "CRRI Mathura Road, Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-16",
+      "2019-10-03"
+    ],
+    "id": "site_104",
+    "name": "Burari Crossing, Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-29",
+      "2019-10-09"
+    ],
+    "id": "site_105",
+    "name": "North Campus, DU, Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-27",
+      "2019-10-13"
+    ],
+    "id": "site_106",
+    "name": "IGI Airport (T3), Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-05",
+      "2019-10-03"
+    ],
+    "id": "site_107",
+    "name": "Pusa, Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-30",
+      "2019-10-15"
+    ],
+    "id": "site_108",
+    "name": "Aya Nagar, Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-01",
+      "2019-10-04"
+    ],
+    "id": "site_109",
+    "name": "Lodhi Road, Delhi - IMD",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-03",
+      "2019-10-07"
+    ],
+    "id": "site_113",
+    "name": "Shadipur, Delhi - CPCB",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-22",
+      "2019-10-03"
+    ],
+    "id": "site_114",
+    "name": "IHBAS, Dilshad Garden, Delhi - CPCB",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-02",
+      "2019-10-03"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-29",
+      "2019-10-03"
+    ],
+    "id": "site_117",
+    "name": "ITO, Delhi - CPCB",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-04",
+      "2019-10-04"
+    ],
+    "id": "site_118",
+    "name": "DTU, Delhi - CPCB",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-29",
+      "2019-10-03"
+    ],
+    "id": "site_119",
+    "name": "Sirifort, Delhi - CPCB",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-27",
+      "2019-09-28"
+    ],
+    "id": "site_122",
+    "name": "Mandir Marg, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-06-04",
+      "2019-11-14"
+    ],
+    "id": "site_124",
+    "name": "R K Puram, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-31",
+      "2019-10-05"
+    ],
+    "id": "site_125",
+    "name": "Punjabi Bagh, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-31",
+      "2019-10-01"
+    ],
+    "id": "site_1420",
+    "name": "Ashok Vihar, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-01",
+      "2019-09-29"
+    ],
+    "id": "site_1421",
+    "name": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-01",
+      "2019-10-03"
+    ],
+    "id": "site_1422",
+    "name": "Dwarka-Sector 8, Delhi - DPCC ",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-28",
+      "2019-10-08"
+    ],
+    "id": "site_1423",
+    "name": "Jahangirpuri, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-04",
+      "2019-09-30"
+    ],
+    "id": "site_1424",
+    "name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-03",
+      "2019-10-03"
+    ],
+    "id": "site_1425",
+    "name": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-30",
+      "2019-09-29"
+    ],
+    "id": "site_1426",
+    "name": "Narela, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-27",
+      "2019-10-01"
+    ],
+    "id": "site_1427",
+    "name": "Najafgarh, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-30",
+      "2019-10-04"
+    ],
+    "id": "site_1428",
+    "name": "Okhla Phase-2, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-03",
+      "2019-10-03"
+    ],
+    "id": "site_1429",
+    "name": "Nehru Nagar, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-03",
+      "2019-10-06"
+    ],
+    "id": "site_1430",
+    "name": "Rohini, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-01",
+      "2019-09-29"
+    ],
+    "id": "site_1431",
+    "name": "Patparganj, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-30",
+      "2019-10-04"
+    ],
+    "id": "site_1432",
+    "name": "Sonia Vihar, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-31",
+      "2019-10-03"
+    ],
+    "id": "site_1434",
+    "name": "Wazirpur, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-31",
+      "2019-09-30"
+    ],
+    "id": "site_1435",
+    "name": "Vivek Vihar, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-31",
+      "2019-09-30"
+    ],
+    "id": "site_1560",
+    "name": "Bawana, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-01",
+      "2019-10-02"
+    ],
+    "id": "site_1561",
+    "name": "Mundka, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-04-02",
+      "2019-10-03"
+    ],
+    "id": "site_1562",
+    "name": "Sri Aurobindo Marg, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-31",
+      "2019-10-01"
+    ],
+    "id": "site_1563",
+    "name": "Pusa, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-29",
+      "2019-09-21"
+    ],
+    "id": "site_301",
+    "name": "Anand Vihar, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [
+      "2019-03-26",
+      "2019-09-29"
+    ],
+    "id": "site_5024",
+    "name": "Alipur, Delhi - DPCC",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:dadb00e078844ed9e8b60fff23821359889eebdde11059d912fa8904c69ca6a7",
+    "days": [],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "year": 2019
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-31",
+      "2020-10-02"
+    ],
+    "id": "site_103",
+    "name": "CRRI Mathura Road, Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [],
+    "id": "site_104",
+    "name": "Burari Crossing, Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-18",
+      "2020-10-14"
+    ],
+    "id": "site_105",
+    "name": "North Campus, DU, Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-01",
+      "2020-10-01"
+    ],
+    "id": "site_106",
+    "name": "IGI Airport (T3), Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-13",
+      "2020-10-18"
+    ],
+    "id": "site_107",
+    "name": "Pusa, Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-21",
+      "2020-10-13"
+    ],
+    "id": "site_108",
+    "name": "Aya Nagar, Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-19",
+      "2020-10-12"
+    ],
+    "id": "site_109",
+    "name": "Lodhi Road, Delhi - IMD",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-01",
+      "2020-10-05"
+    ],
+    "id": "site_113",
+    "name": "Shadipur, Delhi - CPCB",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-02",
+      "2020-09-30"
+    ],
+    "id": "site_114",
+    "name": "IHBAS, Dilshad Garden, Delhi - CPCB",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-25",
+      "2020-10-05"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-18",
+      "2020-10-15"
+    ],
+    "id": "site_117",
+    "name": "ITO, Delhi - CPCB",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-25",
+      "2020-10-02"
+    ],
+    "id": "site_118",
+    "name": "DTU, Delhi - CPCB",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-21",
+      "2020-09-28"
+    ],
+    "id": "site_119",
+    "name": "Sirifort, Delhi - CPCB",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-07",
+      "2020-10-20"
+    ],
+    "id": "site_122",
+    "name": "Mandir Marg, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-20",
+      "2020-10-19"
+    ],
+    "id": "site_124",
+    "name": "R K Puram, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-27",
+      "2020-10-04"
+    ],
+    "id": "site_125",
+    "name": "Punjabi Bagh, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-24",
+      "2020-09-26"
+    ],
+    "id": "site_1420",
+    "name": "Ashok Vihar, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-10",
+      "2020-09-02"
+    ],
+    "id": "site_1421",
+    "name": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-04",
+      "2020-10-01"
+    ],
+    "id": "site_1422",
+    "name": "Dwarka-Sector 8, Delhi - DPCC ",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-24",
+      "2020-10-05"
+    ],
+    "id": "site_1423",
+    "name": "Jahangirpuri, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-29",
+      "2020-10-02"
+    ],
+    "id": "site_1424",
+    "name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-06",
+      "2020-10-02"
+    ],
+    "id": "site_1425",
+    "name": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-26",
+      "2020-10-05"
+    ],
+    "id": "site_1426",
+    "name": "Narela, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-16",
+      "2020-10-15"
+    ],
+    "id": "site_1427",
+    "name": "Najafgarh, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-02",
+      "2020-09-30"
+    ],
+    "id": "site_1428",
+    "name": "Okhla Phase-2, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-29",
+      "2020-10-04"
+    ],
+    "id": "site_1429",
+    "name": "Nehru Nagar, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-20",
+      "2020-10-14"
+    ],
+    "id": "site_1430",
+    "name": "Rohini, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-01",
+      "2020-10-03"
+    ],
+    "id": "site_1431",
+    "name": "Patparganj, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-24",
+      "2020-10-05"
+    ],
+    "id": "site_1432",
+    "name": "Sonia Vihar, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-03",
+      "2020-10-06"
+    ],
+    "id": "site_1434",
+    "name": "Wazirpur, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-29",
+      "2020-10-02"
+    ],
+    "id": "site_1435",
+    "name": "Vivek Vihar, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-08",
+      "2020-10-05"
+    ],
+    "id": "site_1560",
+    "name": "Bawana, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-03",
+      "2020-10-07"
+    ],
+    "id": "site_1561",
+    "name": "Mundka, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-27",
+      "2020-10-03"
+    ],
+    "id": "site_1562",
+    "name": "Sri Aurobindo Marg, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-03-23",
+      "2020-10-16"
+    ],
+    "id": "site_1563",
+    "name": "Pusa, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-05-23",
+      "2020-10-17"
+    ],
+    "id": "site_301",
+    "name": "Anand Vihar, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-04-03",
+      "2020-09-30"
+    ],
+    "id": "site_5024",
+    "name": "Alipur, Delhi - DPCC",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-11-29",
+      "2020-12-20"
+    ],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:6207ef921bf278684d843fcf68e786d2e5f377f1c93a75bc990bc5f71277cb83",
+    "days": [
+      "2020-12-02",
+      "2020-12-04"
+    ],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "year": 2020
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-26",
+      "2021-10-04"
+    ],
+    "id": "site_103",
+    "name": "CRRI Mathura Road, Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-11-12",
+      "2021-12-15"
+    ],
+    "id": "site_104",
+    "name": "Burari Crossing, Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-27",
+      "2021-10-12"
+    ],
+    "id": "site_105",
+    "name": "North Campus, DU, Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-02-25",
+      "2021-11-06"
+    ],
+    "id": "site_106",
+    "name": "IGI Airport (T3), Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-02",
+      "2021-10-30"
+    ],
+    "id": "site_107",
+    "name": "Pusa, Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-20",
+      "2021-10-12"
+    ],
+    "id": "site_108",
+    "name": "Aya Nagar, Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-24",
+      "2021-10-10"
+    ],
+    "id": "site_109",
+    "name": "Lodhi Road, Delhi - IMD",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-30",
+      "2021-10-02"
+    ],
+    "id": "site_113",
+    "name": "Shadipur, Delhi - CPCB",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-02-17",
+      "2021-05-16"
+    ],
+    "id": "site_114",
+    "name": "IHBAS, Dilshad Garden, Delhi - CPCB",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-28",
+      "2021-10-02"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-20",
+      "2021-10-09"
+    ],
+    "id": "site_117",
+    "name": "ITO, Delhi - CPCB",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-22",
+      "2021-10-06"
+    ],
+    "id": "site_118",
+    "name": "DTU, Delhi - CPCB",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-01",
+      "2021-10-11"
+    ],
+    "id": "site_119",
+    "name": "Sirifort, Delhi - CPCB",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-02",
+      "2021-09-30"
+    ],
+    "id": "site_122",
+    "name": "Mandir Marg, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-27",
+      "2021-10-01"
+    ],
+    "id": "site_124",
+    "name": "R K Puram, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-09",
+      "2021-10-02"
+    ],
+    "id": "site_125",
+    "name": "Punjabi Bagh, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-06",
+      "2021-09-26"
+    ],
+    "id": "site_1420",
+    "name": "Ashok Vihar, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-30",
+      "2021-09-30"
+    ],
+    "id": "site_1421",
+    "name": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-07",
+      "2021-10-03"
+    ],
+    "id": "site_1422",
+    "name": "Dwarka-Sector 8, Delhi - DPCC ",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-27",
+      "2021-09-11"
+    ],
+    "id": "site_1423",
+    "name": "Jahangirpuri, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-04",
+      "2021-10-04"
+    ],
+    "id": "site_1424",
+    "name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-01",
+      "2021-09-29"
+    ],
+    "id": "site_1425",
+    "name": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-05-16",
+      "2021-10-11"
+    ],
+    "id": "site_1426",
+    "name": "Narela, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-12",
+      "2021-10-10"
+    ],
+    "id": "site_1427",
+    "name": "Najafgarh, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-02",
+      "2021-10-03"
+    ],
+    "id": "site_1428",
+    "name": "Okhla Phase-2, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-03",
+      "2021-09-28"
+    ],
+    "id": "site_1429",
+    "name": "Nehru Nagar, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-07",
+      "2021-09-24"
+    ],
+    "id": "site_1430",
+    "name": "Rohini, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-30",
+      "2021-10-03"
+    ],
+    "id": "site_1431",
+    "name": "Patparganj, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-04",
+      "2021-10-03"
+    ],
+    "id": "site_1432",
+    "name": "Sonia Vihar, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-25",
+      "2021-09-21"
+    ],
+    "id": "site_1434",
+    "name": "Wazirpur, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-24",
+      "2021-09-23"
+    ],
+    "id": "site_1435",
+    "name": "Vivek Vihar, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-02",
+      "2021-10-05"
+    ],
+    "id": "site_1560",
+    "name": "Bawana, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-11",
+      "2021-10-09"
+    ],
+    "id": "site_1561",
+    "name": "Mundka, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-02",
+      "2021-10-05"
+    ],
+    "id": "site_1562",
+    "name": "Sri Aurobindo Marg, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-02",
+      "2021-10-02"
+    ],
+    "id": "site_1563",
+    "name": "Pusa, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-25",
+      "2021-10-08"
+    ],
+    "id": "site_301",
+    "name": "Anand Vihar, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-04-06",
+      "2021-10-04"
+    ],
+    "id": "site_5024",
+    "name": "Alipur, Delhi - DPCC",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-20",
+      "2021-10-04"
+    ],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:ea54e9b794c95981c54f120113ddbd1abe0b6beb25584b16af07ff6f5a8c9ccd",
+    "days": [
+      "2021-03-02",
+      "2021-09-03"
+    ],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "year": 2021
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-02",
+      "2022-10-02"
+    ],
+    "id": "site_103",
+    "name": "CRRI Mathura Road, Delhi - IMD",
+    "sha256": "03c2f7efc33e7ed54f914fba64a7a9805773a5c60e7290f5f6a4ddf26e61061e",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_103_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-02-25",
+      "2022-10-26"
+    ],
+    "id": "site_104",
+    "name": "Burari Crossing, Delhi - IMD",
+    "sha256": "dbe993b85242bb261d09e9ff2759d92611193714d2f6cc1984a1e0a2e15a8ebf",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_104_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-01",
+      "2022-10-05"
+    ],
+    "id": "site_105",
+    "name": "North Campus, DU, Delhi - IMD",
+    "sha256": "9b9fd6be7c1e06449977850457e923b1a480af5cfeb1081e46446e62a464634d",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_105_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-31",
+      "2022-10-02"
+    ],
+    "id": "site_106",
+    "name": "IGI Airport (T3), Delhi - IMD",
+    "sha256": "e5e8deede6962a1541697635f4196c03337df909be838db4fc115b7657ceb8c4",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_106_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-16",
+      "2022-10-16"
+    ],
+    "id": "site_107",
+    "name": "Pusa, Delhi - IMD",
+    "sha256": "b5ea4fbd2a5a536138e14902fee2e6c49ebd6fb0d78ff193157bad6da546f891",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_107_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-26",
+      "2022-09-26"
+    ],
+    "id": "site_108",
+    "name": "Aya Nagar, Delhi - IMD",
+    "sha256": "aabc586a1df2e487a340ee7388b165e820ccb06d5ba72c678ac3c2d94d95536b",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_108_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-31",
+      "2022-10-02"
+    ],
+    "id": "site_109",
+    "name": "Lodhi Road, Delhi - IMD",
+    "sha256": "7faad376bd52ff3a09adf21a97ada401f828f190818bbd09b534f3db85cf9036",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_109_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-26",
+      "2022-10-08"
+    ],
+    "id": "site_113",
+    "name": "Shadipur, Delhi - CPCB",
+    "sha256": "082dfde87680ed72fdd536b4bd078870259631a79fa34edd140651534f2ed706",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_113_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-02",
+      "2022-10-26"
+    ],
+    "id": "site_114",
+    "name": "IHBAS, Dilshad Garden, Delhi - CPCB",
+    "sha256": "114ad2178a523decb759bd860adc6f428447f7754d1afbffacd596200897acba",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_114_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-05",
+      "2022-09-28"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "sha256": "262672088596fe699f3311a9dedb38051110f040734951cda720a2fd8711f33c",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_115_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-07",
+      "2022-09-29"
+    ],
+    "id": "site_117",
+    "name": "ITO, Delhi - CPCB",
+    "sha256": "251adb098ed5c4510d5e2dfa5dfd6a712baf4475ec250680a5366769f9ee19bc",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_117_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-19",
+      "2022-10-24"
+    ],
+    "id": "site_118",
+    "name": "DTU, Delhi - CPCB",
+    "sha256": "48bb7324f73d5320da203f6721932164fdb3fc60f8e4cf5a42d4b72136ceb837",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_118_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-28",
+      "2022-10-03"
+    ],
+    "id": "site_119",
+    "name": "Sirifort, Delhi - CPCB",
+    "sha256": "6c7b66ac93e0155cadb1e462aedeb88ab92a007087f14a8cbc8426ac0e18013f",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_119_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-30",
+      "2022-10-18"
+    ],
+    "id": "site_122",
+    "name": "Mandir Marg, Delhi - DPCC",
+    "sha256": "876035584c2f219ff13a51d5ca935d2b1c8ef3e6f84bff9770df722fce3fc6b0",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_122_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-07",
+      "2022-10-03"
+    ],
+    "id": "site_124",
+    "name": "R K Puram, Delhi - DPCC",
+    "sha256": "ef15fba7770795d1f0f77d18d655abbaa72905a8aa6c6279bf9832263cb10e2e",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_124_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-02",
+      "2022-10-05"
+    ],
+    "id": "site_125",
+    "name": "Punjabi Bagh, Delhi - DPCC",
+    "sha256": "e77e47a5e9ce09d5e438d98a3e9c426197292317803f60e4a1b1772f8cdafd56",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_125_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-02",
+      "2022-10-01"
+    ],
+    "id": "site_1420",
+    "name": "Ashok Vihar, Delhi - DPCC",
+    "sha256": "bf59ef804945115823b21ec2c3f2db6b7f649c18b64343a4b897e8178de03745",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1420_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-02",
+      "2022-10-01"
+    ],
+    "id": "site_1421",
+    "name": "Dr. Karni Singh Shooting Range, Delhi - DPCC",
+    "sha256": "c543c1631cf4951e3681230123e61749691a270a92b9b1daf577f3701a25b44e",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1421_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-05",
+      "2022-10-02"
+    ],
+    "id": "site_1422",
+    "name": "Dwarka-Sector 8, Delhi - DPCC ",
+    "sha256": "2aaa0e127ecc3751559e8c8cb21d610767ab8b162c24cfd854c154e4951aa467",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1422_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-22",
+      "2022-09-15"
+    ],
+    "id": "site_1423",
+    "name": "Jahangirpuri, Delhi - DPCC",
+    "sha256": "7ad7f016c05834274ef20ce6a4b6b2abea61ea857fdba9ce62f04b1f0e8bfe26",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1423_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-27",
+      "2022-10-06"
+    ],
+    "id": "site_1424",
+    "name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+    "sha256": "d15242dccf77aacb00430635f68877a98f1918997e62e191e5146be4f90d8381",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1424_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-31",
+      "2022-09-26"
+    ],
+    "id": "site_1425",
+    "name": "Major Dhyan Chand National Stadium, Delhi - DPCC",
+    "sha256": "47df81a5b2bae4968552f01bc4b4fc1b2247b311104b349658f429c733d9909f",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1425_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-04",
+      "2022-10-01"
+    ],
+    "id": "site_1426",
+    "name": "Narela, Delhi - DPCC",
+    "sha256": "29a0a5ee665f8e49dfb8c758685dfd0351be98a39457a299ce9d1bf79ffff537",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1426_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-09",
+      "2022-10-02"
+    ],
+    "id": "site_1427",
+    "name": "Najafgarh, Delhi - DPCC",
+    "sha256": "1fd173f7481ab63b8770e3f4c45bbb4f59697fd7f59d84771800f9c5d959a4bd",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1427_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-01",
+      "2022-10-02"
+    ],
+    "id": "site_1428",
+    "name": "Okhla Phase-2, Delhi - DPCC",
+    "sha256": "28379d237c82ef4ef8c22d54133224e09a23fa4c519e395f31ed799f50af14b4",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1428_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-04",
+      "2022-10-03"
+    ],
+    "id": "site_1429",
+    "name": "Nehru Nagar, Delhi - DPCC",
+    "sha256": "644a357b3472054bec19e012a76c0e32185953565e932569f1fbf069dcef20c6",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1429_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-29",
+      "2022-09-21"
+    ],
+    "id": "site_1430",
+    "name": "Rohini, Delhi - DPCC",
+    "sha256": "cd1540b47003be63f194a6e4a0ec6f9acb7c541cc6e9dbb242098abfe74f5aba",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1430_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-30",
+      "2022-10-05"
+    ],
+    "id": "site_1431",
+    "name": "Patparganj, Delhi - DPCC",
+    "sha256": "6e677f82226ce79d2bb789373d3edf4744a74718f257d2098659fee4c8001ff9",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1431_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-04",
+      "2022-10-06"
+    ],
+    "id": "site_1432",
+    "name": "Sonia Vihar, Delhi - DPCC",
+    "sha256": "d5cb95e65ffcb2489dc4904c290ee86628a86fc4bcc0b41f633f6cbf17d8de99",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1432_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-30",
+      "2022-10-02"
+    ],
+    "id": "site_1434",
+    "name": "Wazirpur, Delhi - DPCC",
+    "sha256": "705a5e2a66ffafe43c2d95e8c54e11e5c104af7495c2cdc14237f72f7f8841b3",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1434_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-03",
+      "2022-10-05"
+    ],
+    "id": "site_1435",
+    "name": "Vivek Vihar, Delhi - DPCC",
+    "sha256": "95e66c974633f68ef4eef2b54f2badf2e4674fb05bc06199ed8bf9b41bf3f6b9",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1435_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-31",
+      "2022-10-01"
+    ],
+    "id": "site_1560",
+    "name": "Bawana, Delhi - DPCC",
+    "sha256": "03990b3f71ba7b80610d0502964039202c39d6d97bf2b0b0d638e0d7ba658ed6",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1560_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-07",
+      "2022-09-29"
+    ],
+    "id": "site_1561",
+    "name": "Mundka, Delhi - DPCC",
+    "sha256": "087dc16f8c388d4b7e99809bcf7ec8759031102187f528a080609daf85badcbd",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1561_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-31",
+      "2022-09-26"
+    ],
+    "id": "site_1562",
+    "name": "Sri Aurobindo Marg, Delhi - DPCC",
+    "sha256": "46a540e0bed288093e245cd52cbc5c8e05fecbc451f7b67f7bbf6edaf783fc04",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1562_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-28",
+      "2022-09-27"
+    ],
+    "id": "site_1563",
+    "name": "Pusa, Delhi - DPCC",
+    "sha256": "6e64e9b604c75fa7d4fd8c9b100f7f9026eae237d118f9e781e90b0187202099",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1563_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-06",
+      "2022-10-02"
+    ],
+    "id": "site_301",
+    "name": "Anand Vihar, Delhi - DPCC",
+    "sha256": "741f438f6e9e2efac9fbfd0c70eec11931db5f24856871ceb84cdbdc9e7162d9",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_301_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-04-02",
+      "2022-10-04"
+    ],
+    "id": "site_5024",
+    "name": "Alipur, Delhi - DPCC",
+    "sha256": "f5f22fa53559cbb2283a4fd7d30aa458c19ce9b75e94d64adfa84aed593f6069",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_5024_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-02-20",
+      "2022-05-28"
+    ],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "sha256": "760bb64dba4bc5e33229af076f82b0d32d451db28f78c24efaa50504370cdabe",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_5393_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:cf16351f36fb662a8506b0e4738f27f202748f9a5f4e49139ecc67f5659e1753",
+    "days": [
+      "2022-03-07",
+      "2022-06-21"
+    ],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "sha256": "bd45ec579b468dd0439019a6fde34123f60d9238e81592a41dc23da6933ead0b",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_5395_2022.parquet",
+    "year": 2022
+  },
+  {
+    "annual_source_sha256": "sha256:9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75",
+    "days": [
+      "2024-03-31",
+      "2024-10-04"
+    ],
+    "id": "site_115",
+    "name": "NSIT Dwarka, Delhi - CPCB",
+    "sha256": "b3cb9da56eec6819d4171c06a58df13697c85e447460a372724c96654c22b993",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_115_2024.parquet",
+    "year": 2024
+  },
+  {
+    "annual_source_sha256": "sha256:9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75",
+    "days": [
+      "2024-03-07",
+      "2024-10-15"
+    ],
+    "id": "site_122",
+    "name": "Mandir Marg, Delhi - DPCC",
+    "sha256": "047550393754125b4f1a6de4c371904119d6c95e4d0504d22443a9807da689d4",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_122_2024.parquet",
+    "year": 2024
+  },
+  {
+    "annual_source_sha256": "sha256:9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75",
+    "days": [
+      "2024-03-29",
+      "2024-10-01"
+    ],
+    "id": "site_1562",
+    "name": "Sri Aurobindo Marg, Delhi - DPCC",
+    "sha256": "ec20ff3a4d90bcde23c27de4ae5e8849f9e5ae5ed1f5a76d536a7833e6a29bec",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1562_2024.parquet",
+    "year": 2024
+  },
+  {
+    "annual_source_sha256": "sha256:9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75",
+    "days": [
+      "2024-04-27",
+      "2024-08-23"
+    ],
+    "id": "site_5393",
+    "name": "Chandni Chowk, Delhi - IITM",
+    "sha256": "859cc3c4221e2f2c58c9f4f248adcc9a11325914ce44e032042c585bdbd4bc6a",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_5393_2024.parquet",
+    "year": 2024
+  },
+  {
+    "annual_source_sha256": "sha256:9d7461778cd7de8f3750dfd4463dccd0969b2110c71cb6aa710ea7d1ac2cde75",
+    "days": [
+      "2024-03-25",
+      "2024-09-30"
+    ],
+    "id": "site_5395",
+    "name": "Lodhi Road, Delhi - IITM",
+    "sha256": "2c9192b7b1a5915dd595704aecd8115e4bfd8428d4eb10f885bf23348f183b73",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_5395_2024.parquet",
+    "year": 2024
+  },
+  {
+    "annual_source_sha256": "sha256:355c55ac3d1702c0094af4d8487fb577f3bbc391769167eb1fa6450c216fdd4e",
+    "days": [
+      "2025-03-07",
+      "2025-09-19"
+    ],
+    "id": "site_1423",
+    "name": "Jahangirpuri, Delhi - DPCC",
+    "sha256": "f4508c2a58d8cbbe5c7b094ab8c7d671106092696ca3d6f1d6ca0af18d83a31b",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1423_2025.parquet",
+    "year": 2025
+  },
+  {
+    "annual_source_sha256": "sha256:355c55ac3d1702c0094af4d8487fb577f3bbc391769167eb1fa6450c216fdd4e",
+    "days": [
+      "2025-03-27",
+      "2025-10-04"
+    ],
+    "id": "site_1424",
+    "name": "Jawaharlal Nehru Stadium, Delhi - DPCC",
+    "sha256": "b54b7591e1f51aa0c2f3dd8daae465fa11ba012e2d72942ed39716a917472acc",
+    "unmapped_quarters": "data/experimental/observations_v1/quarters/site_1424_2025.parquet",
+    "year": 2025
+  }
+]

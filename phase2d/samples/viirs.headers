@@ -1,0 +1,17 @@
+HTTP/1.1 206 Partial Content
+Server: nginx
+Date: Fri, 04 Dec 2026 21:56:16 GMT
+Content-Type: text/csv
+Content-Length: 16384
+Connection: keep-alive
+content-range: bytes 0-16383/50570367
+accept-ranges: bytes
+last-modified: Sat, 10 Oct 2026 13:22:43 GMT
+x-rgw-object-type: Normal
+etag: "2f432b48d7d081615effe851bdd0fac3"
+x-amz-meta-md5: 2f432b48d7d081615effe851bdd0fac3
+x-amz-meta-sha256: d2d173f93ea906f03e2c1ad29560d57160460698ede5e40fe04d9861f00ea6a4
+x-amz-request-id: tx00000205d78bc2fcdbed6-006b1336ff-492406470-default
+Request-ID: b5601470870a609a1268b5f761f2de60
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+

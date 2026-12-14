@@ -1,0 +1,12 @@
+services:
+  dashboard:
+    environment:
+      AQI_EXPLANATIONS: /run/aqi/explanations
+      AQI_EXPLANATIONS_SHA256: "${AQI_EXPLANATIONS_SHA256:?Pin the full explanation manifest SHA-256}"
+    volumes:
+      - type: bind
+        source: "${AQI_EXPLANATIONS:?Set the trusted Phase 9 output directory}"
+        target: /run/aqi/explanations
+        read_only: true
+        bind:
+          create_host_path: false

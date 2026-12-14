@@ -1,0 +1,13 @@
+{
+  "version": "synthetic-fixture-v1",
+  "description": "Handwritten coefficients and offsets for UI testing. No observations, labels, or fitted parameters.",
+  "station_ids": ["site_301", "site_1420", "site_5024"],
+  "products": {
+    "daily_aqi": {"intercept": 45.0, "multiplier": 1.25},
+    "hourly_pm25": {
+      "intercept": 35.0,
+      "multiplier": 1.05,
+      "hourly_offsets": [30, 27, 24, 22, 23, 26, 33, 43, 54, 55, 43, 27, 10, -3, -8, -4, 6, 21, 43, 62, 74, 82, 80, 65]
+    }
+  }
+}

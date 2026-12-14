@@ -1,0 +1,23 @@
+{
+  "version": "observations_v1",
+  "years": [2022, 2023, 2024, 2025],
+  "scope": "Delhi",
+  "time_zone": "Asia/Kolkata",
+  "quarter_minutes": 15,
+  "minimum_valid_quarters": 3,
+  "offset_candidates_minutes_to_IST_start": {"utc_start":330,"utc_end":315,"local_start":0,"local_end":-15},
+  "verification": {
+    "sample_design": "Per station and source year choose two distinct days nearest the 25% and 75% positions of days having at least 80 nonnegative raw PM2.5 quarters; tie by earlier date. Use first for selection, second only for confirmation. No resampling on failure.",
+    "minimum_raw_quarters_per_sample_day":80,
+    "minimum_common_quarters":48,
+    "minimum_distinct_reference_values":10,
+    "quarter_absolute_tolerance_ug_m3":0.11,
+    "minimum_agreement_fraction":0.90,
+    "minimum_advantage_over_runner_up":0.20,
+    "maximum_mae_ug_m3":2.0,
+    "minimum_complete_confirmation_hours":10,
+    "minimum_hour_agreement_fraction":0.90,
+    "hour_absolute_tolerance_ug_m3":0.11
+  },
+  "review_flags_only": {"high_concentration":{"pm25":500,"pm10":600,"no2":400,"so2":1600,"nh3":1800,"co":34,"ozone":748},"flatline_quarters":16,"pm25_jump_ug_m3":150}
+}

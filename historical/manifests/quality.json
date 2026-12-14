@@ -1,0 +1,61 @@
+{
+  "overall": {
+    "duplicate_key_rows": 0,
+    "empty_hours": 12244,
+    "hourly_rows": 1482155,
+    "invalid_timestamps": 0,
+    "missing_availability": 5869985,
+    "source_rows": 5869985
+  },
+  "species": {
+    "co": {
+      "conflict_hours": 0,
+      "raw_missing": 1175949,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 27422
+    },
+    "nh3": {
+      "conflict_hours": 0,
+      "raw_missing": 2064402,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 875
+    },
+    "no2": {
+      "conflict_hours": 0,
+      "raw_missing": 946807,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 3015
+    },
+    "ozone": {
+      "conflict_hours": 0,
+      "raw_missing": 1158603,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 2093
+    },
+    "pm10": {
+      "conflict_hours": 0,
+      "raw_missing": 1109086,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 41900
+    },
+    "pm25": {
+      "conflict_hours": 105,
+      "raw_missing": 914098,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 19230
+    },
+    "so2": {
+      "conflict_hours": 0,
+      "raw_missing": 2075329,
+      "raw_negative": 0,
+      "raw_nonfinite": 0,
+      "review_hours": 2982
+    }
+  }
+}

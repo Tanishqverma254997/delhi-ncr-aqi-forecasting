@@ -1,0 +1,574 @@
+{
+  "paired_hour_checks": [
+    {
+      "error_sum": {
+        "old": 1167.0,
+        "rebuilt": 0.03000000000000025
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 68,
+      "station": "site_103",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 68
+      }
+    },
+    {
+      "error_sum": {
+        "old": 2029.5625,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_104",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1454.6075000000003,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 66,
+      "station": "site_105",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 66
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1924.5100000000002,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_106",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1809.8025,
+        "rebuilt": 0.5274999999999999
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 69,
+      "station": "site_107",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 68
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1736.1100000000001,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 72,
+      "station": "site_108",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 72
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1655.2175000000002,
+        "rebuilt": 0.14999999999999858
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 69,
+      "station": "site_109",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 68
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1647.4250000000002,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 54,
+      "station": "site_113",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 54
+      }
+    },
+    {
+      "error_sum": {
+        "old": 929.03,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 66,
+      "station": "site_114",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 66
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1067.855,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 45,
+      "station": "site_115",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 45
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1964.17,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 69,
+      "station": "site_117",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 69
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1030.78,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 69,
+      "station": "site_118",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 69
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1071.635,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 66,
+      "station": "site_119",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 66
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1954.0,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 47,
+      "station": "site_122",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 47
+      }
+    },
+    {
+      "error_sum": {
+        "old": 2050.83,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_124",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 2343.0,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 72,
+      "station": "site_125",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 72
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1111.17,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_1420",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 954.75,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 67,
+      "station": "site_1421",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 67
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1960.75,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_1422",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1300.58,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2024-12-31 23:00:00+05:30",
+      "pairs": 47,
+      "station": "site_1423",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 47
+      }
+    },
+    {
+      "error_sum": {
+        "old": 609.0,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2024-12-31 23:00:00+05:30",
+      "pairs": 46,
+      "station": "site_1424",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 46
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1218.75,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 72,
+      "station": "site_1425",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 72
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1526.92,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 69,
+      "station": "site_1426",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 69
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1432.83,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 69,
+      "station": "site_1427",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 69
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1303.5,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_1428",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1394.0,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 70,
+      "station": "site_1429",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 70
+      }
+    },
+    {
+      "error_sum": {
+        "old": 3225.0,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 72,
+      "station": "site_1430",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 72
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1931.0,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_1431",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1909.75,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 70,
+      "station": "site_1432",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 70
+      }
+    },
+    {
+      "error_sum": {
+        "old": 2448.25,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 66,
+      "station": "site_1434",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 66
+      }
+    },
+    {
+      "error_sum": {
+        "old": 3102.92,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_1435",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1031.25,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 67,
+      "station": "site_1560",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 67
+      }
+    },
+    {
+      "error_sum": {
+        "old": 3144.25,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 72,
+      "station": "site_1561",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 72
+      }
+    },
+    {
+      "error_sum": {
+        "old": 812.25,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 41,
+      "station": "site_1562",
+      "within_tolerance": {
+        "old": 1,
+        "rebuilt": 41
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1402.58,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 71,
+      "station": "site_1563",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 71
+      }
+    },
+    {
+      "error_sum": {
+        "old": 2458.75,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 63,
+      "station": "site_301",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 63
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1829.4099999999999,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 66,
+      "station": "site_5024",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 66
+      }
+    },
+    {
+      "error_sum": {
+        "old": 253.305,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 42,
+      "station": "site_5393",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 42
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1915.3950000000002,
+        "rebuilt": 0.0
+      },
+      "first": "2023-01-01 00:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 44,
+      "station": "site_5395",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 44
+      }
+    },
+    {
+      "error_sum": {
+        "old": 1010.5999999999999,
+        "rebuilt": 0.0
+      },
+      "first": "2025-12-01 13:00:00+05:30",
+      "last": "2025-12-31 23:00:00+05:30",
+      "pairs": 21,
+      "station": "site_6060",
+      "within_tolerance": {
+        "old": 0,
+        "rebuilt": 21
+      }
+    }
+  ],
+  "protected_files": 14,
+  "totals": {
+    "grid_station_days": 42045,
+    "legacy_distinct_station_hours": 1367168,
+    "legacy_pm25_nonnull": 1274178,
+    "legacy_rows": 1367285,
+    "missing_quarter_slots_inside_grid": 183824,
+    "present_quarter_slots_inside_grid": 3852444,
+    "station_days_24_pm25": 28780
+  }
+}

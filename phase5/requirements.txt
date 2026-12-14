@@ -1,0 +1,2 @@
+-r ../phase4/requirements.txt
+xgboost==3.4.1

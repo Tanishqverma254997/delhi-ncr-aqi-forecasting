@@ -1,0 +1,2 @@
+-r ../phase5/requirements.txt
+optuna==4.9.0

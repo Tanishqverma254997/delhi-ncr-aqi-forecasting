@@ -1,0 +1,656 @@
+{
+  "id": "site_122",
+  "months": [
+    {
+      "conflicts": [
+        {
+          "annual": 234.0,
+          "archive": 351.0,
+          "start_ist": "2018-01-01T22:15:00+05:30"
+        },
+        {
+          "annual": 212.67,
+          "archive": 319.0,
+          "start_ist": "2018-01-01T23:45:00+05:30"
+        },
+        {
+          "annual": 234.0,
+          "archive": 351.0,
+          "start_ist": "2018-01-02T01:15:00+05:30"
+        },
+        {
+          "annual": 219.33,
+          "archive": 329.0,
+          "start_ist": "2018-01-02T17:15:00+05:30"
+        },
+        {
+          "annual": 222.67,
+          "archive": 334.0,
+          "start_ist": "2018-01-02T18:45:00+05:30"
+        },
+        {
+          "annual": 220.0,
+          "archive": 330.0,
+          "start_ist": "2018-01-02T20:30:00+05:30"
+        },
+        {
+          "annual": 114.67,
+          "archive": 172.0,
+          "start_ist": "2018-01-03T08:45:00+05:30"
+        },
+        {
+          "annual": 212.0,
+          "archive": 318.0,
+          "start_ist": "2018-01-04T01:00:00+05:30"
+        },
+        {
+          "annual": 117.33,
+          "archive": 176.0,
+          "start_ist": "2018-01-04T07:00:00+05:30"
+        },
+        {
+          "annual": 118.67,
+          "archive": 178.0,
+          "start_ist": "2018-01-05T08:45:00+05:30"
+        },
+        {
+          "annual": 234.67,
+          "archive": 352.0,
+          "start_ist": "2018-01-05T15:15:00+05:30"
+        },
+        {
+          "annual": 236.67,
+          "archive": 355.0,
+          "start_ist": "2018-01-07T00:30:00+05:30"
+        },
+        {
+          "annual": 42.67,
+          "archive": 64.0,
+          "start_ist": "2018-01-08T16:30:00+05:30"
+        },
+        {
+          "annual": 242.0,
+          "archive": 363.0,
+          "start_ist": "2018-01-09T00:15:00+05:30"
+        },
+        {
+          "annual": 146.67,
+          "archive": 220.0,
+          "start_ist": "2018-01-10T04:45:00+05:30"
+        },
+        {
+          "annual": 51.33,
+          "archive": 77.0,
+          "start_ist": "2018-01-10T16:15:00+05:30"
+        },
+        {
+          "annual": 112.0,
+          "archive": 168.0,
+          "start_ist": "2018-01-10T21:15:00+05:30"
+        },
+        {
+          "annual": 113.33,
+          "archive": 170.0,
+          "start_ist": "2018-01-11T02:15:00+05:30"
+        },
+        {
+          "annual": 119.33,
+          "archive": 179.0,
+          "start_ist": "2018-01-11T07:15:00+05:30"
+        },
+        {
+          "annual": 132.67,
+          "archive": 199.0,
+          "start_ist": "2018-01-11T11:00:00+05:30"
+        },
+        {
+          "annual": 102.67,
+          "archive": 154.0,
+          "start_ist": "2018-01-11T12:15:00+05:30"
+        },
+        {
+          "annual": 60.67,
+          "archive": 91.0,
+          "start_ist": "2018-01-11T17:15:00+05:30"
+        },
+        {
+          "annual": 90.67,
+          "archive": 136.0,
+          "start_ist": "2018-01-11T19:30:00+05:30"
+        },
+        {
+          "annual": 181.33,
+          "archive": 272.0,
+          "start_ist": "2018-01-11T22:15:00+05:30"
+        },
+        {
+          "annual": 99.33,
+          "archive": 149.0,
+          "start_ist": "2018-01-12T03:15:00+05:30"
+        },
+        {
+          "annual": 110.67,
+          "archive": 166.0,
+          "start_ist": "2018-01-12T08:15:00+05:30"
+        },
+        {
+          "annual": 152.0,
+          "archive": 228.0,
+          "start_ist": "2018-01-12T10:15:00+05:30"
+        },
+        {
+          "annual": 123.33,
+          "archive": 185.0,
+          "start_ist": "2018-01-12T13:15:00+05:30"
+        },
+        {
+          "annual": 80.0,
+          "archive": 120.0,
+          "start_ist": "2018-01-12T18:15:00+05:30"
+        },
+        {
+          "annual": 152.67,
+          "archive": 229.0,
+          "start_ist": "2018-01-12T23:15:00+05:30"
+        },
+        {
+          "annual": 281.33,
+          "archive": 422.0,
+          "start_ist": "2018-01-13T04:15:00+05:30"
+        },
+        {
+          "annual": 234.67,
+          "archive": 352.0,
+          "start_ist": "2018-01-13T09:15:00+05:30"
+        },
+        {
+          "annual": 124.0,
+          "archive": 186.0,
+          "start_ist": "2018-01-13T13:15:00+05:30"
+        },
+        {
+          "annual": 124.0,
+          "archive": 186.0,
+          "start_ist": "2018-01-13T14:15:00+05:30"
+        },
+        {
+          "annual": 185.33,
+          "archive": 278.0,
+          "start_ist": "2018-01-14T01:15:00+05:30"
+        },
+        {
+          "annual": 222.0,
+          "archive": 333.0,
+          "start_ist": "2018-01-14T10:15:00+05:30"
+        },
+        {
+          "annual": 70.67,
+          "archive": 106.0,
+          "start_ist": "2018-01-14T20:15:00+05:30"
+        },
+        {
+          "annual": 70.67,
+          "archive": 106.0,
+          "start_ist": "2018-01-14T20:45:00+05:30"
+        },
+        {
+          "annual": 169.33,
+          "archive": 254.0,
+          "start_ist": "2018-01-15T01:15:00+05:30"
+        },
+        {
+          "annual": 169.33,
+          "archive": 254.0,
+          "start_ist": "2018-01-15T09:45:00+05:30"
+        },
+        {
+          "annual": 96.67,
+          "archive": 145.0,
+          "start_ist": "2018-01-15T14:45:00+05:30"
+        },
+        {
+          "annual": 96.67,
+          "archive": 145.0,
+          "start_ist": "2018-01-15T18:30:00+05:30"
+        },
+        {
+          "annual": 58.67,
+          "archive": 88.0,
+          "start_ist": "2018-01-17T17:15:00+05:30"
+        },
+        {
+          "annual": 202.0,
+          "archive": 303.0,
+          "start_ist": "2018-01-17T22:15:00+05:30"
+        },
+        {
+          "annual": 210.67,
+          "archive": 316.0,
+          "start_ist": "2018-01-18T03:15:00+05:30"
+        },
+        {
+          "annual": 159.33,
+          "archive": 239.0,
+          "start_ist": "2018-01-18T08:15:00+05:30"
+        },
+        {
+          "annual": 179.33,
+          "archive": 269.0,
+          "start_ist": "2018-01-18T10:45:00+05:30"
+        },
+        {
+          "annual": 107.33,
+          "archive": 161.0,
+          "start_ist": "2018-01-18T13:15:00+05:30"
+        },
+        {
+          "annual": 105.33,
+          "archive": 158.0,
+          "start_ist": "2018-01-18T18:15:00+05:30"
+        },
+        {
+          "annual": 241.33,
+          "archive": 362.0,
+          "start_ist": "2018-01-18T23:15:00+05:30"
+        },
+        {
+          "annual": 190.5,
+          "archive": 381.0,
+          "start_ist": "2018-01-19T04:00:00+05:30"
+        },
+        {
+          "annual": 254.0,
+          "archive": 381.0,
+          "start_ist": "2018-01-19T04:15:00+05:30"
+        },
+        {
+          "annual": 234.67,
+          "archive": 352.0,
+          "start_ist": "2018-01-19T09:15:00+05:30"
+        },
+        {
+          "annual": 102.67,
+          "archive": 154.0,
+          "start_ist": "2018-01-19T14:15:00+05:30"
+        },
+        {
+          "annual": 97.33,
+          "archive": 146.0,
+          "start_ist": "2018-01-19T19:15:00+05:30"
+        },
+        {
+          "annual": 212.67,
+          "archive": 319.0,
+          "start_ist": "2018-01-19T22:00:00+05:30"
+        },
+        {
+          "annual": 114.0,
+          "archive": 171.0,
+          "start_ist": "2018-01-20T04:15:00+05:30"
+        },
+        {
+          "annual": 168.0,
+          "archive": 252.0,
+          "start_ist": "2018-01-20T09:15:00+05:30"
+        },
+        {
+          "annual": 55.33,
+          "archive": 83.0,
+          "start_ist": "2018-01-21T14:45:00+05:30"
+        },
+        {
+          "annual": 156.67,
+          "archive": 235.0,
+          "start_ist": "2018-01-21T22:30:00+05:30"
+        },
+        {
+          "annual": 90.67,
+          "archive": 136.0,
+          "start_ist": "2018-01-22T14:15:00+05:30"
+        },
+        {
+          "annual": 120.0,
+          "archive": 180.0,
+          "start_ist": "2018-01-23T07:15:00+05:30"
+        },
+        {
+          "annual": 101.33,
+          "archive": 152.0,
+          "start_ist": "2018-01-24T01:15:00+05:30"
+        },
+        {
+          "annual": 102.0,
+          "archive": 153.0,
+          "start_ist": "2018-01-24T13:30:00+05:30"
+        },
+        {
+          "annual": 155.33,
+          "archive": 233.0,
+          "start_ist": "2018-01-27T14:00:00+05:30"
+        },
+        {
+          "annual": 69.5,
+          "archive": 139.0,
+          "start_ist": "2018-01-27T16:45:00+05:30"
+        },
+        {
+          "annual": 152.0,
+          "archive": 228.0,
+          "start_ist": "2018-01-27T21:00:00+05:30"
+        },
+        {
+          "annual": 119.33,
+          "archive": 179.0,
+          "start_ist": "2018-01-28T13:15:00+05:30"
+        },
+        {
+          "annual": 119.33,
+          "archive": 179.0,
+          "start_ist": "2018-01-28T13:30:00+05:30"
+        },
+        {
+          "annual": 2.0,
+          "archive": 3.0,
+          "start_ist": "2018-01-28T17:15:00+05:30"
+        },
+        {
+          "annual": 186.0,
+          "archive": 279.0,
+          "start_ist": "2018-01-29T00:15:00+05:30"
+        },
+        {
+          "annual": 113.33,
+          "archive": 170.0,
+          "start_ist": "2018-01-29T10:15:00+05:30"
+        },
+        {
+          "annual": 2.67,
+          "archive": 4.0,
+          "start_ist": "2018-01-29T15:15:00+05:30"
+        },
+        {
+          "annual": 80.67,
+          "archive": 121.0,
+          "start_ist": "2018-01-29T19:15:00+05:30"
+        },
+        {
+          "annual": 86.0,
+          "archive": 129.0,
+          "start_ist": "2018-01-29T20:15:00+05:30"
+        },
+        {
+          "annual": 87.33,
+          "archive": 131.0,
+          "start_ist": "2018-01-30T01:15:00+05:30"
+        },
+        {
+          "annual": 109.33,
+          "archive": 164.0,
+          "start_ist": "2018-01-30T06:15:00+05:30"
+        },
+        {
+          "annual": 138.67,
+          "archive": 208.0,
+          "start_ist": "2018-01-30T07:15:00+05:30"
+        },
+        {
+          "annual": 178.0,
+          "archive": 267.0,
+          "start_ist": "2018-01-30T09:00:00+05:30"
+        },
+        {
+          "annual": 133.5,
+          "archive": 267.0,
+          "start_ist": "2018-01-30T09:15:00+05:30"
+        },
+        {
+          "annual": 55.33,
+          "archive": 83.0,
+          "start_ist": "2018-01-30T18:15:00+05:30"
+        },
+        {
+          "annual": 114.0,
+          "archive": 171.0,
+          "start_ist": "2018-01-31T05:15:00+05:30"
+        },
+        {
+          "annual": 162.67,
+          "archive": 244.0,
+          "start_ist": "2018-01-31T09:30:00+05:30"
+        },
+        {
+          "annual": 68.0,
+          "archive": 102.0,
+          "start_ist": "2018-01-31T14:15:00+05:30"
+        },
+        {
+          "annual": 128.0,
+          "archive": 192.0,
+          "start_ist": "2018-01-31T21:00:00+05:30"
+        }
+      ],
+      "file": "2018/01-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 232,
+      "missing_archive": 228,
+      "paired": 2744,
+      "sha256": "7c5a1a4ceda8adfefe8c132ed4f285e94525d54a0f7f54371f13ec80eab63172"
+    },
+    {
+      "conflicts": [
+        {
+          "annual": 153.33,
+          "archive": 230.0,
+          "start_ist": "2018-02-01T02:15:00+05:30"
+        },
+        {
+          "annual": 153.33,
+          "archive": 230.0,
+          "start_ist": "2018-02-01T02:30:00+05:30"
+        },
+        {
+          "annual": 140.0,
+          "archive": 210.0,
+          "start_ist": "2018-02-01T07:15:00+05:30"
+        },
+        {
+          "annual": 154.67,
+          "archive": 232.0,
+          "start_ist": "2018-02-01T12:15:00+05:30"
+        },
+        {
+          "annual": 107.33,
+          "archive": 161.0,
+          "start_ist": "2018-02-01T21:15:00+05:30"
+        },
+        {
+          "annual": 77.33,
+          "archive": 116.0,
+          "start_ist": "2018-02-02T03:15:00+05:30"
+        },
+        {
+          "annual": 116.67,
+          "archive": 175.0,
+          "start_ist": "2018-02-02T08:15:00+05:30"
+        },
+        {
+          "annual": 145.33,
+          "archive": 218.0,
+          "start_ist": "2018-02-02T11:00:00+05:30"
+        },
+        {
+          "annual": 96.0,
+          "archive": 144.0,
+          "start_ist": "2018-02-02T22:30:00+05:30"
+        },
+        {
+          "annual": 49.33,
+          "archive": 74.0,
+          "start_ist": "2018-02-03T01:15:00+05:30"
+        },
+        {
+          "annual": 61.33,
+          "archive": 92.0,
+          "start_ist": "2018-02-03T03:30:00+05:30"
+        },
+        {
+          "annual": 66.5,
+          "archive": 133.0,
+          "start_ist": "2018-02-03T06:15:00+05:30"
+        },
+        {
+          "annual": 188.0,
+          "archive": 282.0,
+          "start_ist": "2018-02-03T10:45:00+05:30"
+        },
+        {
+          "annual": 93.33,
+          "archive": 140.0,
+          "start_ist": "2018-02-04T01:30:00+05:30"
+        },
+        {
+          "annual": 98.67,
+          "archive": 148.0,
+          "start_ist": "2018-02-04T03:45:00+05:30"
+        },
+        {
+          "annual": 87.33,
+          "archive": 131.0,
+          "start_ist": "2018-02-06T22:00:00+05:30"
+        },
+        {
+          "annual": 46.67,
+          "archive": 70.0,
+          "start_ist": "2018-02-07T15:30:00+05:30"
+        },
+        {
+          "annual": 118.67,
+          "archive": 178.0,
+          "start_ist": "2018-02-08T00:15:00+05:30"
+        },
+        {
+          "annual": 180.67,
+          "archive": 271.0,
+          "start_ist": "2018-02-08T05:30:00+05:30"
+        },
+        {
+          "annual": 63.0,
+          "archive": 126.0,
+          "start_ist": "2018-02-08T14:45:00+05:30"
+        },
+        {
+          "annual": 54.5,
+          "archive": 109.0,
+          "start_ist": "2018-02-08T15:00:00+05:30"
+        },
+        {
+          "annual": 47.33,
+          "archive": 71.0,
+          "start_ist": "2018-02-08T16:00:00+05:30"
+        },
+        {
+          "annual": 54.67,
+          "archive": 82.0,
+          "start_ist": "2018-02-10T18:00:00+05:30"
+        },
+        {
+          "annual": 101.33,
+          "archive": 152.0,
+          "start_ist": "2018-02-10T23:45:00+05:30"
+        },
+        {
+          "annual": 58.0,
+          "archive": 87.0,
+          "start_ist": "2018-02-12T15:45:00+05:30"
+        }
+      ],
+      "file": "2018/02-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 22,
+      "missing_archive": 18,
+      "paired": 2666,
+      "sha256": "44dd09fa5f2025bc97eb8d5db0d54778ca8b441665dbd7d82352389c9f71ae11"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/03-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 100,
+      "missing_archive": 92,
+      "paired": 2876,
+      "sha256": "5f9dc7b3bc396411974f29ce301c6919eca392a4c4e2567aba99d19e512ff44b"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/04-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 83,
+      "missing_archive": 75,
+      "paired": 2797,
+      "sha256": "9fe788f3124e199a4b112010f037f2ee05fc5cf7a1a6f246b786ff55271729f6"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/05-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 281,
+      "missing_archive": 281,
+      "paired": 2695,
+      "sha256": "aec1b2abccaee8cd55979d906f959a5e6f5570925721f8a77ed5904e08951ec0"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/06-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 90,
+      "missing_archive": 90,
+      "paired": 2790,
+      "sha256": "08eb9fc5507e34caa3378354c67d9d2cf6fa54fc1dc13e1e06d170c2f47f58af"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/07-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 170,
+      "missing_archive": 154,
+      "paired": 2806,
+      "sha256": "0a0899517c68983dfc899761091db06d56ad005859c41876f8155642f8f2db58"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/08-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 229,
+      "missing_archive": 223,
+      "paired": 2747,
+      "sha256": "a788debdcbb38a3ae3994f2a06f4a5e92be505dcaef9e354d21cc3058a0b6f27"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/09-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 374,
+      "missing_archive": 370,
+      "paired": 2506,
+      "sha256": "12d3f908b44f8d4ff9cf2d88abd6334d1ab69999d3206e0aa7dc58d060fa366e"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/10-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 122,
+      "missing_archive": 122,
+      "paired": 2854,
+      "sha256": "254de4a43fed65e69dacc746606fe391dea153b07cae5a40f80017efda6a843c"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/11-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 70,
+      "missing_archive": 62,
+      "paired": 2810,
+      "sha256": "5dc029ca055ad3cf594b87db9ff70b76dd04d7625888b42c25d10e3c81b8ed44"
+    },
+    {
+      "conflicts": [],
+      "file": "2018/12-Delhi-Mandir Marg, Delhi - DPCC.csv",
+      "missing_annual": 138,
+      "missing_archive": 138,
+      "paired": 2838,
+      "sha256": "6414b7cd287bf86c3b337c3f216fe47fa8151aabc6ae11c3fda8748887a3cf88"
+    }
+  ],
+  "pollutant": "pm25",
+  "tolerance": 0.11,
+  "year": 2018
+}
