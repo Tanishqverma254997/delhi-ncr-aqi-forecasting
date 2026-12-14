@@ -110,17 +110,11 @@ def workbook(data, sid, issue):
     return hourly[SPECIES].reindex(index)
 
 
-def observations(folder, issue):
+def inventory(folder, issue):
     directory, receipt = read(folder / "directory.pdf", issue, DIRECTORY["source_url"])
     if hashlib.sha256(directory).hexdigest() != DIRECTORY["sha256"]:
         raise ValueError("CPCB directory changed, review station identities")
-    histories = {}
     times = {"directory": receipt}
-    for sid in NAMES:
-        data, times[sid] = read(folder / f"{sid}.xlsx", issue, URL)
-        if times[sid] < issue - 3 * HOUR:
-            raise ValueError("Workbook predates observation end")
-        histories[sid] = workbook(data, sid, issue)
     sites, matched = None, set()
     if (folder / "ogd.json.json").exists():
         data, times["ogd"] = read(folder / "ogd.json", issue, OGD)
@@ -130,6 +124,17 @@ def observations(folder, issue):
         ):
             raise ValueError("Stale OGD station inventory")
         sites, matched = station_matches(rows)
+    return times, sites, matched
+
+
+def observations(folder, issue):
+    times, sites, matched = inventory(folder, issue)
+    histories = {}
+    for sid in NAMES:
+        data, times[sid] = read(folder / f"{sid}.xlsx", issue, URL)
+        if times[sid] < issue - 3 * HOUR:
+            raise ValueError("Workbook predates observation end")
+        histories[sid] = workbook(data, sid, issue)
     return histories, times, sites, matched
 
 

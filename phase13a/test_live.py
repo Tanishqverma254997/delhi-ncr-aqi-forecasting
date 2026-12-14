@@ -21,6 +21,7 @@ from .collect import (
     DIRECTORY,
     HOUR,
     NAMES,
+    OGD,
     Collector,
     export,
     gfs_url,
@@ -51,7 +52,20 @@ class Controls(unittest.TestCase):
         self.assertEqual(daily.rush_pm_hours.iloc[0], 0)
         self.assertEqual(list(hourly.lead_hours), list(range(2, 26)))
         with self.assertRaises(ValueError):
-            calendar(date(2027, 1, 1))
+            calendar(date(2028, 1, 1))
+
+    def test_calendar_2027(self):
+        daily, hours = calendar(date(2027, 1, 1))
+        self.assertEqual(hours.days_from_diwali.iloc[0], -301)
+        self.assertEqual(daily.public_holiday_hours.iloc[0], 0)
+        festival, hours = calendar(date(2027, 10, 29))
+        self.assertEqual(festival.diwali_hours.iloc[0], 16)
+        self.assertEqual(hours.diwali_evening.sum(), 6)
+        self.assertEqual(hours.public_holiday.sum(), 24)
+        self.assertEqual(hours.rush_pm.sum(), 0)
+        after, _ = calendar(date(2027, 10, 30))
+        self.assertEqual(after.diwali_evening_hours.iloc[0], 6)
+        self.assertEqual(calendar(date(2027, 12, 31))[1].shape[0], 24)
 
     def test_name_agency_location_all_required(self):
         y, x = COORDS["site_301"]
@@ -92,6 +106,22 @@ class Controls(unittest.TestCase):
             folder = Path(tmp)
             with self.assertRaises(ValueError):
                 Collector(folder, ISSUE).save("directory.pdf", DIRECTORY["source_url"], b"%PDF")
+            self.assertEqual(list(folder.iterdir()), [])
+
+    def test_stale_inventory_or_transfer_crossing_deadline(self):
+        stale = {"total": 1, "records": [{"last_update": "13-12-2026 23:00:00"}]}
+        with TemporaryDirectory() as tmp, patch("phase13a.collect.download") as download:
+            folder = Path(tmp)
+            download.return_value = json.dumps(stale).encode()
+            with self.assertRaisesRegex(ValueError, "Stale OGD"):
+                Collector(folder, ISSUE).save("ogd.json", OGD, b"{")
+            download.return_value = b"%PDF"
+            with patch("phase13a.collect.datetime") as clock:
+                clock.now.side_effect = [ISSUE - HOUR, ISSUE]
+                with self.assertRaisesRegex(ValueError, "Late transfer"):
+                    Collector(folder, ISSUE, deadline=ISSUE).save(
+                        "directory.pdf", DIRECTORY["source_url"], b"%PDF"
+                    )
             self.assertEqual(list(folder.iterdir()), [])
 
 

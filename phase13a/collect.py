@@ -142,8 +142,9 @@ def read(path, issue, expected_url):
 
 
 class Collector:
-    def __init__(self, folder, issue):
+    def __init__(self, folder, issue, *, deadline=None):
         self.folder, self.issue = folder, issue
+        self.deadline = deadline
         self.next_request = {}
         folder.mkdir(parents=True, exist_ok=True)
 
@@ -157,18 +158,27 @@ class Collector:
 
         def request(issue, *, timeout):
             time.sleep(max(0, self.next_request.get(host, 0) - time.monotonic()))
+            if self.deadline and datetime.now(UTC) >= self.deadline:
+                raise ValueError("Collection deadline passed")
             body = export(issue, sid) if sid else None
             try:
                 data = download(url, body, timeout)
                 received = datetime.now(UTC)
             finally:
                 self.next_request[host] = time.monotonic() + pause
+            if self.deadline and received >= self.deadline:
+                raise ValueError("Late transfer, cannot stage this issue")
             if not data.startswith(magic):
                 raise ValueError(f"Unexpected response for {name}")
             if url.startswith(OGD):
                 result = json.loads(data)
                 if not result.get("records") or int(result["total"]) != len(result["records"]):
                     raise ValueError("Incomplete OGD inventory")
+                if any(
+                    datetime.strptime(r["last_update"], "%d-%m-%Y %H:%M:%S").date() != issue.date()
+                    for r in result["records"]
+                ):
+                    raise ValueError("Stale OGD inventory, leaving checkpoint empty")
                 data = json.dumps(result["records"]).encode()
             receipt = {
                 "issue": issue.isoformat(),

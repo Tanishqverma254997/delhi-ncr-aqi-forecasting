@@ -25,12 +25,32 @@ from phase9.config import load_frozen_models
 from .collect import COORDS, HOUR, NAMES
 
 # GNCTD general holidays, notification 53/812/GAD/CN/2025 and the 13 Dec amendment.
-# Scope is December issues/targets only. Include Diwali for the relative day count.
-DIWALI = {2026: date(2026, 11, 8)}
+# The 2027 source is DoPT 12/2/2023-JCA, Annexure I (Delhi central offices).
+# Notice dates enter the model at the following IST midnight, as in Phase 2D.
+DIWALI = {2026: date(2026, 11, 8), 2027: date(2027, 10, 29)}
+DELHI_CENTRAL_2027 = {
+    (1, 26): "Republic Day",
+    (3, 10): "Id-ul-Fitr",
+    (3, 23): "Holi",
+    (3, 26): "Good Friday",
+    (4, 15): "Ram Navami",
+    (4, 19): "Mahavir Jayanti",
+    (5, 17): "Bakrid",
+    (5, 20): "Buddha Purnima",
+    (6, 16): "Muharram",
+    (8, 15): "Independence Day and Milad-un-Nabi",
+    (8, 25): "Janmashtami",
+    (10, 2): "Gandhi Jayanti",
+    (10, 9): "Dussehra",
+    (10, 29): "Diwali",
+    (11, 14): "Guru Nanak Jayanti",
+    (12, 25): "Christmas",
+}
 HOLIDAYS = {
     DIWALI[2026]: date(2025, 12, 5),
     date(2026, 12, 25): date(2025, 12, 5),
     date(2026, 12, 14): date(2026, 12, 14),
+    **{date(2027, m, d): date(2026, 7, 17) for m, d in DELHI_CENTRAL_2027},
 }
 
 
@@ -38,7 +58,7 @@ def calendar(target):
     day = schedule_for(DAILY, target)
     hours = schedule_for(HOURLY, target)
     issue = day.issue
-    if not date(2026, 12, 1) <= issue.astimezone(IST).date() < target <= date(2026, 12, 31):
+    if not date(2026, 12, 1) <= issue.astimezone(IST).date() < target <= date(2027, 12, 31):
         raise ValueError("Update the reviewed Delhi calendar for this issue and target")
 
     def flags(start):

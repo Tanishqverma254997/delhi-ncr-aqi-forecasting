@@ -1,5 +1,7 @@
 # Phase 13A · Live input feasibility
 
+**15 December update** · Use [the one-command private issue trial](TRIAL.md) for the 22:00 IST issue. The results below describe the earlier feasibility audit.
+
 **No live forecast was issued.** For the 15 December 2026 target the issue was 14 December at 22:00 IST (16:30 UTC). The 56 input transfers finished between 22:33:49 and 22:36:28 IST. The private batch rejected the late receipts. A separate offline compatibility test ran all eight fitted models on the measured inputs and discarded the results. This establishes input compatibility for one date. Timely collection, issuance and public delivery remain unproven.
 
 [Audit with station IDs, missing lags, checksums, byte counts and measured UTC receipts](audit-2026-12-15.json) · [Frozen definitions](../phase3a/FEATURE_DICTIONARY.md) · [Weather definitions](../phase3b/FEATURE_DICTIONARY.md) · [Model release](../phase10/REPORT.md)
@@ -42,7 +44,7 @@ The experiment uses the 31 corroborated sites for city features and requires com
 
 The historical bulletin URL returned HTML with HTTP 200. The current national files for [13 December](https://cpcb.gov.in/backend/storage/daily_aqi_bulletin/AQI_Bulletin_20261213.pdf) and [8 December](https://cpcb.gov.in/backend/storage/daily_aqi_bulletin/AQI_Bulletin_20261208.pdf) passed the [historical parser](../historical/bulletins.py). Both had one Delhi row on page 5. It checks the printed date, previous 24 hours ending at 16:00, category, range and revision markers. Phase 3A applies the additional 24-hour availability policy for target minus two and seven days. Raw PDFs and extracted values stay local.
 
-Phase 2D ends in 2025. [Live calendar code](features.py) covers issues and targets both in December 2026 using the [GNCTD general holidays](https://egazette.gov.in/WriteReadData/2025/268239.pdf#page=3) and [13 December amendment](https://egazette.gov.in/WriteReadData/2026/278723.pdf#page=2). The latter makes 14 December a holiday known at the issue, contributing eight holiday hours and removing the evening commute flag. Diwali was 8 November. Check new orders and extend the ledger before the year boundary. Unknown dates fail closed.
+Phase 2D ends in 2025. [Live calendar code](features.py) covers December 2026 using the [GNCTD general holidays](https://egazette.gov.in/WriteReadData/2025/268239.pdf#page=3) and [13 December amendment](https://egazette.gov.in/WriteReadData/2026/278723.pdf#page=2). The latter makes 14 December a holiday known at the issue, contributing eight holiday hours and removing the evening commute flag. Diwali was 8 November. The [2027 extension](TRIAL.md) has a different jurisdiction.
 
 ### NOAA weather
 
@@ -63,7 +65,7 @@ uv pip install --python $python -r phase13a/requirements.txt
 & $python -m unittest phase13a.test_live.Controls -v
 ```
 
-Example for the **next** trial on 15 December IST, targeting 16 December. Run collection on the issue date before 22:00 IST. One serial worker suffices. Start weather and bulletins around 20:30, inventory and stations around 21:35, allowing time for failures. These are proposed times for measurement. No scheduler was enabled.
+The individual commands below are for diagnostics. Use [the trial runner](TRIAL.md) for issuance. Never run separate collectors alongside it.
 
 ```powershell
 $target = "2026-12-16"
@@ -74,7 +76,7 @@ $target = "2026-12-16"
 & $python -m phase13a.batch --target $target
 ```
 
-The final command reports coverage only. After 22:00 run `& $python -m phase13a.batch --target $target --batch 3` for a private point batch. Delay 6 selects the independent sensitivity scenario. The [batch](batch.py) checks all actual receipts, including the bulletins and final weather transfer, before using the original Phase 10 normalization, coverage and transactional SQLite checkpoints. The complete checked hourly histories feed Phase 3A. The Phase 10 pollution checkpoint records hours with measured PM2.5. The model and projected inputs bind the checkpoint to the daily and hourly features. No live API route or public write exists.
+The final command reports coverage only. The [batch](batch.py) checks actual receipts before using the original Phase 10 normalization, coverage and transactional SQLite checkpoints. The complete checked hourly histories feed Phase 3A. The Phase 10 pollution checkpoint records hours with measured PM2.5. The model and projected inputs bind the checkpoint to the daily and hourly features. No live API route or public write exists.
 
 [Collection](collect.py) uses Phase 10 bounded retries for transport failures, HTTP 408 and 5xx. A 429 stops collection. Raw evidence and receipts stay in ignored `data/phase13a/<target>/`. Use a single writer per source and target. A rerun validates and reuses finished files including their original receipt times. Missing, malformed or revised inputs require investigation. Never edit a receipt or backdate a replacement. For a local measured audit, set `$env:PHASE13A_SNAPSHOT="2026-12-15"` and run `& $python -m unittest phase13a.test_live -v` where the original private collection is available. A fresh checkout can run the offline controls without those files.
 

@@ -38,6 +38,11 @@ jobs:
             phase5.test_holdout_access phase5.test_phase5 phase5b.test_phase5b phase6a.test_phase6a \
             phase6a.test_final phase6c.test_demo phase7.test_phase7 phase8.test_phase8 phase9.test_phase9 \
             phase9.test_recovery phase10.test_artifacts phase10.test_operations -v
+      - name: Phase 13 offline controls
+        if: matrix.component == 'api'
+        run: |
+          python -m pip install --only-binary=:all: pypdfium2==5.15.2 eccodes==2.50.1
+          python -B -m unittest phase13a.test_live.Controls phase13a.test_trial -v
       - name: Dashboard tests
         if: matrix.component == 'dashboard'
         run: python -B -m unittest phase6b.test_phase6b -v
