@@ -62,15 +62,26 @@ resource vault 'Microsoft.KeyVault/vaults@2023-07-01' = {
     softDeleteRetentionInDays: 7
   }
 }
-resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
+resource environment 'Microsoft.App/managedEnvironments@2026-07-01' = {
   name: 'delhi-consumption'
   location: location
   properties: {
-    appLogsConfiguration: { destination: 'none' }
+    // Jobs need WorkloadProfiles mode even when Consumption is the only profile.
+    environmentMode: 'WorkloadProfiles'
+    // Leave the log destination unset. The provider rejects the literal 'none'.
+    appLogsConfiguration: {}
+    publicNetworkAccess: 'Enabled'
+    zoneRedundant: false
+    peerAuthentication: { mtls: { enabled: false } }
+    peerTrafficConfiguration: { encryption: { enabled: false } }
     workloadProfiles: [
       {
         name: 'Consumption'
         workloadProfileType: 'Consumption'
+        // ARM returns this default, but Bicep 0.49.2 omits it from WorkloadProfile.
+        // Preserve it so what-if doesn't propose deleting the live value.
+        #disable-next-line BCP037
+        enableFips: false
       }
     ]
   }
