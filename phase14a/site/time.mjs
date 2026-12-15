@@ -13,6 +13,13 @@ export function valid(doc, target, now) {
   const hash = s => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
   const time = (s, expected) => typeof s === "string" && s.endsWith("+05:30") && Date.parse(s) === expected;
   const pm = doc?.pm25, aqi = doc?.aqi;
+  if (doc && typeof doc === "object" &&
+      ["generated_at","scheduled_issue_at","published_at"].some(k => k in doc)) {
+    const generated = Date.parse(doc.generated_at);
+    if (doc.scheduled_issue_at !== doc.issue || doc.published_at !== null ||
+        typeof doc.generated_at !== "string" || !doc.generated_at.endsWith("+05:30") ||
+        !(generated >= t - 2 * hour && generated <= now && generated < t)) return false;
+  }
   if (!targets(now).includes(target) || doc?.schema !== "delhi-forecast/2" ||
       doc.target !== target || doc.experimental !== true || doc.timezone !== "Asia/Kolkata" ||
       doc.delay_hours !== 3 || !hash(doc.source_sha256) || !hash(doc.model_sha256) ||

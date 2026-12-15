@@ -149,6 +149,9 @@ class Inputs:
             fingerprint.update(frame[list(point.spec.features)].to_csv(index=False).encode())
         fingerprint.update(str(sorted(self.receipts.items())).encode())
         key = fingerprint.hexdigest()
+        db = folder / f"batch-{key}.db"
+        if (folder / "verified.json").exists() and any(p != db for p in folder.glob("batch-*.db")):
+            raise ValueError("Unexpected batch fingerprint")
 
         def infer(snapshot):
             if snapshot["issue"] != self.issue.isoformat() or snapshot["delay"] != delay:
@@ -174,16 +177,21 @@ class Inputs:
                         selected.station_id, selected.interval_start_ist, values, strict=True
                     )
                 ],
+                # Persist the actual prediction completion clock in the same transaction.
+                "generated_at": datetime.now(UTC).isoformat(),
             }
 
-        return run_issue(
-            folder / f"batch-{key}.db",
+        report = run_issue(
+            db,
             self.target,
             delay,
             stations,
             *self.providers(delay, stations),
             forecast=infer,
         )
+        if report["result"]["inputs_sha256"] != key:
+            raise ValueError("Batch result fingerprint mismatch")
+        return report
 
 
 def main():

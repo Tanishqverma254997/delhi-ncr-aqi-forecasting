@@ -28,3 +28,11 @@ test("no stale, malformed or partial substitutes", () => {
       {pm25:{...doc.pm25,stations:{site_301:[1]}}},{issue:"2026-12-15T21:59:59+05:30"}])
     assert(!valid({...doc,...delta},d,now("2026-12-16T04:00:00")));
 });
+test("scheduled time cannot stand in for generation or publication", () => {
+  const timed = {...doc, scheduled_issue_at:doc.issue, generated_at:"2026-12-15T22:01:12+05:30", published_at:null};
+  assert(valid(timed,d,now("2026-12-15T22:02:00")));
+  assert(!valid(timed,d,now("2026-12-15T22:01:00")));
+  for (const delta of [{scheduled_issue_at:null}, {generated_at:null}, {published_at:doc.issue},
+      {generated_at:"2026-12-15T21:59:59+05:30"}, {generated_at:doc.pm25.start}])
+    assert(!valid({...timed,...delta},d,now("2026-12-16T01:00:00")));
+});

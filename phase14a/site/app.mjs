@@ -29,7 +29,9 @@ async function load(date, el) {
     if (!valid(doc, date, Date.now()) || panels.get(date) !== el) return;
     const {stations, names} = doc.pm25;
     const ids = Object.keys(stations).sort((a,b) => names[a].localeCompare(names[b]));
-    el.querySelector(".status").textContent = "Issued " + doc.issue.slice(0,10) + " at 22:00 · " + ids.length + " of 39 stations";
+    const generated = doc.generated_at ? doc.generated_at.slice(11,19) : "time unknown";
+    el.querySelector(".status").textContent = "Scheduled " + doc.issue.slice(0,10) +
+      " at 22:00 · Generated " + generated + " · " + ids.length + " of 39 stations";
     el.querySelector("strong").textContent = doc.aqi.value.toFixed(2);
     el.querySelector(".window").textContent = "24-hour window ending at 16:00 on " + date;
     const select = el.querySelector("select");

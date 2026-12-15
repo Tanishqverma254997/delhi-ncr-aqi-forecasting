@@ -146,8 +146,9 @@ def read(path, issue, expected_url):
 
 
 class Collector:
-    def __init__(self, folder, issue, *, deadline=None):
+    def __init__(self, folder, issue, *, deadline=None, checkpoint=None):
         self.folder, self.issue = folder, issue
+        self.checkpoint = checkpoint
         self.deadline = deadline
         self.next_request = {}
         folder.mkdir(parents=True, exist_ok=True)
@@ -202,6 +203,8 @@ class Collector:
             return [receipt]
 
         fetch(request, self.issue)
+        if self.checkpoint:
+            self.checkpoint(self.folder)
 
     def collect(self, source):
         issue = self.issue

@@ -2,6 +2,8 @@
 
 **Prepared locally. No Azure resources, public data or scheduled jobs have been created.** The [audited private trial and evaluation procedure](TRIAL_AUDIT.md) are separate from the deployment. The main README and all original model artifacts stay as released.
 
+**Phase 14B** adds the [read-only preflight, local inference test, operating checklist and publication gates](PILOT.md). Use that checklist alongside the commands below. The original [trial audit](TRIAL_AUDIT.md) is unchanged.
+
 ## Design
 
 Use one [Container Apps Consumption job](https://learn.microsoft.com/en-us/azure/container-apps/jobs) in a region the actual student offer allows. Central India is the pricing assumption. [main.bicep](azure/main.bicep) defaults to a manual, offline smoke command. Explicit manual mode permits an attended run. Scheduled mode uses 15:45 UTC daily (21:15 IST), one replica, 0.5 vCPU, 1 GiB, no platform retry and a 3,600-second limit. The 45-minute wait costs some grant usage but keeps the proven single process, SQLite transaction and issue clock. The job cannot serve requests. There is no VM, app server, database service, paid registry or log workspace in the template.
@@ -11,7 +13,7 @@ The [job](job.py) uses a [system-assigned identity](https://learn.microsoft.com/
 The durable store has two private containers.
 
 * `release/` contains exactly the nine files from `data/serving/phase10/phase10a-v1`. The image carries the pinned reference manifest. Phase 10 validates the downloaded release before collection.
-* `issues/<target>/` contains a conditional-create lock, individual completed transfers paired atomically with their exact receipt bytes, `inputs/verified.json`, the committed SQLite batch, the original point JSON under `inputs/` and the derived `forecast.v2.json`. The temporary disk can be discarded. Sync occurs after each source group, verification, inference and output. A crash within a group can require re-fetching that group's unsaved data before the deadline. New requests receive new timestamps. No collection is permitted after the issue. The private job has no website role.
+* `issues/<target>/` contains a conditional-create lock, individual completed transfers paired atomically with their exact receipt bytes, `inputs/verified.json`, the committed SQLite batch, the original point JSON under `inputs/` and the derived `forecast.v2.json`. The temporary disk can be discarded. Sync occurs after each completed receipt pair, verification, inference and output. An interruption before a pair reaches storage can require a fresh transfer before the deadline. New requests receive new timestamps. No collection is permitted after the issue. The private job has no website role.
 
 ## Freshness and publication boundary
 
@@ -21,7 +23,7 @@ The durable store has two private containers.
 
 After separate publication approval, use a **different** Standard LRS StorageV2 account for the [static website](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website). The website endpoint is anonymous even when anonymous blob access is disabled. Never enable this feature on the private account. Upload only the four files in `phase14a/site/` and the approved v2 snapshots. Set index document to `index.html`, JS module MIME type to `text/javascript`, CSS to `text/css` and JSON to `application/json`. Store each snapshot as `forecasts/YYYY-MM-DD.json` with `Cache-Control: no-store`. Verify effective response headers, correct station labels, timestamps and attribution. Website files are deliberately absent from the backend template.
 
-Use a separate operator identity with read access to the issue and write access only to the website's `$web` container. Initially promote one file manually after the check below returns **ready** and the source terms have been met. Require create-only upload. Retire expired files from the public account. A guessed URL for an old file remains readable until removed. Never synchronize the private directory to the website. If permissions later allow unattended publication, keep the same checks and permissions in a separate publishing step.
+Use a separate operator identity with read access to the issue and write access only to the website's `$web` container. Initially promote one file manually only after all [publication gates](PILOT.md) pass, including a **ready** result and approval of source terms. Require create-only upload. Retire expired files from the public account. A guessed URL for an old file remains readable until removed. Never synchronize the private directory to the website. If permissions later allow unattended publication, keep the same checks and permissions in a separate publishing step.
 
 ## Estimated cost
 
@@ -52,7 +54,7 @@ bicep build phase14a/azure/main.bicep --outfile data/phase14a/main.json
 bicep build phase14a/azure/controls.bicep --outfile data/phase14a/controls.json
 ```
 
-For the private browser check, first run the audit, then run `python phase14a/browser_check.py` with Playwright and Chrome. Requests are intercepted in process. This tests a narrow screen and a browser outside India. The local Linux read-only mount check also validated the real model release, 56 receipts, 25 stations and exact v2 bytes at the proposed size without calling predict. A live Azure run is still needed to verify issuer identity, egress, clock, regional capacity and storage behavior.
+For the private browser check, first run the audit, then run `python phase14a/browser_check.py` with Playwright and Chrome. Requests are intercepted in process. This tests a narrow screen and a browser outside India. The [full offline replay](PILOT.md) separately exercises both real predictors under the proposed limits. A live Azure run is still needed to verify issuer identity, egress, clock, regional capacity and storage behavior.
 
 ## Deployment order after approval
 
@@ -74,7 +76,7 @@ az containerapp job execution list -g $rg -n delhi-forecast -o table
 
 ## Monitoring and recovery
 
-At 21:50 IST, investigate an absent verification checkpoint. At 22:05 IST, investigate an absent validated private snapshot. Use the execution history and check both deadlines manually during the pilot. Before unattended operation add a separately approved missing-run check. The optional failure alert covers reported failures only. For an Azure read-only check, download just `inputs/verified.json`, `inputs/forecast.v1.json` and `forecast.v2.json` for the target, preserving relative paths under an empty private folder. Run `python -m phase14a.check YYYY-MM-DD <folder>`. A pending or verified state does not authorize publication. The check rejects early, expired, altered and inconsistent files and exits nonzero for missed deadlines. It compares the projection with the original. Keep the full source audit for provenance checks.
+At 21:50 IST, investigate an absent verification checkpoint. At 22:05 IST, investigate an absent validated private snapshot. Run the [independent check](PILOT.md) at 21:20, 21:50 and 22:05 IST during the pilot. Before unattended operation obtain approval to schedule that check and test notification delivery. The optional failure alert covers reported failures only. For an Azure read-only check, download just `inputs/verified.json`, `inputs/forecast.v1.json` and `forecast.v2.json` for the target, preserving relative paths under an empty private folder. Run `python -m phase14a.check YYYY-MM-DD <folder>`. A pending or verified state does not authorize publication. The check rejects early, expired, altered and inconsistent files and exits nonzero for missed deadlines. It compares the projection with the original. Keep the full source audit for provenance checks.
 
 * Before 22:00, respect 429 responses. Inspect transport failures and retry the same issue only if time remains. Never change receipts. If killed, first prove no execution remains active. Only then may an authorized operator conditionally delete the stale run lock using its current ETag. Never remove evidence or clear an active lock.
 * After 22:00, restore only a previously verified issue. Without a timely checkpoint skip that day. Recovery can resume a committed transaction up to target midnight. A crash before the remote batch commit may require deterministic inference again. Create-only blobs and the issue lock prevent a second conflicting output. After midnight never reissue.

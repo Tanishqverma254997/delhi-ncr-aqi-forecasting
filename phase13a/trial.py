@@ -116,7 +116,7 @@ def verified(folder, target, models, sha):
     return data, binding(folder, data, sha, stations)
 
 
-def prepare(folder, target, models, sha, *, checkpoint=None):
+def prepare(folder, target, models, sha, *, checkpoint=None, stage=None):
     issue = schedule_for(DAILY, target).issue
     path = folder / "verified.json"
     if path.exists():
@@ -129,18 +129,20 @@ def prepare(folder, target, models, sha, *, checkpoint=None):
 
     if now() >= issue:
         raise ValueError("No pre-issue verification checkpoint")
-    collector = Collector(folder, issue, deadline=issue)
+    collector = Collector(folder, issue, deadline=issue, checkpoint=checkpoint)
     for source in SOURCES:
+        if stage:
+            stage(source)
         for attempt in range(2):
             try:
                 collector.collect(source)
-                if checkpoint:
-                    checkpoint(folder)
                 break
             except (ConnectionError, TimeoutError):
                 if attempt or now() + timedelta(minutes=2) >= issue:
                     raise
                 time.sleep(120)
+    if stage:
+        stage("verification")
     data, key = verified(folder, target, models, sha)
     atomic(path, {**key, "verified_utc": now().isoformat()}, issue)
     if checkpoint:
@@ -184,11 +186,17 @@ def compact(report, key):
         group.append(round(number(row["value"]), 2))
     if any(len(values) != 24 for values in groups.values()):
         raise ValueError("Incomplete PM2.5 day")
+    timing = {}
+    if "generated_at" in result:
+        if not day.issue <= timestamp(result["generated_at"]) <= now() < grid.starts[0]:
+            raise ValueError("Invalid generation time")
+        timing["generated_at"] = result["generated_at"]
     return {
         "schema": "delhi-forecast/1",
         "experimental": True,
         "target": str(target),
         "issue": day.issue.astimezone(IST).isoformat(),
+        **timing,
         "expires": grid.starts[0].isoformat(),
         "model_sha256": key["release"],
         "delay_hours": DELAY,
@@ -207,8 +215,8 @@ def compact(report, key):
     }
 
 
-def run(target, *, check_only=False, checkpoint=None):
-    folder = BASE / str(target)
+def run(target, *, check_only=False, checkpoint=None, stage=None, base=None):
+    folder = (base or BASE) / str(target)
     folder.mkdir(parents=True, exist_ok=True)
     issue = schedule_for(DAILY, target).issue
     expiry = schedule_for(HOURLY, target).starts[0]
@@ -221,11 +229,19 @@ def run(target, *, check_only=False, checkpoint=None):
             return
         print("Collection starts at", (issue - START_BEFORE).astimezone(IST), flush=True)
         wait_until(issue - START_BEFORE)
-        data, key = prepare(folder, target, models, sha, checkpoint=checkpoint)
+        if stage:
+            stage("verification")
+        data, key = prepare(folder, target, models, sha, checkpoint=checkpoint, stage=stage)
+        if stage:
+            stage("wait")
         wait_until(issue)
         if now() >= expiry:
             raise ValueError("Target already started")
+        if stage:
+            stage("inference")
         report = data.batch(folder, DELAY, models, sha)
+        if stage:
+            stage("batch_checkpoint")
         if checkpoint:
             checkpoint(folder)
         output = compact(report, key)

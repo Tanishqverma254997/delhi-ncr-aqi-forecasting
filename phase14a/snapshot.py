@@ -3,11 +3,12 @@
 import hashlib
 import json
 import math
-from datetime import datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 from phase4.design import DAILY, HOURLY
 from phase6a.contracts import IST, schedule_for
+from phase10.operations import timestamp
 from phase13a.collect import NAMES
 from phase13a.features import schemas
 
@@ -67,11 +68,23 @@ def project(raw, key, target):
         )
     ):
         raise ValueError("Invalid issued point snapshot")
+    # Preserve exact legacy projections. No clock can be inferred from file times.
+    timing = {}
+    if "generated_at" in v:
+        generated = timestamp(v["generated_at"])
+        if not day.issue <= generated < midnight:
+            raise ValueError("Generation outside issue window")
+        timing = {
+            "scheduled_issue_at": issued,
+            "generated_at": generated.astimezone(IST).isoformat(),
+            "published_at": None,
+        }
     return {
         "schema": "delhi-forecast/2",
         "experimental": True,
         "target": str(target),
         "issue": issued,
+        **timing,
         "expires": (midnight + timedelta(days=1)).isoformat(),
         "timezone": "Asia/Kolkata",
         "model_sha256": sha,
@@ -92,4 +105,9 @@ def project(raw, key, target):
 def displayable(snapshot, now):
     if now.utcoffset() is None:
         raise ValueError("Missing time zone")
-    return datetime.fromisoformat(snapshot["issue"]) <= now < datetime.fromisoformat(snapshot["expires"])
+    return (
+        timestamp(snapshot["issue"])
+        <= timestamp(snapshot.get("generated_at", snapshot["issue"]))
+        <= now
+        < timestamp(snapshot["expires"])
+    )
