@@ -16,7 +16,7 @@ from phase2.common import SPECIES, ZONE
 from phase2.verify import URL, report_rows
 from phase6a.contracts import IST
 
-from .collect import BULLETINS, COORDS, DIRECTORY, HOUR, NAMES, OGD, export, read
+from .collect import BULLETINS, COORDS, DIRECTORY, HOUR, NAMES, OGD, read
 
 # CPCB IT Division CAAQM protocol section 3, pp. 1–2. The XLSX omits units.
 UNITS = {k: "mg/m³" if k == "co" else "µg/m³" for k in SPECIES}
@@ -57,6 +57,10 @@ def station_matches(rows):
 
 
 def workbook(data, sid, issue):
+    return quarter_hours(data, sid, issue - 175 * HOUR, issue - 3 * HOUR)
+
+
+def quarter_hours(data, sid, start, stop):
     # Reuse the audited PM2.5 parser, then verify the remaining fields by label.
     pm = report_rows(data, NAMES[sid])
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -73,14 +77,13 @@ def workbook(data, sid, issue):
                 raise ValueError("Ambiguous spreadsheet cell")
             parts[col] = strings[int(v)] if cell.get("t") == "s" else v
         rows.append(parts)
-    request = export(issue, sid)
     expected = {
         "State": "Delhi",
         "City": "Delhi",
         "Station": NAMES[sid],
         "AvgPeriod": "15M",
-        "From": request["fromDate"],
-        "To": request["toDate"],
+        "From": start.astimezone(IST).strftime("%Y-%m-%d %H:%M:%S"),
+        "To": stop.astimezone(IST).strftime("%Y-%m-%d %H:%M:%S"),
     }
     header = {row["A"]: row.get("C") for row in rows[:10]}
     if not expected.items() <= header.items():
@@ -96,8 +99,8 @@ def workbook(data, sid, issue):
     if (
         not pm.index.is_monotonic_increasing
         or not (pm.index == pm.index.floor("15min")).all()
-        or pm.index.min() < issue - 175 * HOUR
-        or pm.index.max() >= issue - 3 * HOUR
+        or pm.index.min() < start
+        or pm.index.max() >= stop
     ):
         raise ValueError("Unexpected quarter grid")
     q = pd.DataFrame({LABELS[v]: [r.get(k, "") for r in rows[11:]] for k, v in fields.items()})
@@ -106,7 +109,7 @@ def workbook(data, sid, issue):
         raise ValueError("PM2.5 parser disagreement")
     q["start_ist"] = pm.index
     hourly, _ = aggregate(q)
-    index = pd.date_range(issue - 175 * HOUR, periods=172, freq="h").tz_convert(ZONE)
+    index = pd.date_range(start, end=stop, inclusive="left", freq="h").tz_convert(ZONE)
     return hourly[SPECIES].reindex(index)
 
 

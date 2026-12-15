@@ -32,12 +32,16 @@ COORDS = load_coordinates(NAMES, {})
 
 
 def export(issue, sid):
+    # Union of the two 169-hour windows, expressed in local civil time.
+    return export_window(sid, issue - 175 * HOUR, issue - 3 * HOUR)
+
+
+def export_window(sid, start, stop):
     now = datetime.now(IST)
     call = "get-real-time-report-excel"
     fields = "PM25,PM10,NO2,SO2,NH3,CO,Ozone"
-    # Union of the two 169-hour windows, expressed in local civil time.
-    start = (issue - 175 * HOUR).astimezone(IST)
-    stop = (issue - 3 * HOUR).astimezone(IST)
+    start = start.astimezone(IST)
+    stop = stop.astimezone(IST)
     return {
         "reportDate": now.strftime("%d-%m-%Y"),
         "reportTime": now.strftime("%H:%M:%S"),

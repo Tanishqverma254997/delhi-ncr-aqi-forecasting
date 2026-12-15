@@ -116,7 +116,7 @@ def verified(folder, target, models, sha):
     return data, binding(folder, data, sha, stations)
 
 
-def prepare(folder, target, models, sha):
+def prepare(folder, target, models, sha, *, checkpoint=None):
     issue = schedule_for(DAILY, target).issue
     path = folder / "verified.json"
     if path.exists():
@@ -134,6 +134,8 @@ def prepare(folder, target, models, sha):
         for attempt in range(2):
             try:
                 collector.collect(source)
+                if checkpoint:
+                    checkpoint(folder)
                 break
             except (ConnectionError, TimeoutError):
                 if attempt or now() + timedelta(minutes=2) >= issue:
@@ -141,6 +143,8 @@ def prepare(folder, target, models, sha):
                 time.sleep(120)
     data, key = verified(folder, target, models, sha)
     atomic(path, {**key, "verified_utc": now().isoformat()}, issue)
+    if checkpoint:
+        checkpoint(folder)
     print("Verified inputs for", len(key["stations"]), "stations", flush=True)
     return data, key
 
@@ -203,7 +207,7 @@ def compact(report, key):
     }
 
 
-def run(target, *, check_only=False):
+def run(target, *, check_only=False, checkpoint=None):
     folder = BASE / str(target)
     folder.mkdir(parents=True, exist_ok=True)
     issue = schedule_for(DAILY, target).issue
@@ -217,11 +221,13 @@ def run(target, *, check_only=False):
             return
         print("Collection starts at", (issue - START_BEFORE).astimezone(IST), flush=True)
         wait_until(issue - START_BEFORE)
-        data, key = prepare(folder, target, models, sha)
+        data, key = prepare(folder, target, models, sha, checkpoint=checkpoint)
         wait_until(issue)
         if now() >= expiry:
             raise ValueError("Target already started")
         report = data.batch(folder, DELAY, models, sha)
+        if checkpoint:
+            checkpoint(folder)
         output = compact(report, key)
         dest = folder / "forecast.v1.json"
         if dest.exists():

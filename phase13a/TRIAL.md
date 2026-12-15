@@ -19,7 +19,7 @@ Add `--check` to verify the calendar, release, cached bulletin pair and inventor
 
 `delhi-forecast/1` contains `experimental`, `target`, `issue`, `expires`, `timezone`, `model_sha256` (release manifest) and `delay_hours`. Times include offsets. `aqi.value` represents Delhi's 24-hour window from `aqi.start` to `aqi.end` at 16:00 IST on the target. Each key in `pm25.stations` is a [frozen station ID](../phase3a/stations.json) with 24 numbers in µg/m³, starting at `pm25.start` (midnight IST) and spaced by `pm25.step_hours`. Values are rounded to two decimals. Missing stations have no entry.
 
-A future static client should fetch the target-specific file, reject unknown schemas, require tomorrow's IST target and `issue <= now < expires`, recheck expiry on display and hide missing or expired forecasts. Never fall back to yesterday's snapshot. Keep raw inputs and receipts private.
+The midnight cutoff in this immutable v1 file only governs the original tomorrow-only trial. The [Phase 14A dashboard](../phase14a/OPERATIONS.md) consumes a separate v2 projection which keeps the forecast visible through its target day. Issuance still closes at the original deadline.
 
 ## Evidence before the window
 

@@ -1,0 +1,8 @@
+-r ../deploy/api.lock
+requests==2.34.2
+python-dotenv==1.2.4
+eccodes==2.50.1
+pypdfium2==5.15.2
+azure-identity
+azure-storage-blob
+azure-keyvault-secrets

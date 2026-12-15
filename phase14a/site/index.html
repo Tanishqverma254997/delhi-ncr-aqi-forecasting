@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Delhi air forecast</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><span>DELHI &nbsp; / &nbsp; EXPERIMENTAL</span><h1>Air quality forecast</h1>
+  <p>All times IST. Tomorrow’s forecast appears after the 22:00 issue passes validation.</p></header>
+  <div id="days" aria-live="polite">Checking available forecasts…</div>
+  <footer>Independent model predictions using CPCB, data.gov.in station metadata and NOAA GFS.
+    These experimental estimates are unsuitable for public-health guidance.</footer>
+</main>
+<template id="panel">
+  <article>
+    <h2></h2><p class="status"></p>
+    <section hidden>
+      <span>DELHI AQI</span><strong></strong><p class="window"></p>
+      <label>Hourly PM2.5 · µg/m³<select></select></label>
+      <ol></ol>
+    </section>
+  </article>
+</template>
+<script type="module" src="app.mjs"></script>
+</html>
