@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A research portfolio demonstration of next-day Delhi air quality forecasting.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Delhi-NCR AQI Forecasting | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to the demonstration</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">Delhi-NCR AQI Forecasting</a>
+      <nav aria-label="Page sections">
+        <a href="#demo">Demo</a><a href="#results">Results</a><a href="#system">How it works</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Student engineering portfolio</p>
+        <h1 id="title">A day ahead of<br>Delhi’s air</h1>
+        <p class="intro">Two forecasts from one 22:00 IST issue. A citywide AQI estimate and 24 hourly PM₂.₅ concentrations at each eligible station.</p>
+        <a class="button" href="#demo">Explore the demo <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside aria-label="Forecast schedule" class="clock">
+        <p class="eyebrow">Forecast schedule</p>
+        <p class="big">22:00 <small>IST</small></p>
+        <dl>
+          <div><dt>Station PM₂.₅</dt><dd>Next civil day · 24 hours</dd></div>
+          <div><dt>Delhi AQI</dt><dd>24 hours ending next day at 16:00</dd></div>
+        </dl>
+      </aside>
+    </section>
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Interactive demonstration</p><h2 id="demo-title">Forecast and observations</h2></div>
+        <span class="tag">Synthetic examples</span>
+      </div>
+      <p class="note">These historical-date examples use invented forecasts and observations for three fictional stations. They do not show current conditions or measured accuracy.</p>
+      <noscript><p>Enable JavaScript to change the scenario and view the chart. Verified evaluation results are available below.</p></noscript>
+      <div class="panel forecast">
+        <fieldset>
+          <legend>Compare an example forecast</legend>
+          <label for="date-picker">Example target date <select id="date-picker" disabled></select></label>
+          <label for="site-picker">Illustrative station <select id="site-picker" disabled></select></label>
+        </fieldset>
+        <p class="timing" id="timing" aria-live="polite">All dates and times use IST.</p>
+        <div class="charts">
+          <aside class="city" aria-labelledby="city-title">
+            <h3 id="city-title">Delhi AQI</h3>
+            <dl class="values">
+              <div><dt>Example forecast</dt><dd id="aqi-forecast">—</dd></div>
+              <div><dt>Example observation</dt><dd id="aqi-observed">—</dd></div>
+            </dl>
+            <p id="aqi-window">24-hour bulletin window</p>
+          </aside>
+          <div class="hours">
+            <h3>Hourly station PM₂.₅ <small>µg/m³</small></h3>
+            <div class="legend" aria-hidden="true"><span>Example forecast</span><span>Example observation</span></div>
+            <canvas id="trend" aria-hidden="true"></canvas>
+            <details>
+              <summary>View all 24 hourly values</summary>
+              <table class="data">
+                <caption class="sr-only">Illustrative hourly forecast and observation in micrograms per cubic metre</caption>
+                <thead><tr><th scope="col">Hour start (IST)</th><th scope="col">Forecast</th><th scope="col">Observation</th></tr></thead>
+                <tbody id="hour-values"></tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Measured separately from the demo</p><h2 id="results-title">2025 historical replay</h2></div>
+        <span class="tag">Frozen evaluation</span>
+      </div>
+      <p>Models developed on 2023–24 data. Scores below use observed outcomes for 364 Delhi AQI days and 302,864 station-hours across 38 stations. Reporting delays are replay assumptions.</p>
+      <div class="panel results">
+        <table class="data">
+          <caption>Point forecast errors on the frozen evaluation</caption>
+          <thead><tr><th scope="col">Product</th><th scope="col">Delay</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Delhi AQI (points)</th><td>3 h</td><td>20.83</td><td>28.11</td></tr>
+            <tr><th scope="row">Delhi AQI (points)</th><td>6 h</td><td>21.32</td><td>28.21</td></tr>
+            <tr><th scope="row">Hourly PM₂.₅ (µg/m³)</th><td>3 h</td><td>31.71</td><td>51.69</td></tr>
+            <tr><th scope="row">Hourly PM₂.₅ (µg/m³)</th><td>6 h</td><td>32.25</td><td>52.14</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Warning limitation.</strong> The 3 h daily warning model reached 41.67% precision against a 50% requirement. Only eight severe days across four episodes were observed. Earlier prototype analysis also overlapped with some 2025 hourly dates.</p>
+        <a href="https://github.com/Tanishqverma254997/delhi-ncr-aqi-forecasting/blob/16051525aec4e93c1aef39574c54a4a9b625e839/phase8/historical_results/metrics.csv">Open the published evaluation table</a>
+      </div>
+    </section>
+    <section id="system" aria-labelledby="system-title">
+      <p class="eyebrow">Engineering and methodology</p>
+      <h2 id="system-title">From source data to forecast</h2>
+      <ol class="flow">
+        <li><h3>Validate data</h3><p>Check station identity and clocks. Aggregate 15-minute readings with at least three valid quarters per pollutant-hour.</p></li>
+        <li><h3>Build issue-time features</h3><p>Use past pollutant lags, rolling statistics, calendar features and the 06 UTC NOAA GFS cycle. Preserve missing values and enforce availability cutoffs.</p></li>
+        <li><h3>Freeze and replay</h3><p>Select on four time-ordered folds, freeze eight models and score the 2025 replay. Docker serves validated replays through FastAPI and Streamlit.</p></li>
+        <li><h3>Isolate delivery</h3><p>The private Azure Container Apps job uses managed identity for Blob Storage and Key Vault. A manual cloud smoke test passed. Live collection is disabled.</p></li>
+      </ol>
+      <div class="panel limitations">
+        <h3>Limits of the evidence</h3>
+        <p>Replay assumes historical reporting delays. Verified accuracy covers monitored Delhi stations, and wider NCR performance remains untested. The public page runs on static fixtures and is separate from the private Azure deployment. Live source permissions, timely delivery, and the exact official Delhi bulletin series remain unresolved for autonomous operation.</p>
+        <a href="https://github.com/Tanishqverma254997/delhi-ncr-aqi-forecasting/tree/experiment/live-forecasting">Read the project documentation on GitHub</a>
+      </div>
+    </section>
+    <footer>Independent student portfolio · Experimental predictions are unsuitable for public-health guidance.</footer>
+  </main>
+</body>
+</html>

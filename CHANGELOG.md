@@ -2,6 +2,12 @@
 
 Dates follow the repository milestones in IST. Earlier entries describe the state at each checkpoint.
 
+## 2026-12-18 · V1.0 portfolio edition
+
+- Added a static portfolio dashboard with original synthetic forecast and observation examples, accessible hourly tables and the published aggregate 2025 evaluation scores.
+- Updated the project guide and added interview notes. The private Azure pilot remains disabled after its single successful offline smoke test.
+- Preserved the frozen model release, original metrics, existing deployment assets and historical V1.0 tag.
+
 ## 2026-12-14 · Phases 11 and 12
 
 - Verified clean local startup, service networking, health checks and restarts for the synthetic demo and both genuine 2025 replay delays. Added [replay settings](deploy/replay.env), smoke checks and a [hosting and security assessment](docs/DEPLOYMENT.md).

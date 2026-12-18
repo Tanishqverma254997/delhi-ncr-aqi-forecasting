@@ -1,6 +1,6 @@
 # Delhi-NCR Air Quality Forecasting
 
-This project uses a **22:00 Indian Standard Time (IST)** cutoff to predict Delhi's next **16:00 Air Quality Index (AQI) bulletin** and **24 hourly PM₂.₅ concentrations per station**. A citywide number can hide a short local spike. The hourly forecasts help residents and planners see when and where fine-particle pollution may peak.
+This project uses a **22:00 Indian Standard Time (IST)** cutoff to predict Delhi's next **16:00 Air Quality Index (AQI) bulletin** and **24 hourly PM₂.₅ concentrations per station**. A citywide number can hide a short local spike. The project tests whether past pollution, calendar effects and forecast weather can predict both scales without using data that arrives after the issue time.
 
 | Engineering result | Verified evidence |
 |---|---|
@@ -8,13 +8,9 @@ This project uses a **22:00 Indian Standard Time (IST)** cutoff to predict Delhi
 | [2025 historical replay](#2025-results) | Across 38 stations, hourly mean absolute error was **31.71 µg/m³**. Citywide error averaged **20.83 AQI points**. Both assume a three-hour reporting delay. |
 | [Model delivery](phase10/REPLAY.md) | Eight saved models reproduced **192 published metric rows** within 10⁻⁸. The verification also checked **88 API batches**. |
 
-**Phase 13 · 15 December 2026.** The first private batch withheld its forecast because inputs arrived late. Public live delivery and Azure deployment remain pending. Daily warnings achieved only 41.67% precision in the primary replay. **These experimental predictions do not constitute official public-health guidance.** [Trial evidence](#phase-13-private-trial)
+**Portfolio release.** The public demo uses synthetic forecast and observation examples alongside published aggregate historical scores. The private Azure backend is deployed and passed a 56-second offline smoke test. Cloud live collection, scheduled forecasts and live publication are disabled. Experimental predictions are unsuitable for public-health guidance.
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Data engineering](#data-engineering) · [Model selection](#model-selection) · [Serving and tests](#serving-and-tests) · [Azure roadmap](#proposed-azure-deployment)
-
-![Historical replay for Anand Vihar on 1 January 2025 showing Delhi AQI, hourly PM₂.₅, four flagged hours and a station map](phase10/screenshots/phase10-replay-3h.png)
-
-*Anand Vihar, 1 January 2025.* The city estimate was 328.9 AQI. The station's point forecast peaked at 223.6 µg/m³. A separate warning model flagged four hours, marked with red diamonds. With six hours of reporting delay it flagged two. [Compare the six-hour replay](phase10/screenshots/phase10-replay-6h.png)
+[Public portfolio dashboard](https://tanishqverma254997.github.io/delhi-ncr-aqi-forecasting/) · [Interview guide](INTERVIEW_GUIDE.md) · [Quick start](#quick-start) · [Architecture](#architecture) · [2025 results](#2025-results) · [Azure deployment](#deployed-azure-pilot)
 
 ## Quick start
 
@@ -93,7 +89,7 @@ flowchart TD
 
 **Measured feasibility.** For the 15 December target, all 56 transfers finished after the 14 December cutoff. Of 39 fitted station IDs, 31 matched on name, operator and coordinates. At three hours, 25 had complete inputs for all leads and matched independently. **Zero qualified after timing checks.** All eight models ran in an offline compatibility check and the outputs were discarded. [Audit](phase13a/audit-2026-12-15.json) · [Source checks](phase13a/README.md)
 
-**Next issue.** A one-time local run was scheduled for 15 December to forecast 16 December. Both bulletin lags, the directory and the inventory passed early checks. Timely issuance and prospective accuracy remain unverified. The repository installs no recurring timer. [Trial record and operator instructions](phase13a/TRIAL.md)
+**Completed private issue.** The one-time local batch issued forecasts for 16 December 2026 with 25 complete station tracks and a city point estimate. A subsequent fully offline Docker run rebuilt features and reproduced the 600 rounded station predictions and one AQI value. This verifies replay and processing and supplies no prospective accuracy claim. [Private trial method](phase14a/TRIAL_AUDIT.md)
 
 <details>
 <summary>How the runner handles retries, restarts and expiry</summary>
@@ -101,7 +97,7 @@ flowchart TD
 1. **Collect from 21:15 IST.** Reuse verified receipts and request remaining inputs serially. Transport failures, HTTP 408 and 5xx get bounded retries with backoff. HTTP 429 stops collection. The runner allows one delayed retry of an exhausted source if time permits.
 2. **Verify before 22:00.** Require timely transfers, complete daily predictors and at least one matched station with 24 complete leads. Bind the checkpoint to the issue, release, stations and receipt hashes. A missed checkpoint prevents issuance.
 3. **Recover safely.** A per-target SQLite write lock excludes concurrent runners. Separate transactions commit staged inputs and completed forecasts. A retry checks the inputs again, preserves original receipts and reuses completed work. A conflicting snapshot is rejected.
-4. **Expire at target midnight.** The runner checks the release, issue window, finite values, AQI bounds and ordered station hours before atomically renaming a temporary file. The local `delhi-forecast/1` JSON records issue, target, expiry, model digest, AQI and station arrays. A future client must recheck freshness on display.
+4. **Expire at target midnight.** The runner checks the release, issue window, finite values, AQI bounds and ordered station hours before atomically renaming a temporary file. The local `delhi-forecast/1` JSON records issue, target, expiry, model digest, AQI and station arrays. The private viewer checks IST target and expiry before display.
 
 [Collector](phase13a/collect.py) · [Issue runner](phase13a/trial.py) · [Batch fingerprint](phase13a/batch.py) · [SQLite transactions](phase10/operations.py)
 
@@ -180,7 +176,7 @@ SHAP attributes each prediction to a starting value and contributions from the i
 
 **Release integrity.** Six native XGBoost UBJSON files and two Ridge JSON files preserve fitted models and preprocessing. The loader verifies the independently pinned manifest SHA-256, payload hashes, feature order and category types. Reloading preserved all **2,344,148 training threshold decisions**. A separate check rejected 14 damaged or incompatible copies. [Release manifest](phase10/releases/phase10a-v1.json) · [Serialization tests](phase10/REPORT.md)
 
-**Runtime isolation.** Both containers run as non-root users with read-only roots, dropped capabilities and loopback ports. The [build allowlist](.dockerignore) excludes private inputs. Public access would require authentication and TLS. The recorded replay verification passed 136 backend and development tests plus 14 dashboard tests. [Deployment assessment](docs/DEPLOYMENT.md)
+**Runtime isolation.** Both containers run as non-root users with read-only roots, dropped capabilities and loopback ports. The [build allowlist](.dockerignore) excludes private inputs. The public GitHub Pages demo makes no requests to the private containers. The recorded replay verification passed 136 backend and development tests plus 14 dashboard tests. [Deployment assessment](docs/DEPLOYMENT.md)
 
 ### Historical replay
 
@@ -208,28 +204,36 @@ Run `python -B -m phase9.integrity` to verify the frozen configuration, 16 sourc
 
 The private runner additionally requires system curl, the checked model release and a data.gov.in key in `CPCB_API_KEY` for fresh inventory requests. Keep it in the environment or ignored local `.env`. Use the [operator runbook](phase13a/TRIAL.md) for an authorized issue. Running a second collector during an active trial can invalidate its evidence.
 
-## Proposed Azure deployment
+## Deployed Azure pilot
 
-**Design only.** The verified deployment is local. The proposed Azure path would run a scheduled batch and serve only validated, approved snapshots.
+~~~mermaid
+flowchart LR
+    A["Public code-only GHCR image, pinned digest"] --> B["Private Azure Container Apps job, disabled"]
+    C["Key Vault, OGD key"] -->|Managed identity| B
+    D["Private Blob release, reader"] --> B
+    B -->|When authorized| E["Private issues, contributor"]
+    E --> F["Independent read-only monitor"]
+    G["Synthetic fixtures and aggregate scores"] --> H["Public GitHub Pages portfolio"]
+~~~
 
-```mermaid
-flowchart TD
-    A["Azure Container Registry"] --> B["Scheduled Azure Container Apps Job"]
-    C["Azure Key Vault"] -->|Managed identity| B
-    D["Private Blob Storage · models and receipts"] <--> B
-    E["CPCB, OGD and NOAA"] --> B
-    B --> F["Azure Monitor · failures and missed issues"]
-    B --> G{"Valid issue and publication permitted?"}
-    G -->|Yes| H["Blob Storage · target-specific JSON"]
-    H --> I["Azure Static Web Apps · expiry-aware viewer"]
-    G -->|No| J["Withhold snapshot"]
-```
+Central India hosts the existing Consumption environment and manual Container Apps job with 0.5 vCPU and 1 GiB. The job image is pinned by digest. Blob Storage uses private containers, Entra access and seven-day soft delete. The system-assigned identity reads the release container and dedicated vault secret and writes only to the issues container. A separate operator can read the issues container for [missed issue and output checks](phase14a/monitor.py). The deployment configures no log workspace. [Bicep](phase14a/azure/main.bicep) · [Security, costs and recovery](phase14a/OPERATIONS.md) · [Read-only preflight](phase14a/azure/preflight.ps1)
 
-### Remaining milestones
+**Verified boundaries.** One Azure execution ran the offline image smoke test in 56 seconds. Full inference was verified separately on a private historical fixture with networking disabled and the same CPU and memory limits. No live Azure forecast, scheduled collector or public forecast delivery has run. The Pages portfolio has no access to private services or inputs.
 
-1. **Validate prospectively.** Record on-time issues, missed deadlines, restart outcomes and station coverage. Compare saved forecasts with later observations before reporting operational accuracy.
-2. **Resolve coverage and permissions.** Eight of 39 fitted station identities need review. One of 38 replay stations lacks verified coordinates and weather. Results cover monitored Delhi sites, with wider NCR performance untested. CPCB approval for recurring exports and derived publication remains unresolved. Confirm retention and attribution terms and reconcile the 2027 calendar with Delhi orders. [Open questions](phase13a/TRIAL.md#calendar-and-permissions)
-3. **Pilot privately on Azure.** Package the batch, persist checkpoints across job restarts and test concurrent-run protection. Before public delivery, require the expected schema, tomorrow's IST target and `issue ≤ now < expires`. Hide missing or expired results.
+**Known limitations and future work.** CPCB cloud collection and derived-publication permissions, OGD account limits and operational latency remain unresolved. OpenAQ is a candidate for hourly station feeds after station, pollutant, time interval and licence checks. XKDR offers historical comparison. Neither establishes an interchangeable source for the exact official 16:00 Delhi AQI bulletin. [Attended pilot gates](phase14a/ATTENDED.md)
+
+### Run the static portfolio locally
+
+~~~sh
+python -m http.server 8008 --bind 127.0.0.1 --directory portfolio
+~~~
+
+Open [the local portfolio](http://127.0.0.1:8008). No build, API key or data bundle is needed. The [historical replay](#historical-replay) requires the matching verified private artifacts. Source-specific rights apply to upstream datasets and files.
+
+### Keep the Azure pilot disabled or retire it
+
+- **Keep it dormant.** Leave the existing manual job in `mode=disabled` with `--smoke` and `ENABLE_COLLECTION=disabled`. Check execution history and the student spending limit. If the job was changed, use the same pinned image and the [disabled rollback](phase14a/ATTENDED.md#one-attended-run-after-approval) after reviewing what-if.
+- **Retire the dedicated resource group.** In Azure Portal, verify the student subscription and that `rg-delhi-aqi-pilot` contains only this pilot. Save permitted evidence under the approved retention policy and make sure there are no active executions. When authorized, open the group, select **Delete resource group**, type its name and wait for deletion. Leave Key Vault purge protection in place. The deleted vault remains recoverable for its configured retention period. GitHub Pages is hosted separately.
 
 ## Repository guide
 
@@ -239,7 +243,8 @@ flowchart TD
 | [phase3a](phase3a/) · [phase3b](phase3b/) · [phase4](phase4/) · [phase5](phase5/) · [phase5b](phase5b/) | Feature construction, baselines and warning experiments |
 | [phase7](phase7/) · [phase8](phase8/) · [phase9](phase9/) | Optimization, frozen evaluation and explanations |
 | [phase6a](phase6a/) · [phase6b](phase6b/) · [phase6c](phase6c/) · [deploy](deploy/) | API, dashboard, smoke tests, Dockerfiles and dependency locks |
-| [phase10](phase10/) · [phase13a](phase13a/) | Model release, replay verification, transactional batch and private trial |
+| [phase10](phase10/) · [phase13a](phase13a/) · [phase14a](phase14a/) | Frozen release, transactional batch, Azure deployment and private pilot controls |
+| [portfolio](portfolio/) · [Interview guide](INTERVIEW_GUIDE.md) | Static public demonstration and interview preparation |
 | [tests](tests/) · [src](src/) · [scripts](scripts/) | Early regression tests, legacy SQLite prototype and diagnostics. Later tests live alongside their phase code. |
 
 <a id="what-the-prototype-benchmark-established"></a>
